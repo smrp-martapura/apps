@@ -402,11 +402,10 @@
             <option value="FOOD_BRD">FOOD: Bread / Keju</option>
             <option value="NONFOOD_ALL">🧴 Semua NON FOOD</option>
             <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
-            <option value="NONFOOD_BW">NON FOOD: BW / COC Acc / Area COC</option>
-            <option value="NONFOOD_HLT">NON FOOD: COC - ACR Health</option>
+            <option value="NONFOOD_BW">NON FOOD: BW</option>
             <option value="NONFOOD_TOY">NON FOOD: Toys</option>
             <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
-            <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stat / Pet</option>
+            <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stationery / Pet</option>
             <option value="LAINNYA">Lainnya</option>
         </select>
 
@@ -451,11 +450,10 @@
                 <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
                 <option value="FOOD_BRD">FOOD: Bread / Keju</option>
                 <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
-                <option value="NONFOOD_BW">NON FOOD: BW / COC Acc / Area COC</option>
-                <option value="NONFOOD_HLT">NON FOOD: COC - ACR Health</option>
+                <option value="NONFOOD_BW">NON FOOD: BW</option>
                 <option value="NONFOOD_TOY">NON FOOD: Toys</option>
                 <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
-                <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stat / Pet</option>
+                <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stationery / Pet</option>
                 <option value="LAINNYA">Lainnya</option>
             </select>
         </div>
@@ -498,7 +496,7 @@
     let metodeSortirPlano = 'abjad';
     let filterKategoriAktif = 'SEMUA';
 
-    // Definisi Kategori Rak FOOD & NON FOOD
+    // Definisi Kategori Rak Revisi (FOOD & NON FOOD)
     const definisiKategoriRak = {
         FOOD_BEV: {
             group: 'FOOD',
@@ -575,10 +573,22 @@
             label: 'COC - Candy / Chocolate',
             badge: 'FOOD • COC - Candy / Chocolate',
             items: {
+                "HB1": "MEJA COC ACC 1",
+                "HB2": "MEJA COC ACC 2",
+                "HB3": "MEJA COC ACC 3",
+                "HB4": "MEJA COC ACC 4",
+                "HB5": "MEJA COC ACC 5",
+                "HB6": "MEJA COC ACC 6",
+                "HB7": "MEJA COC ACC 7",
                 "HC1": "COC-ACR SILVERQUEEN",
                 "HD1": "COC-ACR CADBURY",
                 "HN1": "COC-ACR CHUPA MEJA ACC",
-                "HT1": "SOUR BELT 1M"
+                "HT1": "SOUR BELT 1M",
+                "HO1": "COC-AREA MATERAI",
+                "HS1": "ACR HEALTH",
+                "HG1": "COC-ACR KONDOM",
+                "HH1": "COC-ACR STREPSILS",
+                "HI1": "COC-ACR FISHERMAN'STOYS"
             }
         },
         FOOD_BRD: {
@@ -594,7 +604,7 @@
         NONFOOD_BBY: {
             group: 'NONFOOD',
             label: 'Baby / Milk + Diapers / Medicine Baby',
-            badge: 'NON FOOD • Baby / Milk + Diapers / Med',
+            badge: 'NON FOOD • Baby / Milk + Diapers / Med Baby',
             items: {
                 "FA0": "MILK+DIAPERS 10",
                 "FA1": "MILK+DIAPERS 1",
@@ -616,31 +626,12 @@
         },
         NONFOOD_BW: {
             group: 'NONFOOD',
-            label: 'BW / COC Acc / Area COC',
-            badge: 'NON FOOD • BW / COC Acc / Area COC',
+            label: 'BW',
+            badge: 'NON FOOD • BW',
             items: {
                 "GA1": "BW KIRI",
                 "GB1": "BW TENGAH",
-                "GB2": "BW KANAN",
-                "HB1": "MEJA COC ACC 1",
-                "HB2": "MEJA COC ACC 2",
-                "HB3": "MEJA COC ACC 3",
-                "HB4": "MEJA COC ACC 4",
-                "HB5": "MEJA COC ACC 5",
-                "HB6": "MEJA COC ACC 6",
-                "HB7": "MEJA COC ACC 7",
-                "HO1": "COC-AREA MATERAI",
-                "HS1": "RAK TRAY NDS"
-            }
-        },
-        NONFOOD_HLT: {
-            group: 'NONFOOD',
-            label: 'COC - ACR Health',
-            badge: 'NON FOOD • COC - ACR Health',
-            items: {
-                "HG1": "COC-ACR KONDOM",
-                "HH1": "COC-ACR STREPSILS",
-                "HI1": "COC-ACR FISHERMAN'S"
+                "GB2": "BW KANAN"
             }
         },
         NONFOOD_TOY: {
@@ -649,8 +640,7 @@
             badge: 'NON FOOD • Toys',
             items: {
                 "JA1": "TOYS",
-                "JA2": "TOYS",
-                "JC1": "TOYS-STD ROTATING"
+                "JA2": "TOYS"
             }
         },
         NONFOOD_PC: {
@@ -675,7 +665,7 @@
         NONFOOD_HH: {
             group: 'NONFOOD',
             label: 'Household / Misc / Stationery / Pet',
-            badge: 'NON FOOD • Household / Misc / Stat / Pet',
+            badge: 'NON FOOD • Household / Misc / Stationery / Pet',
             items: {
                 "QA1": "RAK TISSUE 1R",
                 "QB1": "RAK SANDULT 1",
