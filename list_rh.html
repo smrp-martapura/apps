@@ -17,7 +17,7 @@
             color: #333;
         }
         .container {
-            max-width: 950px;
+            max-width: 980px;
             margin: auto;
             background: white;
             padding: 20px;
@@ -160,7 +160,9 @@
         .flex-actions { display: flex; white-space: nowrap; }
         .badge-toko { background-color: #3498db; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: bold; }
         .badge-gudang { background-color: #e67e22; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-weight: bold; }
-        .badge-kat { background-color: #e0e7ff; color: #1e3a8a; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .badge-food { background-color: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .badge-nonfood { background-color: #e0e7ff; color: #1e3a8a; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .rak-sub { display: block; font-size: 11px; color: #64748b; margin-top: 2px; font-weight: normal; }
 
         /* Style Panel Sortir */
         .sort-panel {
@@ -187,6 +189,7 @@
             background-color: #ffffff;
             color: #1e3a8a;
             font-weight: bold;
+            max-width: 100%;
         }
         .btn-sort {
             background-color: #ffffff;
@@ -375,16 +378,23 @@
 
     <!-- PANEL FILTER KATEGORI & TOMBOL SORTIR -->
     <div class="sort-panel">
-        <span class="sort-label">🏷️ Kategori Food:</span>
+        <span class="sort-label">🏷️ Kategori:</span>
         <select id="filterKategoriPlano" class="filter-select" onchange="window.ubahFilterKategoriPlano(this.value)">
             <option value="SEMUA">Semua Rak</option>
-            <option value="FOOD_SEMUA">🍽️ Semua Kategori Food</option>
-            <option value="Kebutuhan Dapur">1. Kebutuhan Dapur (CA1-CA4, BA1-BA3)</option>
-            <option value="Snack">2. Snack (EA1-EA7)</option>
-            <option value="Biscuit">3. Biscuit (DA1-DA8)</option>
-            <option value="Chiller">4. Chiller (AC0-ACB)</option>
-            <option value="Kebutuhan Bayi">5. Kebutuhan Bayi (FA0-FA9, MA1-MA3)</option>
-            <option value="Lainnya">Rak Lainnya</option>
+            <option value="FOOD_ALL">🍽️ Semua FOOD</option>
+            <option value="FOOD_BEV">FOOD: Beverages / Chiller</option>
+            <option value="FOOD_BRK">FOOD: Breakfast / Staple / Noodle</option>
+            <option value="FOOD_BSC">FOOD: Bisc + Confect / Snack</option>
+            <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
+            <option value="FOOD_BRD">FOOD: Bread / Keju</option>
+            <option value="NONFOOD_ALL">🧴 Semua NON FOOD</option>
+            <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
+            <option value="NONFOOD_BW">NON FOOD: BW / COC Acc / Area COC</option>
+            <option value="NONFOOD_HLT">NON FOOD: COC - ACR Health</option>
+            <option value="NONFOOD_TOY">NON FOOD: Toys</option>
+            <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
+            <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stat / Pet</option>
+            <option value="LAINNYA">Lainnya</option>
         </select>
 
         <span class="sort-label">🔀 Sortir:</span>
@@ -398,7 +408,7 @@
         <table style="width: 100%; border-collapse: collapse;">
             <thead>
                 <tr style="background-color: #1e3a8a; color: white;">
-                    <th style="padding: 10px; text-align: left; font-size: 13px;">Nama Rak / Kode</th>
+                    <th style="padding: 10px; text-align: left; font-size: 13px;">Kode & Deskripsi Rak</th>
                     <th style="padding: 10px; text-align: left; font-size: 13px;">Kategori</th>
                     <th style="padding: 10px; text-align: center; font-size: 13px; width: 120px;">Status Plano</th>
                     <th style="padding: 10px; text-align: center; font-size: 13px; width: 180px;">Nama Petugas</th>
@@ -411,19 +421,29 @@
     </div>
 
     <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #3b82f6; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 180px;">
-            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Tambah Kode Rak Baru</label>
+        <div style="flex: 1; min-width: 150px;">
+            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kode Rak Baru</label>
             <input type="text" id="inputRakBaru" placeholder="Contoh: ZA1" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
         </div>
-        <div style="min-width: 190px;">
+        <div style="flex: 1; min-width: 180px;">
+            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Deskripsi Rak</label>
+            <input type="text" id="inputDeskripsiRakBaru" placeholder="Contoh: REG BEVERAGES 4" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+        </div>
+        <div style="min-width: 210px;">
             <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kategori Rak</label>
-            <select id="inputKategoriRakBaru" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white;">
-                <option value="Kebutuhan Dapur">Kebutuhan Dapur</option>
-                <option value="Snack">Snack</option>
-                <option value="Biscuit">Biscuit</option>
-                <option value="Chiller">Chiller</option>
-                <option value="Kebutuhan Bayi">Kebutuhan Bayi</option>
-                <option value="Lainnya">Lainnya</option>
+            <select id="inputKategoriRakBaru" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: white;">
+                <option value="FOOD_BEV">FOOD: Beverages / Chiller</option>
+                <option value="FOOD_BRK">FOOD: Breakfast / Staple / Noodle</option>
+                <option value="FOOD_BSC">FOOD: Bisc + Confect / Snack</option>
+                <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
+                <option value="FOOD_BRD">FOOD: Bread / Keju</option>
+                <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
+                <option value="NONFOOD_BW">NON FOOD: BW / COC Acc / Area COC</option>
+                <option value="NONFOOD_HLT">NON FOOD: COC - ACR Health</option>
+                <option value="NONFOOD_TOY">NON FOOD: Toys</option>
+                <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
+                <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stat / Pet</option>
+                <option value="LAINNYA">Lainnya</option>
             </select>
         </div>
         <button onclick="window.jalankanTambahRak()" style="background-color: #3b82f6; color: white; border: none; padding: 9px 18px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer;">+ Tambah Rak</button>
@@ -465,41 +485,244 @@
     let metodeSortirPlano = 'abjad';
     let filterKategoriAktif = 'SEMUA';
 
-    // Definisi Kategori Food
-    const kategoriFoodMap = {
-        "Kebutuhan Dapur": ["CA1", "CA2", "CA3", "CA4", "BA1", "BA2", "BA3"],
-        "Snack": ["EA1", "EA2", "EA3", "EA4", "EA5", "EA6", "EA7"],
-        "Biscuit": ["DA1", "DA2", "DA3", "DA4", "DA5", "DA6", "DA7", "DA8"],
-        "Chiller": ["AC0", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "AC9", "ACA", "ACB"],
-        "Kebutuhan Bayi": ["FA0", "FA1", "FA2", "FA3", "FA4", "FA5", "FA6", "FA7", "FA8", "FA9", "MA1", "MA2", "MA3"]
+    // Definisi Kategori Rak FOOD & NON FOOD
+    const definisiKategoriRak = {
+        FOOD_BEV: {
+            group: 'FOOD',
+            label: 'Beverages / Chiller',
+            badge: 'FOOD • Beverages / Chiller',
+            items: {
+                "AA1": "REG BEVERAGES 1",
+                "AA2": "REG BEVERAGES 2",
+                "AA3": "REG BEVERAGES 3",
+                "AC0": "CHILLER PLUS COKE",
+                "AC1": "CHILLER PLUS COKE",
+                "AC2": "CHILLER PLUS COKE",
+                "AC3": "CHILLER PLUS COKE",
+                "AC4": "CHILLER PLUS COKE",
+                "AC5": "CHILLER PLUS COKE",
+                "AC6": "CHILLER PLUS COKE",
+                "AC7": "CHILLER PLUS COKE",
+                "AC8": "CHILLER PLUS COKE",
+                "AC9": "CHILLER PLUS COKE",
+                "ACA": "CHILLER PLUS COKE",
+                "ACB": "CHILLER PLUS COKE"
+            }
+        },
+        FOOD_BRK: {
+            group: 'FOOD',
+            label: 'Breakfast / Staple / Noodle',
+            badge: 'FOOD • Breakfast / Staple / Noodle',
+            items: {
+                "BA1": "RAK BREAKFAST PRO 1",
+                "BA2": "RAK BREAKFAST PRO 2",
+                "BA3": "RAK BREAKFAST PRO 3",
+                "CA1": "STAPLE NEED NON PRO",
+                "CA2": "STAPLE NEED NON PRO",
+                "CA3": "STAPLE NEED NON PRO",
+                "CA4": "STAPLE NEED NON PRO",
+                "CB1": "SN ACR ROYCO",
+                "CC1": "NOODLE 1",
+                "CC2": "NOODLE 2",
+                "CC3": "NOODLE",
+                "CF1": "SN WIRE RACK",
+                "CH1": "ACR/TRAY STAPLLE 1"
+            }
+        },
+        FOOD_BSC: {
+            group: 'FOOD',
+            label: 'Bisc + Confect / Snack',
+            badge: 'FOOD • Bisc + Confect / Snack',
+            items: {
+                "DA1": "BISC+CONFECT 1",
+                "DA2": "BISC+CONFECT 2",
+                "DA3": "BISC+CONFECT 3",
+                "DA4": "BISC+CONFECT 4",
+                "DA5": "BISC+CONFECT 5",
+                "DA6": "BISC+CONFECT 6",
+                "DA7": "BISC+CONFECT 7",
+                "DA8": "BISC+CONFECT 8",
+                "DD1": "BISC+CONFECT-CSP PEZ CANDY",
+                "EA1": "SNACK 1",
+                "EA2": "SNACK 2",
+                "EA3": "SNACK 3",
+                "EA4": "SNACK 4",
+                "EA5": "SNACK 5",
+                "EA6": "SNACK 6",
+                "EA7": "SNACK 7",
+                "EB1": "SNACK-HEALTHY",
+                "ED1": "SNACK-WS SAMBOY 1",
+                "ED2": "SNACK-WS SAMBOY 2",
+                "EE1": "SNACK-SIDE WS SAMBOY",
+                "E1": "PRINGLES DBL"
+            }
+        },
+        FOOD_COC: {
+            group: 'FOOD',
+            label: 'COC - Candy / Chocolate',
+            badge: 'FOOD • COC - Candy / Chocolate',
+            items: {
+                "HC1": "COC-ACR SILVERQUEEN",
+                "HD1": "COC-ACR CADBURY",
+                "HN1": "COC-ACR CHUPA MEJA ACC",
+                "HT1": "SOUR BELT 1M"
+            }
+        },
+        FOOD_BRD: {
+            group: 'FOOD',
+            label: 'Bread / Keju',
+            badge: 'FOOD • Bread / Keju',
+            items: {
+                "OA1": "BREAD CORNER 1",
+                "OA2": "BREAD CORNER 2",
+                "OC1": "TRAY KEJU"
+            }
+        },
+        NONFOOD_BBY: {
+            group: 'NONFOOD',
+            label: 'Baby / Milk + Diapers / Medicine Baby',
+            badge: 'NON FOOD • Baby / Milk + Diapers / Med',
+            items: {
+                "FA0": "MILK+DIAPERS 10",
+                "FA1": "MILK+DIAPERS 1",
+                "FA2": "MILK+DIAPERS 2",
+                "FA3": "MILK+DIAPERS 3",
+                "FA4": "MILK+DIAPERS 4",
+                "FA5": "MILK+DIAPERS 5",
+                "FA6": "MILK+DIAPERS 6",
+                "FA7": "MILK+DIAPERS 7",
+                "FA8": "MILK+DIAPERS 8",
+                "FA9": "MILK+DIAPERS 9",
+                "MA1": "RAK MEDICINE-BABY 1",
+                "MA2": "RAK MEDICINE-BABY 2",
+                "MA3": "RAK MEDICINE-BABY 3",
+                "MC1": "MEDICINE-BABY-ACR 1",
+                "MD1": "MEDICINE-BABY-ACR 2",
+                "ME1": "MEDICINE-BABY-ACR 3"
+            }
+        },
+        NONFOOD_BW: {
+            group: 'NONFOOD',
+            label: 'BW / COC Acc / Area COC',
+            badge: 'NON FOOD • BW / COC Acc / Area COC',
+            items: {
+                "GA1": "BW KIRI",
+                "GB1": "BW TENGAH",
+                "GB2": "BW KANAN",
+                "HB1": "MEJA COC ACC 1",
+                "HB2": "MEJA COC ACC 2",
+                "HB3": "MEJA COC ACC 3",
+                "HB4": "MEJA COC ACC 4",
+                "HB5": "MEJA COC ACC 5",
+                "HB6": "MEJA COC ACC 6",
+                "HB7": "MEJA COC ACC 7",
+                "HO1": "COC-AREA MATERAI",
+                "HS1": "RAK TRAY NDS"
+            }
+        },
+        NONFOOD_HLT: {
+            group: 'NONFOOD',
+            label: 'COC - ACR Health',
+            badge: 'NON FOOD • COC - ACR Health',
+            items: {
+                "HG1": "COC-ACR KONDOM",
+                "HH1": "COC-ACR STREPSILS",
+                "HI1": "COC-ACR FISHERMAN'S"
+            }
+        },
+        NONFOOD_TOY: {
+            group: 'NONFOOD',
+            label: 'Toys',
+            badge: 'NON FOOD • Toys',
+            items: {
+                "JA1": "TOYS",
+                "JA2": "TOYS",
+                "JC1": "TOYS-STD ROTATING"
+            }
+        },
+        NONFOOD_PC: {
+            group: 'NONFOOD',
+            label: 'Personal Care',
+            badge: 'NON FOOD • Personal Care',
+            items: {
+                "KA1": "PC NON HABA 1",
+                "KA2": "PC NON HABA 2",
+                "KA3": "PC NON HABA 3",
+                "KA4": "PC NON HABA 4",
+                "KA5": "PC NON HABA 5",
+                "KA6": "RAK FACE CARE NC 1",
+                "KD1": "PC NHB-ACR INSERT 1",
+                "KG1": "PC NHB-ACR DECOR 1",
+                "KJ1": "PC HB-ACR HC 1",
+                "KS1": "PLU K ACR HAIR COLOR 3/KS1",
+                "LA1": "TOOTH CARE 1",
+                "LA2": "TOOTH CARE 2"
+            }
+        },
+        NONFOOD_HH: {
+            group: 'NONFOOD',
+            label: 'Household / Misc / Stationery / Pet',
+            badge: 'NON FOOD • Household / Misc / Stat / Pet',
+            items: {
+                "QA1": "RAK TISSUE 1R",
+                "QB1": "RAK SANDULT 1",
+                "QB2": "RAK SANDULT 2",
+                "QD1": "RAK HH 1",
+                "QD2": "RAK HH 2",
+                "QD3": "RAK HH 3",
+                "QD4": "RAK HH 4",
+                "QD5": "RAK HH 5",
+                "QD6": "RAK HH 6",
+                "QE1": "RAK MISCSTA 2R 1",
+                "QE2": "RAK MISCSTA 2R 2",
+                "QF1": "ACR MISC",
+                "QH1": "WS / GD KARAKTER",
+                "QI1": "WDU CSP STICKER",
+                "QJ1": "WS AKSESORIS",
+                "QJ2": "WS AKSESORIS",
+                "QM1": "SIDE WS AKSESORIS",
+                "QO1": "AREA AMPLOP FESTIVE",
+                "QP1": "FDU SRK KERTAS KADO",
+                "QS1": "ACR STATIONARY BERTINGKAT",
+                "QU1": "ACR KAMPER",
+                "QV1": "GB AIRFRS+Under",
+                "QW1": "GB ALFA SNACK&MSKR",
+                "QY1": "ACR PET FOOD"
+            }
+        }
     };
 
-    const rakKeKategoriFood = {};
-    Object.entries(kategoriFoodMap).forEach(([namaKategori, daftarKode]) => {
-        daftarKode.forEach(kode => {
-            rakKeKategoriFood[kode.toUpperCase()] = namaKategori;
+    const masterRakLookup = {};
+    Object.entries(definisiKategoriRak).forEach(([catKey, catInfo]) => {
+        Object.entries(catInfo.items).forEach(([kode, deskripsi]) => {
+            masterRakLookup[kode.toUpperCase()] = {
+                catKey,
+                group: catInfo.group,
+                badge: catInfo.badge,
+                deskripsi
+            };
         });
     });
 
-    function getKategoriRak(kode, infoFirebase = {}) {
-        const kodeUpper = String(kode || '').toUpperCase();
-        if (rakKeKategoriFood[kodeUpper]) {
-            return rakKeKategoriFood[kodeUpper];
-        }
-        return infoFirebase.kategori || 'Lainnya';
-    }
+    const masterRakAwal = Object.keys(masterRakLookup);
 
-    // List Master Awal Rak Toko Fisik (termasuk seluruh kode kategori Food)
-    const masterRakAwal = [
-        "AA1", "AA2", "AA3", "AC0", "AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", 
-        "AC8", "AC9", "ACA", "ACB", "BA1", "BA2", "BA3", "CA1", "CA2", "CA3", "CA4", 
-        "CC1", "CC2", "CC3", "DA1", "DA2", "DA3", "DA4", "DA5", "DA6", "DA7", 
-        "DA8", "EA1", "EA2", "EA3", "EA4", "EA5", "EA6", "EA7", "FA0", "FA1", 
-        "FA2", "FA3", "FA4", "FA5", "FA6", "FA7", "FA8", "FA9", "GA1", "GB1", 
-        "GB2", "JA1", "JA2", "KA1", "KA2", "KA3", "KA4", "KA5", "KA6", "LA1", 
-        "LA2", "MA1", "MA2", "MA3", "OA1", "OA2", "QA1", "QB1", "QB2", "QD1", 
-        "QD2", "QD3", "QD4", "QD5", "QD6", "QE1", "QE2", "QV1", "QW1"
-    ];
+    function getMetaRak(kode, infoFirebase = {}) {
+        const kodeUpper = String(kode || '').toUpperCase();
+        if (masterRakLookup[kodeUpper]) {
+            return {
+                ...masterRakLookup[kodeUpper],
+                deskripsi: infoFirebase.deskripsi || masterRakLookup[kodeUpper].deskripsi
+            };
+        }
+        const savedCatKey = infoFirebase.catKey || 'LAINNYA';
+        const catInfo = definisiKategoriRak[savedCatKey];
+        return {
+            catKey: catInfo ? savedCatKey : 'LAINNYA',
+            group: catInfo ? catInfo.group : 'LAINNYA',
+            badge: catInfo ? catInfo.badge : 'Lainnya',
+            deskripsi: infoFirebase.deskripsi || ''
+        };
+    }
 
     // --- HELPER UNTUK TANGGAL & HITUNG MUNDUR ---
     function hitungTglBatasRetur(tglExpiredStr, kategoriRh) {
@@ -843,25 +1066,32 @@
         return new Date().toISOString().split('T')[0];
     }
 
+    function cocokFilterKategori(rak, filterKey) {
+        if (filterKey === 'SEMUA') return true;
+        if (filterKey === 'FOOD_ALL') return rak.group === 'FOOD';
+        if (filterKey === 'NONFOOD_ALL') return rak.group === 'NONFOOD';
+        return rak.catKey === filterKey;
+    }
+
     function renderTabelPlano() {
         const tbody = document.getElementById('rakTableBody');
         const kodeSet = new Set([...masterRakAwal, ...Object.keys(masterPlanoData)]);
         let daftarRak = Array.from(kodeSet).map(kode => {
             const info = masterPlanoData[kode] || {};
+            const meta = getMetaRak(kode, info);
             return {
                 kode,
-                kategori: getKategoriRak(kode, info),
+                deskripsi: meta.deskripsi,
+                catKey: meta.catKey,
+                group: meta.group,
+                badge: meta.badge,
                 sudahPlano: Boolean(info.sudahPlano),
                 petugas: info.petugas || '',
                 tanggal: info.tanggal || ''
             };
         });
 
-        if (filterKategoriAktif === 'FOOD_SEMUA') {
-            daftarRak = daftarRak.filter(rak => rak.kategori !== 'Lainnya');
-        } else if (filterKategoriAktif !== 'SEMUA') {
-            daftarRak = daftarRak.filter(rak => rak.kategori === filterKategoriAktif);
-        }
+        daftarRak = daftarRak.filter(rak => cocokFilterKategori(rak, filterKategoriAktif));
 
         if (metodeSortirPlano === 'abjad') {
             daftarRak.sort((a, b) => a.kode.localeCompare(b.kode));
@@ -882,13 +1112,17 @@
         daftarRak.forEach(rak => {
             const statusClass = rak.sudahPlano ? 'status-sudah' : 'status-belum';
             const statusText = rak.sudahPlano ? '✅ Sudah' : '❌ Belum';
+            const badgeClass = rak.group === 'FOOD' ? 'badge-food' : 'badge-nonfood';
             const safeKode = escapeJsAttr(rak.kode);
             const safePetugas = String(rak.petugas).replace(/"/g, '&quot;');
 
             tbody.innerHTML += `
                 <tr>
-                    <td style="font-weight:bold; color:#1e3a8a;">${rak.kode}</td>
-                    <td><span class="badge-kat">${rak.kategori}</span></td>
+                    <td style="font-weight:bold; color:#1e3a8a;">
+                        ${rak.kode}
+                        ${rak.deskripsi ? `<span class="rak-sub">${rak.deskripsi}</span>` : ''}
+                    </td>
+                    <td><span class="${badgeClass}">${rak.badge}</span></td>
                     <td style="text-align:center;">
                         <button class="btn-status-plano ${statusClass}" onclick="window.toggleStatusPlano('${safeKode}')">${statusText}</button>
                     </td>
@@ -931,10 +1165,12 @@
 
     window.toggleStatusPlano = function(kode) {
         const current = masterPlanoData[kode] || {};
+        const meta = getMetaRak(kode, current);
         const nextStatus = !current.sudahPlano;
         const nextTanggal = nextStatus ? (current.tanggal || getTodayIso()) : '';
         update(ref(db, `list_rh/plano_rak/${kode}`), {
-            kategori: getKategoriRak(kode, current),
+            catKey: meta.catKey,
+            deskripsi: meta.deskripsi,
             sudahPlano: nextStatus,
             petugas: current.petugas || '',
             tanggal: nextTanggal
@@ -943,8 +1179,10 @@
 
     window.updateFieldPlano = function(kode, field, value) {
         const current = masterPlanoData[kode] || {};
+        const meta = getMetaRak(kode, current);
         const updates = {
-            kategori: getKategoriRak(kode, current),
+            catKey: meta.catKey,
+            deskripsi: meta.deskripsi,
             sudahPlano: field === 'tanggal' && value ? true : Boolean(current.sudahPlano),
             petugas: current.petugas || '',
             tanggal: current.tanggal || '',
@@ -954,18 +1192,22 @@
     }
 
     window.jalankanTambahRak = function() {
-        const input = document.getElementById('inputRakBaru');
+        const inputKode = document.getElementById('inputRakBaru');
+        const inputDesk = document.getElementById('inputDeskripsiRakBaru');
         const selectKat = document.getElementById('inputKategoriRakBaru');
-        const kodeBaru = input.value.trim().toUpperCase();
+        const kodeBaru = inputKode.value.trim().toUpperCase();
+        const deskripsiBaru = inputDesk.value.trim().toUpperCase();
         if (!kodeBaru) return alert("Masukkan kode rak terlebih dahulu.");
-        const kategoriDipilih = rakKeKategoriFood[kodeBaru] || selectKat.value;
+        const metaBawaan = masterRakLookup[kodeBaru];
         update(ref(db, `list_rh/plano_rak/${kodeBaru}`), {
-            kategori: kategoriDipilih,
+            catKey: metaBawaan ? metaBawaan.catKey : selectKat.value,
+            deskripsi: deskripsiBaru || (metaBawaan ? metaBawaan.deskripsi : ''),
             sudahPlano: false,
             petugas: '',
             tanggal: ''
         }).then(() => {
-            input.value = '';
+            inputKode.value = '';
+            inputDesk.value = '';
         });
     }
 
