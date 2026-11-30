@@ -228,6 +228,19 @@
         }
         .status-sudah { background-color: #16a34a; }
         .status-belum { background-color: #dc2626; }
+        .tgl-auto-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #166534;
+            background-color: #dcfce7;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .tgl-kosong {
+            color: #94a3b8;
+            font-size: 12px;
+        }
     </style>
 </head>
 <body>
@@ -412,7 +425,7 @@
                     <th style="padding: 10px; text-align: left; font-size: 13px;">Kategori</th>
                     <th style="padding: 10px; text-align: center; font-size: 13px; width: 120px;">Status Plano</th>
                     <th style="padding: 10px; text-align: center; font-size: 13px; width: 180px;">Nama Petugas</th>
-                    <th style="padding: 10px; text-align: center; font-size: 13px; width: 160px;">Tanggal Plano</th>
+                    <th style="padding: 10px; text-align: center; font-size: 13px; width: 150px;">Tanggal Plano (Otomatis)</th>
                 </tr>
             </thead>
             <tbody id="rakTableBody">
@@ -1062,8 +1075,12 @@
     }
 
     // --- LOGIKA STATUS PLANO RAK TOKO ---
-    function getTodayIso() {
-        return new Date().toISOString().split('T')[0];
+    function getTodayLocalIso() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
     function cocokFilterKategori(rak, filterKey) {
@@ -1079,15 +1096,16 @@
         let daftarRak = Array.from(kodeSet).map(kode => {
             const info = masterPlanoData[kode] || {};
             const meta = getMetaRak(kode, info);
+            const sudahPlano = Boolean(info.sudahPlano);
             return {
                 kode,
                 deskripsi: meta.deskripsi,
                 catKey: meta.catKey,
                 group: meta.group,
                 badge: meta.badge,
-                sudahPlano: Boolean(info.sudahPlano),
+                sudahPlano,
                 petugas: info.petugas || '',
-                tanggal: info.tanggal || ''
+                tanggal: sudahPlano ? (info.tanggal || '') : ''
             };
         });
 
@@ -1115,6 +1133,9 @@
             const badgeClass = rak.group === 'FOOD' ? 'badge-food' : 'badge-nonfood';
             const safeKode = escapeJsAttr(rak.kode);
             const safePetugas = String(rak.petugas).replace(/"/g, '&quot;');
+            const tglHtml = rak.sudahPlano && rak.tanggal
+                ? `<span class="tgl-auto-badge">📅 ${formatTglTeks(rak.tanggal)}</span>`
+                : `<span class="tgl-kosong">-</span>`;
 
             tbody.innerHTML += `
                 <tr>
@@ -1127,10 +1148,10 @@
                         <button class="btn-status-plano ${statusClass}" onclick="window.toggleStatusPlano('${safeKode}')">${statusText}</button>
                     </td>
                     <td>
-                        <input type="text" class="plano-input" placeholder="Nama petugas" value="${safePetugas}" onchange="window.updateFieldPlano('${safeKode}', 'petugas', this.value)">
+                        <input type="text" class="plano-input" placeholder="Nama petugas" value="${safePetugas}" onchange="window.updatePetugasPlano('${safeKode}', this.value)">
                     </td>
-                    <td>
-                        <input type="date" class="plano-input" value="${rak.tanggal}" onchange="window.updateFieldPlano('${safeKode}', 'tanggal', this.value)">
+                    <td style="text-align:center;">
+                        ${tglHtml}
                     </td>
                 </tr>
             `;
@@ -1167,7 +1188,7 @@
         const current = masterPlanoData[kode] || {};
         const meta = getMetaRak(kode, current);
         const nextStatus = !current.sudahPlano;
-        const nextTanggal = nextStatus ? (current.tanggal || getTodayIso()) : '';
+        const nextTanggal = nextStatus ? getTodayLocalIso() : '';
         update(ref(db, `list_rh/plano_rak/${kode}`), {
             catKey: meta.catKey,
             deskripsi: meta.deskripsi,
@@ -1177,18 +1198,18 @@
         });
     }
 
-    window.updateFieldPlano = function(kode, field, value) {
+    window.updatePetugasPlano = function(kode, petugasBaru) {
         const current = masterPlanoData[kode] || {};
         const meta = getMetaRak(kode, current);
-        const updates = {
+        const namaTrim = petugasBaru.trim();
+        const sudahPlano = Boolean(current.sudahPlano);
+        update(ref(db, `list_rh/plano_rak/${kode}`), {
             catKey: meta.catKey,
             deskripsi: meta.deskripsi,
-            sudahPlano: field === 'tanggal' && value ? true : Boolean(current.sudahPlano),
-            petugas: current.petugas || '',
-            tanggal: current.tanggal || '',
-            [field]: value
-        };
-        update(ref(db, `list_rh/plano_rak/${kode}`), updates);
+            sudahPlano,
+            petugas: namaTrim,
+            tanggal: sudahPlano ? (current.tanggal || getTodayLocalIso()) : ''
+        });
     }
 
     window.jalankanTambahRak = function() {
