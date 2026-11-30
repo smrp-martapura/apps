@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIST RH - Retur & Expired</title>
+    <title>LIST RH & PLANO RAK - 1GCX</title>
     
     <!-- Manifest Tunggal via Data URI -->
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22LIST%20RH%22,%22short_name%22:%22LIST%20RH%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f4f6f9%22,%22theme_color%22:%22%23e74c3c%22,%22orientation%22:%22portrait-primary%22,%22icons%22:[{%22src%22:%22https://dummyimage.com/512x512/e74c3c/ffffff.png%26text=EXPIRED%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22LIST%20RH%20%26%20PLANO%22,%22short_name%22:%22LIST%20RH%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f4f6f9%22,%22theme_color%22:%22%23e74c3c%22,%22orientation%22:%22portrait-primary%22,%22icons%22:[{%22src%22:%22https://dummyimage.com/512x512/e74c3c/ffffff.png%26text=EXPIRED%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
     <meta name="theme-color" content="#e74c3c">
     
     <style>
@@ -48,12 +48,56 @@
             color: white;
             padding: 15px;
             border-radius: 6px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         .store-banner h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
         .store-banner p { margin: 5px 0 0 0; font-size: 13px; color: #bdc3c7; font-weight: bold; }
 
-        .status-cloud { text-align: center; color: #27ae60; font-size: 12px; margin-bottom: 20px; font-weight: bold;}
+        .status-cloud { text-align: center; color: #27ae60; font-size: 12px; margin-bottom: 16px; font-weight: bold; }
+
+        /* 2 Menu Utama */
+        .main-menu-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .main-menu-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 14px 12px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .main-menu-btn:hover {
+            border-color: #34495e;
+            background-color: #eef2f6;
+        }
+        .main-menu-btn.active {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border-color: #1e3a8a;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+        .menu-badge {
+            font-size: 12px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        .menu-panel {
+            display: none;
+        }
+        .menu-panel.active {
+            display: block;
+        }
         
         .section-title {
             background-color: #34495e;
@@ -241,6 +285,12 @@
             color: #94a3b8;
             font-size: 12px;
         }
+
+        @media (max-width: 600px) {
+            .main-menu-nav {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -253,202 +303,168 @@
 
     <div class="store-banner">
         <h1>1GCX (SIMPANG MARTAPURA)</h1>
-        <p>MANAJEMEN KONTROL JADWAL RETUR & EXPIRED</p>
+        <p>MANAJEMEN KONTROL JADWAL RETUR, EXPIRED & PLANO RAK</p>
     </div>
     
     <div class="status-cloud">☁️ Connected to Firebase Singapore Cloud: smrp-martapura-app/list_rh</div>
-    
-    <!-- SECTION 1: BAGIAN TOKO -->
-    <div class="section-title">🛒 AREA TOKO (Satuan Pcs/Eceran)</div>
-    <div class="form-group">
-        <input type="text" id="toko_deskripsi" placeholder="Nama / Deskripsi Barang Toko" required>
-        <select id="toko_rh">
-            <option value="RH14">RH14</option>
-            <option value="RH30">RH30</option>
-            <option value="RH60">RH60</option>
-            <option value="RH90">RH90</option>
-            <option value="RH180">RH180</option>
-        </select>
-        <input type="date" id="toko_tglExpired" required>
-        <input type="number" id="toko_qty" placeholder="Qty (Pcs)" min="1" required>
-        <button class="btn-add" onclick="window.tambahItemToko()">Tambah Ke Toko</button>
+
+    <!-- 2 MENU UTAMA -->
+    <div class="main-menu-nav" role="tablist" aria-label="Menu Utama">
+        <button id="menuBtn_rh" class="main-menu-btn active" onclick="window.pilihMenuUtama('rh')">
+            <span>📋 LIST RH (Retur & Expired)</span>
+            <span id="ringkasanRH" class="menu-badge">Toko: 0 item • Gudang: 0 item</span>
+        </button>
+        <button id="menuBtn_plano" class="main-menu-btn" onclick="window.pilihMenuUtama('plano')">
+            <span>📌 PLANO RAK TOKO</span>
+            <span id="ringkasanPlano" class="menu-badge">Plano: 0 / 0 rak</span>
+        </button>
     </div>
 
-    <!-- KOTAK PENCARIAN AREA TOKO -->
-    <div class="search-container">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="toko_pencarian" class="input-search" placeholder="Cari nama barang di tabel toko..." oninput="window.filterTabelToko()">
-    </div>
-
-    <div class="action-group">
-        <button class="btn-copy" onclick="window.simpanDanSalinTokoWA()">📋 Simpan & Salin Semua Data Toko</button>
-        <button class="btn-clear" onclick="window.hapusSemuaToko()">🗑️ Bersihkan Tabel Toko</button>
-    </div>
-
-    <div style="overflow-x: auto;">
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Deskripsi Barang (Toko)</th>
-                    <th>Kategori</th>
-                    <th>Tgl Expired</th>
-                    <th>Batas Retur</th>
-                    <th>Qty (Pcs)</th>
-                    <th>Hitung Mundur Retur</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="toko_tabelBody">
-                <tr><td colspan="8" style="text-align:center;">Mengambil data Toko...</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <br><hr><br>
-
-    <!-- SECTION 2: BAGIAN GUDANG -->
-    <div class="section-title section-gudang">📦 AREA GUDANG (Satuan DOS)</div>
-    <div class="form-group">
-        <input type="text" id="gudang_deskripsi" placeholder="Nama / Deskripsi Barang Gudang" required>
-        <select id="gudang_rh">
-            <option value="RH14">RH14</option>
-            <option value="RH30">RH30</option>
-            <option value="RH60">RH60</option>
-            <option value="RH90">RH90</option>
-            <option value="RH180">RH180</option>
-        </select>
-        <input type="date" id="gudang_tglExpired" required>
-        <input type="number" id="gudang_qty" placeholder="Qty (Dos)" min="1" required>
-        <button class="btn-add" style="background-color: #e67e22;" onclick="window.tambahItemGudang()">Tambah Ke Gudang</button>
-    </div>
-
-    <!-- KOTAK PENCARIAN AREA GUDANG -->
-    <div class="search-container">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="gudang_pencarian" class="input-search input-search-gudang" placeholder="Cari nama barang di tabel gudang..." oninput="window.filterTabelGudang()">
-    </div>
-
-    <div class="action-group">
-        <button class="btn-copy-gudang" onclick="window.simpanDanSalinGudangWA()">📋 Simpan & Salin Semua Data Gudang</button>
-        <button class="btn-clear" onclick="window.hapusSemuaGudang()">🗑️ Bersihkan Tabel Gudang</button>
-    </div>
-
-    <div style="overflow-x: auto;">
-        <table>
-            <thead>
-                <tr>
-                    <th class="th-gudang">No</th>
-                    <th class="th-gudang">Deskripsi Barang (Gudang)</th>
-                    <th class="th-gudang">Kategori</th>
-                    <th class="th-gudang">Tgl Expired</th>
-                    <th class="th-gudang">Batas Retur</th>
-                    <th class="th-gudang">Qty (Dos)</th>
-                    <th class="th-gudang">Hitung Mundur Retur</th>
-                    <th class="th-gudang">Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="gudang_tabelBody">
-                <tr><td colspan="8" style="text-align:center;">Mengambil data Gudang...</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <br><hr><br>
-
-    <!-- SECTION 3: REKAYASA RIWAYAT TERHAPUS (HISTORY BACKUP) -->
-    <div class="section-title section-history">🕒 RIWAYAT ITEM TERHAPUS (Cadangan Pemulihan Data)</div>
-    <div class="action-group" style="justify-content: flex-end;">
-        <button class="btn-clear" style="background-color: #7f8c8d;" onclick="window.hapusSemuaHistoryPermanen()">🗑️ Bersihkan Semua Riwayat Permanen</button>
-    </div>
-    <div style="overflow-x: auto;">
-        <table>
-            <thead>
-                <tr>
-                    <th class="th-history">No</th>
-                    <th class="th-history">Asal Area</th>
-                    <th class="th-history">Deskripsi Barang</th>
-                    <th class="th-history">Kategori</th>
-                    <th class="th-history">Tgl Expired</th>
-                    <th class="th-history">Batas Retur</th>
-                    <th class="th-history">Qty</th>
-                    <th class="th-history">Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="history_tabelBody">
-                <tr><td colspan="8" style="text-align:center; color:#999;">Belum ada riwayat penghapusan data.</td></tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<!-- ================= SEKSI TAMBAHAN: LIST RAK SUDAH DI-PLANO ================= -->
-<div class="container" style="background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); margin-top: 25px;">
-    <h2 style="color: #1e3a8a; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; font-size: 16px; text-align: left;">
-        📌 Status Plano Rak Toko
-    </h2>
-    <div id="cloudStatusRak" style="font-size: 11px; color: #64748b; text-align: right; margin-top: -35px; margin-bottom: 20px; font-style: italic;">Cloud Sync: Menghubungkan...</div>
-
-    <!-- PANEL FILTER KATEGORI & TOMBOL SORTIR -->
-    <div class="sort-panel">
-        <span class="sort-label">🏷️ Kategori:</span>
-        <select id="filterKategoriPlano" class="filter-select" onchange="window.ubahFilterKategoriPlano(this.value)">
-            <option value="SEMUA">Semua Rak</option>
-            <option value="FOOD_ALL">🍽️ Semua FOOD</option>
-            <option value="FOOD_BEV">FOOD: Beverages / Chiller</option>
-            <option value="FOOD_BRK">FOOD: Breakfast / Staple / Noodle</option>
-            <option value="FOOD_BSC">FOOD: Bisc + Confect / Snack</option>
-            <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
-            <option value="FOOD_BRD">FOOD: Bread / Keju</option>
-            <option value="NONFOOD_ALL">🧴 Semua NON FOOD</option>
-            <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
-            <option value="NONFOOD_BW">NON FOOD: BW</option>
-            <option value="NONFOOD_TOY">NON FOOD: Toys</option>
-            <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
-            <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stationery / Pet</option>
-            <option value="LAINNYA">Lainnya</option>
-        </select>
-
-        <span class="sort-label">🔀 Sortir:</span>
-        <button class="btn-sort active" id="sort_abjad" onclick="window.ubahMetodeSortir('abjad')">🔤 Nama Rak (A-Z)</button>
-        <button class="btn-sort" id="sort_belum" onclick="window.ubahMetodeSortir('belum_plano')">❌ Belum Plano</button>
-        <button class="btn-sort" id="sort_sudah" onclick="window.ubahMetodeSortir('sudah_plano')">✅ Sudah Plano</button>
-        <button class="btn-sort" id="sort_tanggal" onclick="window.ubahMetodeSortir('tanggal')">📅 Tanggal Terbaru</button>
-    </div>
-
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background-color: #1e3a8a; color: white;">
-                    <th style="padding: 10px; text-align: left; font-size: 13px;">Kode & Deskripsi Rak</th>
-                    <th style="padding: 10px; text-align: left; font-size: 13px;">Kategori</th>
-                    <th style="padding: 10px; text-align: center; font-size: 13px; width: 120px;">Status Plano</th>
-                    <th style="padding: 10px; text-align: center; font-size: 13px; width: 180px;">Nama Petugas</th>
-                    <th style="padding: 10px; text-align: center; font-size: 13px; width: 150px;">Tanggal Plano (Otomatis)</th>
-                </tr>
-            </thead>
-            <tbody id="rakTableBody">
-            </tbody>
-        </table>
-    </div>
-
-    <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #3b82f6; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 150px;">
-            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kode Rak Baru</label>
-            <input type="text" id="inputRakBaru" placeholder="Contoh: ZA1" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+    <!-- ================= MENU 1: LIST RH ================= -->
+    <div id="panel_rh" class="menu-panel active">
+        <!-- SECTION 1: BAGIAN TOKO -->
+        <div class="section-title">🛒 AREA TOKO (Satuan Pcs/Eceran)</div>
+        <div class="form-group">
+            <input type="text" id="toko_deskripsi" placeholder="Nama / Deskripsi Barang Toko" required>
+            <select id="toko_rh">
+                <option value="RH14">RH14</option>
+                <option value="RH30">RH30</option>
+                <option value="RH60">RH60</option>
+                <option value="RH90">RH90</option>
+                <option value="RH180">RH180</option>
+            </select>
+            <input type="date" id="toko_tglExpired" required>
+            <input type="number" id="toko_qty" placeholder="Qty (Pcs)" min="1" required>
+            <button class="btn-add" onclick="window.tambahItemToko()">Tambah Ke Toko</button>
         </div>
-        <div style="flex: 1; min-width: 180px;">
-            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Deskripsi Rak</label>
-            <input type="text" id="inputDeskripsiRakBaru" placeholder="Contoh: REG BEVERAGES 4" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+
+        <!-- KOTAK PENCARIAN AREA TOKO -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="toko_pencarian" class="input-search" placeholder="Cari nama barang di tabel toko..." oninput="window.filterTabelToko()">
         </div>
-        <div style="min-width: 210px;">
-            <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kategori Rak</label>
-            <select id="inputKategoriRakBaru" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: white;">
+
+        <div class="action-group">
+            <button class="btn-copy" onclick="window.simpanDanSalinTokoWA()">📋 Simpan & Salin Semua Data Toko</button>
+            <button class="btn-clear" onclick="window.hapusSemuaToko()">🗑️ Bersihkan Tabel Toko</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Deskripsi Barang (Toko)</th>
+                        <th>Kategori</th>
+                        <th>Tgl Expired</th>
+                        <th>Batas Retur</th>
+                        <th>Qty (Pcs)</th>
+                        <th>Hitung Mundur Retur</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="toko_tabelBody">
+                    <tr><td colspan="8" style="text-align:center;">Mengambil data Toko...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br><hr><br>
+
+        <!-- SECTION 2: BAGIAN GUDANG -->
+        <div class="section-title section-gudang">📦 AREA GUDANG (Satuan DOS)</div>
+        <div class="form-group">
+            <input type="text" id="gudang_deskripsi" placeholder="Nama / Deskripsi Barang Gudang" required>
+            <select id="gudang_rh">
+                <option value="RH14">RH14</option>
+                <option value="RH30">RH30</option>
+                <option value="RH60">RH60</option>
+                <option value="RH90">RH90</option>
+                <option value="RH180">RH180</option>
+            </select>
+            <input type="date" id="gudang_tglExpired" required>
+            <input type="number" id="gudang_qty" placeholder="Qty (Dos)" min="1" required>
+            <button class="btn-add" style="background-color: #e67e22;" onclick="window.tambahItemGudang()">Tambah Ke Gudang</button>
+        </div>
+
+        <!-- KOTAK PENCARIAN AREA GUDANG -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="gudang_pencarian" class="input-search input-search-gudang" placeholder="Cari nama barang di tabel gudang..." oninput="window.filterTabelGudang()">
+        </div>
+
+        <div class="action-group">
+            <button class="btn-copy-gudang" onclick="window.simpanDanSalinGudangWA()">📋 Simpan & Salin Semua Data Gudang</button>
+            <button class="btn-clear" onclick="window.hapusSemuaGudang()">🗑️ Bersihkan Tabel Gudang</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="th-gudang">No</th>
+                        <th class="th-gudang">Deskripsi Barang (Gudang)</th>
+                        <th class="th-gudang">Kategori</th>
+                        <th class="th-gudang">Tgl Expired</th>
+                        <th class="th-gudang">Batas Retur</th>
+                        <th class="th-gudang">Qty (Dos)</th>
+                        <th class="th-gudang">Hitung Mundur Retur</th>
+                        <th class="th-gudang">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="gudang_tabelBody">
+                    <tr><td colspan="8" style="text-align:center;">Mengambil data Gudang...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br><hr><br>
+
+        <!-- SECTION 3: REKAYASA RIWAYAT TERHAPUS (HISTORY BACKUP) -->
+        <div class="section-title section-history">🕒 RIWAYAT ITEM TERHAPUS (Cadangan Pemulihan Data)</div>
+        <div class="action-group" style="justify-content: flex-end;">
+            <button class="btn-clear" style="background-color: #7f8c8d;" onclick="window.hapusSemuaHistoryPermanen()">🗑️ Bersihkan Semua Riwayat Permanen</button>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="th-history">No</th>
+                        <th class="th-history">Asal Area</th>
+                        <th class="th-history">Deskripsi Barang</th>
+                        <th class="th-history">Kategori</th>
+                        <th class="th-history">Tgl Expired</th>
+                        <th class="th-history">Batas Retur</th>
+                        <th class="th-history">Qty</th>
+                        <th class="th-history">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="history_tabelBody">
+                    <tr><td colspan="8" style="text-align:center; color:#999;">Belum ada riwayat penghapusan data.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= MENU 2: PLANO RAK TOKO ================= -->
+    <div id="panel_plano" class="menu-panel">
+        <h2 style="color: #1e3a8a; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; font-size: 16px; text-align: left;">
+            📌 Status Plano Rak Toko
+        </h2>
+        <div id="cloudStatusRak" style="font-size: 11px; color: #64748b; text-align: right; margin-top: -35px; margin-bottom: 20px; font-style: italic;">Cloud Sync: Menghubungkan...</div>
+
+        <!-- PANEL FILTER KATEGORI & TOMBOL SORTIR -->
+        <div class="sort-panel">
+            <span class="sort-label">🏷️ Kategori:</span>
+            <select id="filterKategoriPlano" class="filter-select" onchange="window.ubahFilterKategoriPlano(this.value)">
+                <option value="SEMUA">Semua Rak</option>
+                <option value="FOOD_ALL">🍽️ Semua FOOD</option>
                 <option value="FOOD_BEV">FOOD: Beverages / Chiller</option>
                 <option value="FOOD_BRK">FOOD: Breakfast / Staple / Noodle</option>
                 <option value="FOOD_BSC">FOOD: Bisc + Confect / Snack</option>
                 <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
                 <option value="FOOD_BRD">FOOD: Bread / Keju</option>
+                <option value="NONFOOD_ALL">🧴 Semua NON FOOD</option>
                 <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
                 <option value="NONFOOD_BW">NON FOOD: BW</option>
                 <option value="NONFOOD_TOY">NON FOOD: Toys</option>
@@ -456,8 +472,57 @@
                 <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stationery / Pet</option>
                 <option value="LAINNYA">Lainnya</option>
             </select>
+
+            <span class="sort-label">🔀 Sortir:</span>
+            <button class="btn-sort active" id="sort_abjad" onclick="window.ubahMetodeSortir('abjad')">🔤 Nama Rak (A-Z)</button>
+            <button class="btn-sort" id="sort_belum" onclick="window.ubahMetodeSortir('belum_plano')">❌ Belum Plano</button>
+            <button class="btn-sort" id="sort_sudah" onclick="window.ubahMetodeSortir('sudah_plano')">✅ Sudah Plano</button>
+            <button class="btn-sort" id="sort_tanggal" onclick="window.ubahMetodeSortir('tanggal')">📅 Tanggal Terbaru</button>
         </div>
-        <button onclick="window.jalankanTambahRak()" style="background-color: #3b82f6; color: white; border: none; padding: 9px 18px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer;">+ Tambah Rak</button>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #1e3a8a; color: white;">
+                        <th style="padding: 10px; text-align: left; font-size: 13px;">Kode & Deskripsi Rak</th>
+                        <th style="padding: 10px; text-align: left; font-size: 13px;">Kategori</th>
+                        <th style="padding: 10px; text-align: center; font-size: 13px; width: 120px;">Status Plano</th>
+                        <th style="padding: 10px; text-align: center; font-size: 13px; width: 180px;">Nama Petugas</th>
+                        <th style="padding: 10px; text-align: center; font-size: 13px; width: 150px;">Tanggal Plano (Otomatis)</th>
+                    </tr>
+                </thead>
+                <tbody id="rakTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #3b82f6; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 150px;">
+                <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kode Rak Baru</label>
+                <input type="text" id="inputRakBaru" placeholder="Contoh: ZA1" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+            </div>
+            <div style="flex: 1; min-width: 180px;">
+                <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Deskripsi Rak</label>
+                <input type="text" id="inputDeskripsiRakBaru" placeholder="Contoh: REG BEVERAGES 4" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+            </div>
+            <div style="min-width: 210px;">
+                <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #1e3a8a;">Kategori Rak</label>
+                <select id="inputKategoriRakBaru" style="width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: white;">
+                    <option value="FOOD_BEV">FOOD: Beverages / Chiller</option>
+                    <option value="FOOD_BRK">FOOD: Breakfast / Staple / Noodle</option>
+                    <option value="FOOD_BSC">FOOD: Bisc + Confect / Snack</option>
+                    <option value="FOOD_COC">FOOD: COC - Candy / Chocolate</option>
+                    <option value="FOOD_BRD">FOOD: Bread / Keju</option>
+                    <option value="NONFOOD_BBY">NON FOOD: Baby / Milk + Diapers / Med</option>
+                    <option value="NONFOOD_BW">NON FOOD: BW</option>
+                    <option value="NONFOOD_TOY">NON FOOD: Toys</option>
+                    <option value="NONFOOD_PC">NON FOOD: Personal Care</option>
+                    <option value="NONFOOD_HH">NON FOOD: Household / Misc / Stationery / Pet</option>
+                    <option value="LAINNYA">Lainnya</option>
+                </select>
+            </div>
+            <button onclick="window.jalankanTambahRak()" style="background-color: #3b82f6; color: white; border: none; padding: 9px 18px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer;">+ Tambah Rak</button>
+        </div>
     </div>
 </div>
 
@@ -495,6 +560,25 @@
     let masterPlanoData = {}; 
     let metodeSortirPlano = 'abjad';
     let filterKategoriAktif = 'SEMUA';
+
+    // --- NAVIGASI 2 MENU UTAMA ---
+    window.pilihMenuUtama = function(menu) {
+        const isRh = menu === 'rh';
+        document.getElementById('menuBtn_rh').classList.toggle('active', isRh);
+        document.getElementById('menuBtn_plano').classList.toggle('active', !isRh);
+        document.getElementById('panel_rh').classList.toggle('active', isRh);
+        document.getElementById('panel_plano').classList.toggle('active', !isRh);
+    }
+
+    function updateRingkasanRH() {
+        const jmlToko = Object.keys(rawTokoData).length;
+        const jmlGudang = Object.keys(rawGudangData).length;
+        document.getElementById('ringkasanRH').textContent = `Toko: ${jmlToko} item • Gudang: ${jmlGudang} item`;
+    }
+
+    function updateRingkasanPlano(totalRak, sudahPlanoCount) {
+        document.getElementById('ringkasanPlano').textContent = `Plano: ${sudahPlanoCount} / ${totalRak} rak`;
+    }
 
     // Definisi Kategori Rak Revisi (FOOD & NON FOOD)
     const definisiKategoriRak = {
@@ -820,6 +904,7 @@
     onValue(tokoRef, (snapshot) => {
         const data = snapshot.val();
         rawTokoData = data || {};
+        updateRingkasanRH();
         const tbody = document.getElementById('toko_tabelBody');
         tbody.innerHTML = '';
         let itemsTemp = [];
@@ -912,6 +997,7 @@
     onValue(gudangRef, (snapshot) => {
         const data = snapshot.val();
         rawGudangData = data || {};
+        updateRingkasanRH();
         const tbody = document.getElementById('gudang_tabelBody');
         tbody.innerHTML = '';
         let itemsTemp = [];
@@ -1083,7 +1169,7 @@
     function renderTabelPlano() {
         const tbody = document.getElementById('rakTableBody');
         const kodeSet = new Set([...masterRakAwal, ...Object.keys(masterPlanoData)]);
-        let daftarRak = Array.from(kodeSet).map(kode => {
+        const semuaRak = Array.from(kodeSet).map(kode => {
             const info = masterPlanoData[kode] || {};
             const meta = getMetaRak(kode, info);
             const sudahPlano = Boolean(info.sudahPlano);
@@ -1099,7 +1185,10 @@
             };
         });
 
-        daftarRak = daftarRak.filter(rak => cocokFilterKategori(rak, filterKategoriAktif));
+        const sudahCount = semuaRak.filter(r => r.sudahPlano).length;
+        updateRingkasanPlano(semuaRak.length, sudahCount);
+
+        let daftarRak = semuaRak.filter(rak => cocokFilterKategori(rak, filterKategoriAktif));
 
         if (metodeSortirPlano === 'abjad') {
             daftarRak.sort((a, b) => a.kode.localeCompare(b.kode));
