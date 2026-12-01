@@ -1,643 +1,310 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitoring Kasir - SMRP Martapura</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Kasir — SMRP Martapura</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     @media print {
-      @page {
-        size: landscape;
-        margin: 10mm;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 10px;
-      }
-      .no-print,
-      #loginSection,
-      #adminPanel,
-      #laporanFormSection {
-        display: none !important;
-      }
-      #dashboardSection {
-        display: block !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .print-break-inside {
-        break-inside: avoid;
-      }
-      .print-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      .print-dark-panel {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      .print-dark-panel p,
-      .print-dark-panel span,
-      .print-dark-panel td,
-      .print-dark-panel th,
-      .print-dark-panel li,
-      .print-dark-panel h2 {
-        color: #0f172a !important;
-      }
-      .print-dark-sub {
-        background: #f8fafc !important;
-        border-color: #cbd5e1 !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- HALAMAN LOGIN -->
-  <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border border-slate-200">
-      <h1 class="text-2xl font-bold text-center text-blue-700 mb-2">Monitoring Kasir</h1>
-      <p class="text-sm text-center text-slate-500 mb-6">Masukkan NIK untuk masuk ke sistem</p>
-      
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">NIK Karyawan</label>
-          <input type="text" id="nikInput" required autocomplete="off" placeholder="Contoh: 19012226" 
-            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-        </div>
-        <p id="loginError" class="text-red-500 text-sm hidden">NIK tidak terdaftar!</p>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
-          Masuk
+  <!-- HEADER -->
+  <header class="bg-red-700 text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR — SMRP MARTAPURA</h1>
+        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Rekap Closing &amp; Export PDF</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span id="syncStatus" class="bg-red-800/80 px-3 py-1 rounded-full">Siap</span>
+        <button onclick="loadAllData()" class="bg-white text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition">
+          Refresh Data
         </button>
-        <a href="index.html" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-lg transition flex items-center justify-center text-sm">
-          ← Kembali ke Menu Utama
-        </a>
-      </form>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <!-- HALAMAN DASHBOARD -->
-  <div id="dashboardSection" class="hidden max-w-7xl mx-auto p-4 md:p-6 space-y-6">
-    <!-- Header -->
-    <header class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4 print-card">
-      <div>
-        <h1 class="text-xl font-bold text-slate-800">Monitoring Target & Actual Kasir</h1>
-        <p class="text-sm text-slate-500">Login sebagai: <span id="userInfo" class="font-semibold text-blue-600"></span></p>
-        <p id="pdfPeriodeInfo" class="text-xs text-slate-500 mt-0.5">Periode Klosingan: <span id="labelBulanAktif" class="font-semibold text-slate-700">-</span></p>
-      </div>
-      <div class="flex flex-wrap gap-2 no-print">
-        <button type="button" onclick="saveClosingPDF()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold shadow-sm transition">
-          📄 Save PDF Klosingan
-        </button>
-        <button type="button" onclick="loadData()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-medium">
-          ↻ Refresh Data
-        </button>
-        <a href="index.html" class="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-sm font-medium flex items-center">
-          🏠 Menu Utama
-        </a>
-        <button type="button" onclick="logout()" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-sm font-medium">
-          Keluar
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- TARGET TETAP -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Target Tetap Program (Sheet: Target_Aktif)</h2>
+          <p class="text-xs text-slate-500">Digunakan sebagai acuan persentase pencapaian (% Acv) setiap laporan shift</p>
+        </div>
+        <button onclick="saveTargets()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
+          Simpan Target Tetap
         </button>
       </div>
-    </header>
-
-    <!-- PANEL ADMIN (UPDATE TARGET SATU PER SATU) -->
-    <section id="adminPanel" class="hidden bg-amber-50 border border-amber-200 p-5 rounded-xl shadow-sm space-y-4 no-print">
-      <div>
-        <h2 class="text-lg font-bold text-amber-900 mb-1">Panel Admin: Update Target Tetap Harian/Shift</h2>
-        <p class="text-xs text-amber-700">Seluruh target bersifat tetap per shift dan tidak berkurang otomatis saat laporan masuk.</p>
-      </div>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
-        <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2">
-          <label class="block text-xs font-bold text-amber-900">Serba Gratis</label>
-          <input type="number" id="adm_sg" placeholder="Nilai baru" class="w-full px-3 py-1.5 border border-amber-300 rounded text-sm">
-          <button type="button" onclick="updateTargetSingle('sg', document.getElementById('adm_sg').value)" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-1.5 rounded">Update SG</button>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Serba Gratis (SG)</label>
+          <input id="target_sg" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
-        <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2">
-          <label class="block text-xs font-bold text-amber-900">PSM</label>
-          <input type="number" id="adm_psm" placeholder="Nilai baru" class="w-full px-3 py-1.5 border border-amber-300 rounded text-sm">
-          <button type="button" onclick="updateTargetSingle('psm', document.getElementById('adm_psm').value)" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-1.5 rounded">Update PSM</button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">PSM</label>
+          <input id="target_psm" type="number" min="0" value="60" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
-        <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2">
-          <label class="block text-xs font-bold text-amber-900">PWP</label>
-          <input type="number" id="adm_pwp" placeholder="Nilai baru" class="w-full px-3 py-1.5 border border-amber-300 rounded text-sm">
-          <button type="button" onclick="updateTargetSingle('pwp', document.getElementById('adm_pwp').value)" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-1.5 rounded">Update PWP</button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">PWP</label>
+          <input id="target_pwp" type="number" min="0" value="40" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
-        <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2">
-          <label class="block text-xs font-bold text-amber-900">Seger</label>
-          <input type="number" id="adm_seger" placeholder="Nilai baru" class="w-full px-3 py-1.5 border border-amber-300 rounded text-sm">
-          <button type="button" onclick="updateTargetSingle('seger', document.getElementById('adm_seger').value)" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-1.5 rounded">Update Seger</button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Seger</label>
+          <input id="target_seger" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
-        <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2">
-          <label class="block text-xs font-bold text-amber-900">STD Member</label>
-          <input type="number" id="adm_member" placeholder="Nilai baru" class="w-full px-3 py-1.5 border border-amber-300 rounded text-sm">
-          <button type="button" onclick="updateTargetSingle('member', document.getElementById('adm_member').value)" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-1.5 rounded">Update Member</button>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-amber-200 flex flex-wrap justify-between items-center gap-2">
-        <p class="text-xs text-amber-800">Simpan PDF klosingan bulanan tanpa mengubah isi Spreadsheet, atau proses arsip ke tab Rekap_Bulanan.</p>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="saveClosingPDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm">
-            📄 Save PDF (Aman / Tanpa Ubah Sheet)
-          </button>
-          <button type="button" onclick="prosesClosing()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm">
-            📁 Proses Closing Bulanan (Sheet)
-          </button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">STD Member</label>
+          <input id="target_member" type="number" min="0" value="70" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
       </div>
     </section>
 
     <!-- FORM INPUT LAPORAN SHIFT -->
-    <section id="laporanFormSection" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 no-print">
-      <h2 class="text-lg font-bold text-slate-800 mb-4">Input Laporan Penjualan Shift</h2>
-      <form id="laporanForm" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
+      <h2 class="text-base font-bold text-slate-800 mb-1">Input Laporan Shift Kasir</h2>
+      <p class="text-xs text-slate-500 mb-4">Data akan dikirim langsung ke tab <span class="font-semibold">Laporan</span> pada Google Spreadsheet</p>
+
+      <form id="laporanForm" onsubmit="submitLaporan(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
-            <input type="date" id="lap_tanggal" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+            <input id="inp_tanggal" type="date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Shift</label>
-            <select id="lap_shift" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Shift</label>
+            <select id="inp_shift" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
               <option value="1">Shift 1</option>
               <option value="2">Shift 2</option>
+              <option value="3">Shift 3</option>
             </select>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 pt-2">
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-              <span>SERBA GRATIS</span>
-              <span>Target Tetap: <span id="t_sg" class="text-blue-600">0</span></span>
-            </div>
-            <input type="number" id="act_sg" min="0" required placeholder="Actual" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-white">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">NIK</label>
+            <input id="inp_nik" type="text" required placeholder="Contoh: 2015012345" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
           </div>
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-              <span>PSM</span>
-              <span>Target Tetap: <span id="t_psm" class="text-blue-600">0</span></span>
-            </div>
-            <input type="number" id="act_psm" min="0" required placeholder="Actual" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-white">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-              <span>PWP</span>
-              <span>Target Tetap: <span id="t_pwp" class="text-blue-600">0</span></span>
-            </div>
-            <input type="number" id="act_pwp" min="0" required placeholder="Actual" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-white">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-              <span>SEGER</span>
-              <span>Target Tetap: <span id="t_seger" class="text-blue-600">0</span></span>
-            </div>
-            <input type="number" id="act_seger" min="0" required placeholder="Actual" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-white">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
-            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-              <span>STD MEMBER</span>
-              <span>Target Tetap: <span id="t_member" class="text-blue-600">0</span></span>
-            </div>
-            <input type="number" id="act_member" min="0" required placeholder="Actual" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-white">
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kasir</label>
+            <input id="inp_nama" type="text" required placeholder="Nama lengkap kasir" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
           </div>
         </div>
 
-        <button type="submit" id="btnSubmitLaporan" class="w-full md:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
-          Simpan Laporan Shift
-        </button>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual SG</label>
+            <input id="act_sg" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual PSM</label>
+            <input id="act_psm" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual PWP</label>
+            <input id="act_pwp" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual Seger</label>
+            <input id="act_seger" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual Member</label>
+            <input id="act_member" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="submit" id="btnSubmitLaporan" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+            Simpan Laporan Shift
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveClosingPDF()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+              Save PDF (Tanpa Ubah Sheet)
+            </button>
+            <button type="button" onclick="prosesClosingBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+              Proses Closing Bulanan (Sheet)
+            </button>
+          </div>
+        </div>
       </form>
     </section>
 
-    <!-- TABEL REKAP MONITORING -->
-    <section class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 overflow-x-auto print-card print-break-inside">
-      <h2 class="text-lg font-bold text-slate-800 mb-4">Riwayat Laporan Kasir (Klosingan Bulanan)</h2>
-      <table class="w-full text-xs text-center border-collapse border border-slate-300 min-w-[950px]">
-        <thead class="bg-slate-200 text-slate-800 font-bold">
-          <tr>
-            <th rowspan="2" class="border border-slate-300 p-2 no-print">AKSI</th>
-            <th rowspan="2" class="border border-slate-300 p-2">TGL / SHIFT</th>
-            <th rowspan="2" class="border border-slate-300 p-2">KASIR</th>
-            <th colspan="3" class="border border-slate-300 p-1.5 bg-blue-100">SERBA GRATIS</th>
-            <th colspan="3" class="border border-slate-300 p-1.5 bg-emerald-100">PSM</th>
-            <th colspan="3" class="border border-slate-300 p-1.5 bg-amber-100">PWP</th>
-            <th colspan="3" class="border border-slate-300 p-1.5 bg-purple-100">SEGER</th>
-            <th colspan="3" class="border border-slate-300 p-1.5 bg-rose-100">STD MEMBER</th>
-          </tr>
-          <tr class="bg-slate-100">
-            <th class="border border-slate-300 p-1">TARGET</th><th class="border border-slate-300 p-1">ACTUAL</th><th class="border border-slate-300 p-1">ACV %</th>
-            <th class="border border-slate-300 p-1">TARGET</th><th class="border border-slate-300 p-1">ACTUAL</th><th class="border border-slate-300 p-1">ACV %</th>
-            <th class="border border-slate-300 p-1">TARGET</th><th class="border border-slate-300 p-1">ACTUAL</th><th class="border border-slate-300 p-1">ACV %</th>
-            <th class="border border-slate-300 p-1">TARGET</th><th class="border border-slate-300 p-1">ACTUAL</th><th class="border border-slate-300 p-1">ACV %</th>
-            <th class="border border-slate-300 p-1">TARGET</th><th class="border border-slate-300 p-1">ACTUAL</th><th class="border border-slate-300 p-1">ACV %</th>
-          </tr>
-        </thead>
-        <tbody id="tabelBody" class="divide-y divide-slate-200">
-          <tr><td colspan="18" class="p-4 text-slate-500">Memuat data...</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- PANEL ANALISIS MENDALAM & AKUMULASI -->
-    <section class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-xl shadow-md space-y-6 print-dark-panel print-break-inside">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h2 class="text-lg font-bold flex items-center gap-2">
-          📊 Analisis Akumulasi Aktual, GAP & Rincian PSM per Periode
-        </h2>
-        <span id="badgeSisaHari" class="text-xs bg-blue-600 px-2.5 py-1 rounded-full font-medium">Menghitung hari...</span>
-      </div>
-
-      <!-- Akumulasi Total Actual & GAP -->
-      <div>
-        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Akumulasi Total Aktual vs Target s.d. Hari Ini (2 Shift/Hari)</p>
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-          <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-center space-y-1 print-dark-sub">
-            <p class="text-xs text-slate-400">Serba Gratis</p>
-            <p id="sum_sg" class="text-lg font-bold text-blue-400">0</p>
-            <p class="text-[11px] text-slate-300">Target s.d. Ini: <span id="target_sd_sg" class="font-semibold">0</span></p>
-            <p id="gap_sg" class="text-xs font-bold">GAP: 0</p>
-          </div>
-          <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-center space-y-1 print-dark-sub">
-            <p class="text-xs text-slate-400">PSM (Total Aktif)</p>
-            <p id="sum_psm" class="text-lg font-bold text-emerald-400">0</p>
-            <p class="text-[11px] text-slate-300">Target s.d. Ini: <span id="target_sd_psm" class="font-semibold">0</span></p>
-            <p id="gap_psm" class="text-xs font-bold">GAP: 0</p>
-          </div>
-          <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-center space-y-1 print-dark-sub">
-            <p class="text-xs text-slate-400">PWP</p>
-            <p id="sum_pwp" class="text-lg font-bold text-amber-400">0</p>
-            <p class="text-[11px] text-slate-300">Target s.d. Ini: <span id="target_sd_pwp" class="font-semibold">0</span></p>
-            <p id="gap_pwp" class="text-xs font-bold">GAP: 0</p>
-          </div>
-          <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-center space-y-1 print-dark-sub">
-            <p class="text-xs text-slate-400">Seger</p>
-            <p id="sum_seger" class="text-lg font-bold text-purple-400">0</p>
-            <p class="text-[11px] text-slate-300">Target s.d. Ini: <span id="target_sd_seger" class="font-semibold">0</span></p>
-            <p id="gap_seger" class="text-xs font-bold">GAP: 0</p>
-          </div>
-          <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 col-span-2 md:col-span-1 text-center space-y-1 print-dark-sub">
-            <p class="text-xs text-slate-400">STD Member</p>
-            <p id="sum_member" class="text-lg font-bold text-rose-400">0</p>
-            <p class="text-[11px] text-slate-300">Target s.d. Ini: <span id="target_sd_member" class="font-semibold">0</span></p>
-            <p id="gap_member" class="text-xs font-bold">GAP: 0</p>
-          </div>
+    <!-- AREA LAPORAN / CLOSING PDF -->
+    <section id="pdfArea" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">Rekap Laporan Shift &amp; Closing — SMRP Martapura</h2>
+          <p id="pdfSubHeader" class="text-xs text-slate-500">Periode Aktif • Dicetak pada: -</p>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
         </div>
       </div>
 
-      <!-- AKUMULASI PSM PER PERIODE MINGGUAN (1-7, 8-15, 16-23, 24-Akhir) -->
-      <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700 space-y-3 print-dark-sub">
-        <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">📅 Rincian Akumulasi Actual PSM Per Periode Mingguan</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-          <div class="bg-slate-900/60 p-3 rounded border border-slate-700 print-card">
-            <p class="text-[11px] text-slate-400 font-medium">Periode 1 (Tgl 1 - 7)</p>
-            <p id="psm_p1" class="text-base font-bold text-emerald-300 mt-1">0</p>
-          </div>
-          <div class="bg-slate-900/60 p-3 rounded border border-slate-700 print-card">
-            <p class="text-[11px] text-slate-400 font-medium">Periode 2 (Tgl 8 - 15)</p>
-            <p id="psm_p2" class="text-base font-bold text-emerald-300 mt-1">0</p>
-          </div>
-          <div class="bg-slate-900/60 p-3 rounded border border-slate-700 print-card">
-            <p class="text-[11px] text-slate-400 font-medium">Periode 3 (Tgl 16 - 23)</p>
-            <p id="psm_p3" class="text-base font-bold text-emerald-300 mt-1">0</p>
-          </div>
-          <div class="bg-slate-900/60 p-3 rounded border border-slate-700 print-card">
-            <p class="text-[11px] text-slate-400 font-medium">Periode 4 (Tgl 24 - Akhir)</p>
-            <p id="psm_p4" class="text-base font-bold text-emerald-300 mt-1">0</p>
-          </div>
+      <!-- RINGKASAN TOTAL -->
+      <div id="summaryCards" class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-semibold text-slate-500">Total Actual SG</div>
+          <div id="sum_sg" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-semibold text-slate-500">Total Actual PSM</div>
+          <div id="sum_psm" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-semibold text-slate-500">Total Actual PWP</div>
+          <div id="sum_pwp" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-semibold text-slate-500">Total Actual Seger</div>
+          <div id="sum_seger" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
+          <div class="text-[11px] font-semibold text-slate-500">Total Actual Member</div>
+          <div id="sum_member" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
         </div>
       </div>
 
-      <!-- Rincian Penjualan Lengkap Per Kasir -->
-      <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700 space-y-3 print-dark-sub">
-        <p class="text-xs font-bold text-cyan-400 uppercase tracking-wider">📋 Rincian Hasil Penjualan Lengkap Per Kasir</p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-700 text-slate-400">
-                <th class="p-2">Nama Kasir</th>
-                <th class="p-2 text-center">Shift Diproses</th>
-                <th class="p-2 text-center">Serba Gratis</th>
-                <th class="p-2 text-center">PSM</th>
-                <th class="p-2 text-center">PWP</th>
-                <th class="p-2 text-center">Seger</th>
-                <th class="p-2 text-center">Member</th>
-                <th class="p-2 text-center font-bold text-white">Total Item</th>
-              </tr>
-            </thead>
-            <tbody id="tabelKasirDetail" class="divide-y divide-slate-700/50">
-              <tr><td colspan="8" class="p-3 text-center text-slate-400">Memuat rincian kasir...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Solusi & Rekomendasi Langkah Kedepan -->
-      <div class="bg-slate-800/80 p-4 rounded-lg border border-slate-700 space-y-3 print-dark-sub">
-        <div class="flex items-center justify-between">
-          <p class="font-semibold text-white text-sm">💡 Evaluasi & Solusi Strategis Harian</p>
-          <span class="text-xs px-2 py-0.5 rounded font-bold bg-blue-500 text-white no-print">Aktif</span>
-        </div>
-        <p id="analisisGap" class="text-xs md:text-sm text-slate-300 leading-relaxed">
-          Menganalisis pencapaian harian seluruh kategori target tetap...
-        </p>
-        <div class="border-t border-slate-700 pt-3">
-          <p class="font-semibold text-amber-300 text-xs uppercase mb-1">🛠️ Rekomendasi Tindakan Operasional:</p>
-          <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
-            <li><b>Kejar Kekurangan GAP:</b> Fokuskan penawaran kasir pada kategori yang masih memiliki GAP minus (kekurangan) agar kembali ke jalur target bulanan.</li>
-            <li><b>Evaluasi PSM Mingguan:</b> Pantau pencapaian pada Periode 1 hingga 4 agar perolehan mingguan selalu terpantau.</li>
-            <li><b>Motivasi Kasir:</b> Berikan apresiasi kepada kasir dengan kontribusi tertinggi dan bimbingan bagi kasir yang masih rendah perolehannya.</li>
-          </ul>
-        </div>
+      <!-- TABEL LAPORAN -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse border border-slate-200">
+          <thead class="bg-slate-800 text-white">
+            <tr>
+              <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
+              <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
+              <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
+              <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
+              <th class="border border-slate-700 px-2 py-2 text-center no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="laporanTbody" class="divide-y divide-slate-200">
+            <tr>
+              <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
-
-  </div>
+  </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3nQf-F8apiqkl9Y7tlvUDvKXCcyO43HIebVgx6ynS4bzCIJI8piMLuX6_WTCyq29cNQ/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEW6MdOVyat4XecQBKgKiAYTufowNjFwT8aqDKU_bEIh1R4rbDMa2JU1lWWjXJ8D7yOA/exec";
 
-    const USERS = {
-      "19012226": { nama: "Abdurrahim", role: "admin" },
-      "21063610": { nama: "Dini", role: "kasir" },
-      "22069357": { nama: "Anshor", role: "kasir" },
-      "26012274": { nama: "Shinta", role: "kasir" },
-      "26014456": { nama: "Sholahuddin", role: "kasir" },
-      "26014513": { nama: "Mudzalifah", role: "kasir" }
+    let state = {
+      targets: { sg: 10, psm: 60, pwp: 40, seger: 10, member: 70 },
+      laporan: []
     };
 
-    let currentUser = null;
-    let latestTargets = { sg: 0, psm: 0, pwp: 0, seger: 0, member: 0 };
-    document.getElementById("lap_tanggal").valueAsDate = new Date();
-
-    function updatePeriodeLabel() {
-      const now = new Date();
-      const bulanNama = now.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
-      document.getElementById("labelBulanAktif").textContent = bulanNama;
-      return bulanNama;
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById("syncStatus");
+      el.textContent = text;
+      el.className = isError
+        ? "bg-amber-600 text-white px-3 py-1 rounded-full font-semibold"
+        : "bg-red-800/80 text-white px-3 py-1 rounded-full";
     }
 
-    // Fitur Save PDF Klosingan Bulanan: HANYA mencetak/menyimpan PDF dari tampilan yang sudah dimuat, tanpa menyentuh Spreadsheet
-    function saveClosingPDF() {
+    async function postToScript(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
       try {
-        const bulanNama = updatePeriodeLabel();
-        const originalTitle = document.title;
-        document.title = `Klosingan_Bulanan_SMRP_${bulanNama.replace(/\s+/g, "_")}`;
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error("Respon server bukan JSON valid: " + text.slice(0, 180));
+      }
+    }
 
-        if (typeof window.print === "function") {
-          window.print();
-        } else {
-          alert("Browser tidak mendukung cetak langsung. Gunakan menu browser -> Cetak / Simpan sebagai PDF.");
+    async function loadAllData() {
+      setSyncStatus("Memuat data...");
+      try {
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now(), { method: "GET" });
+        const text = await res.text();
+        const data = JSON.parse(text);
+
+        if (data.status === "error") {
+          throw new Error(data.message || "Gagal memuat data.");
         }
 
-        setTimeout(() => {
-          document.title = originalTitle;
-        }, 800);
-      } catch (err) {
-        console.error("Error Save PDF:", err);
-        alert("Gagal membuka menu Save PDF. Silakan tekan Ctrl+P atau gunakan menu Cetak di browser.");
-      }
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nik = document.getElementById("nikInput").value.trim();
-      if (USERS[nik]) {
-        loginSuccess(nik);
-      } else {
-        document.getElementById("loginError").classList.remove("hidden");
-      }
-    });
-
-    function loginSuccess(nik) {
-      currentUser = { nik, ...USERS[nik] };
-      updatePeriodeLabel();
-      document.getElementById("loginSection").classList.add("hidden");
-      document.getElementById("dashboardSection").classList.remove("hidden");
-      document.getElementById("userInfo").textContent = `${currentUser.nama} (${currentUser.nik}) - ${currentUser.role.toUpperCase()}`;
-      
-      if (currentUser.role === "admin") {
-        document.getElementById("adminPanel").classList.remove("hidden");
-      } else {
-        document.getElementById("adminPanel").classList.add("hidden");
-      }
-      loadData();
-    }
-
-    function logout() {
-      document.getElementById("nikInput").value = "";
-      document.getElementById("loginError").classList.add("hidden");
-      location.reload();
-    }
-
-    function formatAcv(val) {
-      if (val === null || val === undefined || val === "") return "0%";
-      if (typeof val === "string" && val.includes("%")) return val;
-      const num = Number(val);
-      if (isNaN(num)) return val;
-      return Math.round(num * 100) + "%";
-    }
-
-    function formatTanggal(tglStr) {
-      if (!tglStr) return "";
-      return String(tglStr).substring(0, 10);
-    }
-
-    function renderGap(elIdTargetSd, elIdGap, actual, targetPerShift, hariKe) {
-      const targetSd = (Number(targetPerShift) || 0) * 2 * hariKe;
-      const gap = actual - targetSd;
-      document.getElementById(elIdTargetSd).textContent = targetSd;
-      const gapEl = document.getElementById(elIdGap);
-      if (gap < 0) {
-        gapEl.textContent = `GAP: ${gap} (Kurang ${Math.abs(gap)})`;
-        gapEl.className = "text-xs font-bold text-rose-400";
-      } else {
-        gapEl.textContent = `GAP: +${gap} (Tercapai)`;
-        gapEl.className = "text-xs font-bold text-emerald-400";
-      }
-      return gap;
-    }
-
-    async function loadData() {
-      try {
-        updatePeriodeLabel();
-        const res = await fetch(SCRIPT_URL);
-        const data = await res.json();
-        
-        const t = data.targets || latestTargets;
-        latestTargets = t;
-        ["sg", "psm", "pwp", "seger", "member"].forEach(k => {
-          document.getElementById(`t_${k}`).textContent = t[k] ?? 0;
-          if (document.getElementById(`adm_${k}`)) {
-            document.getElementById(`adm_${k}`).value = t[k] ?? 0;
-          }
-        });
-
-        const now = new Date();
-        const hariKe = now.getDate();
-        document.getElementById("badgeSisaHari").textContent = `Hari Ke-${hariKe} (Bulan Ini)`;
-
-        const tbody = document.getElementById("tabelBody");
-        if (!data.laporan || data.laporan.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="18" class="p-4 text-slate-500">Belum ada data laporan.</td></tr>`;
-          ["sg", "psm", "pwp", "seger", "member"].forEach(k => {
-            document.getElementById(`sum_${k}`).textContent = "0";
-            renderGap(`target_sd_${k}`, `gap_${k}`, 0, t[k], hariKe);
-          });
-          document.getElementById("psm_p1").textContent = "0";
-          document.getElementById("psm_p2").textContent = "0";
-          document.getElementById("psm_p3").textContent = "0";
-          document.getElementById("psm_p4").textContent = "0";
-          document.getElementById("tabelKasirDetail").innerHTML = `<tr><td colspan="8" class="p-3 text-center text-slate-400">Belum ada data kasir.</td></tr>`;
-          document.getElementById("analisisGap").textContent = "Belum ada data laporan shift yang tercatat.";
-          return;
+        if (data.targets) {
+          state.targets = data.targets;
+          document.getElementById("target_sg").value = state.targets.sg ?? 0;
+          document.getElementById("target_psm").value = state.targets.psm ?? 0;
+          document.getElementById("target_pwp").value = state.targets.pwp ?? 0;
+          document.getElementById("target_seger").value = state.targets.seger ?? 0;
+          document.getElementById("target_member").value = state.targets.member ?? 0;
         }
 
-        let totSg = 0, totPsm = 0, totPwp = 0, totSeger = 0, totMember = 0;
-        let psmP1 = 0, psmP2 = 0, psmP3 = 0, psmP4 = 0;
-        let kasirStats = {};
-
-        data.laporan.forEach(row => {
-          const namaKasir = row.nama || "Tidak Dikenal";
-          const actSg = Number(row.sg.actual) || 0;
-          const actPsm = Number(row.psm.actual) || 0;
-          const actPwp = Number(row.pwp.actual) || 0;
-          const actSeger = Number(row.seger.actual) || 0;
-          const actMember = Number(row.member.actual) || 0;
-
-          totSg += actSg;
-          totPsm += actPsm;
-          totPwp += actPwp;
-          totSeger += actSeger;
-          totMember += actMember;
-
-          const tglStr = String(row.tanggal).substring(0, 10);
-          const dObj = new Date(tglStr);
-          const hariLaporan = !isNaN(dObj) ? dObj.getDate() : 1;
-
-          if (hariLaporan >= 1 && hariLaporan <= 7) {
-            psmP1 += actPsm;
-          } else if (hariLaporan >= 8 && hariLaporan <= 15) {
-            psmP2 += actPsm;
-          } else if (hariLaporan >= 16 && hariLaporan <= 23) {
-            psmP3 += actPsm;
-          } else {
-            psmP4 += actPsm;
-          }
-
-          if (!kasirStats[namaKasir]) {
-            kasirStats[namaKasir] = { sg: 0, psm: 0, pwp: 0, seger: 0, member: 0, shiftCount: 0 };
-          }
-          kasirStats[namaKasir].sg += actSg;
-          kasirStats[namaKasir].psm += actPsm;
-          kasirStats[namaKasir].pwp += actPwp;
-          kasirStats[namaKasir].seger += actSeger;
-          kasirStats[namaKasir].member += actMember;
-          kasirStats[namaKasir].shiftCount += 1;
-        });
-
-        document.getElementById("sum_sg").textContent = totSg;
-        document.getElementById("sum_psm").textContent = totPsm;
-        document.getElementById("sum_pwp").textContent = totPwp;
-        document.getElementById("sum_seger").textContent = totSeger;
-        document.getElementById("sum_member").textContent = totMember;
-
-        const gapSg = renderGap("target_sd_sg", "gap_sg", totSg, t.sg, hariKe);
-        const gapPsm = renderGap("target_sd_psm", "gap_psm", totPsm, t.psm, hariKe);
-        const gapPwp = renderGap("target_sd_pwp", "gap_pwp", totPwp, t.pwp, hariKe);
-        const gapSeger = renderGap("target_sd_seger", "gap_seger", totSeger, t.seger, hariKe);
-        const gapMember = renderGap("target_sd_member", "gap_member", totMember, t.member, hariKe);
-
-        document.getElementById("psm_p1").textContent = psmP1;
-        document.getElementById("psm_p2").textContent = psmP2;
-        document.getElementById("psm_p3").textContent = psmP3;
-        document.getElementById("psm_p4").textContent = psmP4;
-
-        let kasirArray = Object.keys(kasirStats).map(nama => ({
-          nama: nama,
-          ...kasirStats[nama],
-          totalItem: kasirStats[nama].sg + kasirStats[nama].psm + kasirStats[nama].pwp + kasirStats[nama].seger + kasirStats[nama].member
-        }));
-
-        kasirArray.sort((a, b) => b.totalItem - a.totalItem);
-
-        let kasirHtml = "";
-        kasirArray.forEach((k, idx) => {
-          let badge = idx === 0 ? '<span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded ml-1 no-print">Tertinggi</span>' : '';
-          kasirHtml += `
-            <tr class="hover:bg-slate-700/40">
-              <td class="p-2 font-medium text-white">${k.nama} ${badge}</td>
-              <td class="p-2 text-center text-slate-300">${k.shiftCount} Shift</td>
-              <td class="p-2 text-center text-blue-300 font-semibold">${k.sg}</td>
-              <td class="p-2 text-center text-emerald-300 font-semibold">${k.psm}</td>
-              <td class="p-2 text-center text-amber-300 font-semibold">${k.pwp}</td>
-              <td class="p-2 text-center text-purple-300 font-semibold">${k.seger}</td>
-              <td class="p-2 text-center text-rose-300 font-semibold">${k.member}</td>
-              <td class="p-2 text-center font-bold text-white">${k.totalItem}</td>
-            </tr>
-          `;
-        });
-        document.getElementById("tabelKasirDetail").innerHTML = kasirHtml;
-
-        const topKasir = kasirArray.length > 0 ? kasirArray[0].nama : "-";
-        const minusList = [];
-        if (gapSg < 0) minusList.push(`Serba Gratis (${gapSg})`);
-        if (gapPsm < 0) minusList.push(`PSM (${gapPsm})`);
-        if (gapPwp < 0) minusList.push(`PWP (${gapPwp})`);
-        if (gapSeger < 0) minusList.push(`Seger (${gapSeger})`);
-        if (gapMember < 0) minusList.push(`STD Member (${gapMember})`);
-
-        const gapInfo = minusList.length > 0 
-          ? `Kategori yang masih memiliki kekurangan GAP hingga hari ke-${hariKe}: <b class="text-rose-400">${minusList.join(", ")}</b>.`
-          : `<b class="text-emerald-400">Seluruh kategori telah mencapai target akumulasi hingga hari ke-${hariKe}!</b>`;
-
-        document.getElementById("analisisGap").innerHTML = `
-          Total shift yang telah tercatat adalah <b>${data.laporan.length} shift</b> dengan kontributor penjualan terbanyak dipegang oleh <b>${topKasir}</b>. 
-          ${gapInfo}
-        `;
-
-        tbody.innerHTML = data.laporan.map((row) => {
-          const deleteBtn = currentUser.role === "admin" 
-            ? `<button type="button" onclick="hapusLaporan('${row.timestamp}')" class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs font-semibold">Hapus</button>` 
-            : `<span class="text-slate-400">-</span>`;
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="border border-slate-300 p-2 no-print">${deleteBtn}</td>
-              <td class="border border-slate-300 p-2 font-medium">${formatTanggal(row.tanggal)}<br><span class="text-blue-600">Shift ${row.shift}</span></td>
-              <td class="border border-slate-300 p-2 font-medium">${row.nama}</td>
-              <td class="border border-slate-300 p-1.5">${row.sg.target}</td><td class="border border-slate-300 p-1.5 font-bold">${row.sg.actual}</td><td class="border border-slate-300 p-1.5 text-blue-700 font-semibold">${formatAcv(row.sg.acv)}</td>
-              <td class="border border-slate-300 p-1.5">${row.psm.target}</td><td class="border border-slate-300 p-1.5 font-bold">${row.psm.actual}</td><td class="border border-slate-300 p-1.5 text-emerald-700 font-semibold">${formatAcv(row.psm.acv)}</td>
-              <td class="border border-slate-300 p-1.5">${row.pwp.target}</td><td class="border border-slate-300 p-1.5 font-bold">${row.pwp.actual}</td><td class="border border-slate-300 p-1.5 text-amber-700 font-semibold">${formatAcv(row.pwp.acv)}</td>
-              <td class="border border-slate-300 p-1.5">${row.seger.target}</td><td class="border border-slate-300 p-1.5 font-bold">${row.seger.actual}</td><td class="border border-slate-300 p-1.5 text-purple-700 font-semibold">${formatAcv(row.seger.acv)}</td>
-              <td class="border border-slate-300 p-1.5">${row.member.target}</td><td class="border border-slate-300 p-1.5 font-bold">${row.member.actual}</td><td class="border border-slate-300 p-1.5 text-rose-700 font-semibold">${formatAcv(row.member.acv)}</td>
-            </tr>
-          `;
-        }).join("");
+        state.laporan = Array.isArray(data.laporan) ? data.laporan : [];
+        renderTable();
+        setSyncStatus("Tersinkron");
       } catch (err) {
-        alert("Gagal memuat data dari Spreadsheet.");
+        console.error(err);
+        setSyncStatus("Error Sinkron", true);
+        document.getElementById("laporanTbody").innerHTML =
+          `<tr><td colspan="10" class="text-center py-6 text-red-600">Gagal memuat data dari Spreadsheet: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
 
-    document.getElementById("laporanForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
+    async function saveTargets() {
+      const newTargets = {
+        sg: Number(document.getElementById("target_sg").value) || 0,
+        psm: Number(document.getElementById("target_psm").value) || 0,
+        pwp: Number(document.getElementById("target_pwp").value) || 0,
+        seger: Number(document.getElementById("target_seger").value) || 0,
+        member: Number(document.getElementById("target_member").value) || 0
+      };
 
+      setSyncStatus("Menyimpan target...");
+      try {
+        const result = await postToScript({
+          action: "updateTarget",
+          targets: newTargets
+        });
+
+        if (result.status === "error" || result.success === false) {
+          throw new Error(result.message || "Gagal menyimpan target.");
+        }
+
+        state.targets = newTargets;
+        renderTable();
+        setSyncStatus("Target Tersimpan");
+        alert(result.message || "Target tetap berhasil diperbarui!");
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("Gagal Simpan Target", true);
+        alert("Gagal menyimpan target: " + err.message);
+      }
+    }
+
+    async function submitLaporan(e) {
+      e.preventDefault();
       const btn = document.getElementById("btnSubmitLaporan");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
+      setSyncStatus("Mengirim laporan...");
 
       const payload = {
         action: "tambahLaporan",
-        nik: currentUser.nik,
-        nama: currentUser.nama,
-        tanggal: document.getElementById("lap_tanggal").value,
-        shift: document.getElementById("lap_shift").value,
+        tanggal: document.getElementById("inp_tanggal").value,
+        shift: Number(document.getElementById("inp_shift").value),
+        nik: document.getElementById("inp_nik").value.trim(),
+        nama: document.getElementById("inp_nama").value.trim(),
         actual: {
           sg: Number(document.getElementById("act_sg").value) || 0,
           psm: Number(document.getElementById("act_psm").value) || 0,
@@ -648,84 +315,156 @@
       };
 
       try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message || "Laporan tersimpan.");
-        document.getElementById("laporanForm").reset();
-        document.getElementById("lap_tanggal").valueAsDate = new Date();
-        loadData();
+        const result = await postToScript(payload);
+        if (result.status === "error" || result.success === false) {
+          throw new Error(result.message || "Gagal menyimpan laporan.");
+        }
+
+        document.getElementById("act_sg").value = 0;
+        document.getElementById("act_psm").value = 0;
+        document.getElementById("act_pwp").value = 0;
+        document.getElementById("act_seger").value = 0;
+        document.getElementById("act_member").value = 0;
+
+        alert(result.message || "Laporan shift berhasil disimpan!");
+        await loadAllData();
       } catch (err) {
-        alert("Gagal menyimpan laporan.");
+        console.error(err);
+        setSyncStatus("Gagal Simpan", true);
+        alert("Gagal menyimpan ke Spreadsheet: " + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan Laporan Shift";
       }
-    });
-
-    async function updateTargetSingle(category, value) {
-      if (value === "" || value === null) {
-        alert("Masukkan nilai target terlebih dahulu!");
-        return;
-      }
-      if (!confirm(`Apakah Anda yakin ingin memperbarui target tetap ${category.toUpperCase()} menjadi ${value}?`)) return;
-
-      const targetsPayload = {};
-      targetsPayload[category] = value;
-
-      const payload = {
-        action: "updateTarget",
-        nik: currentUser.nik,
-        targets: targetsPayload
-      };
-
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message);
-        document.getElementById(`adm_${category}`).value = "";
-        loadData();
-      } catch (err) {
-        alert("Gagal memperbarui target.");
-      }
     }
 
     async function hapusLaporan(timestamp) {
-      if (!confirm("Apakah Anda yakin ingin menghapus laporan ini?")) return;
-
-      const payload = {
-        action: "hapusLaporan",
-        nik: currentUser.nik,
-        timestamp: timestamp
-      };
-
+      if (!confirm(`Hapus data laporan dengan timestamp "${timestamp}"?`)) return;
+      setSyncStatus("Menghapus data...");
       try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message || "Laporan dihapus.");
-        loadData();
+        const result = await postToScript({
+          action: "hapusLaporan",
+          timestamp: timestamp
+        });
+        if (result.status === "error" || result.success === false) {
+          throw new Error(result.message || "Gagal menghapus data.");
+        }
+        alert(result.message || "Laporan berhasil dihapus.");
+        await loadAllData();
       } catch (err) {
-        alert("Gagal menghapus laporan.");
+        console.error(err);
+        setSyncStatus("Gagal Hapus", true);
+        alert("Gagal menghapus laporan: " + err.message);
       }
     }
 
-    async function prosesClosing() {
-      if (!confirm("Proses ini akan mengirim perintah closing bulanan ke Spreadsheet. Lanjutkan?")) return;
-
-      const payload = {
-        action: "prosesClosing",
-        nik: currentUser.nik,
-        nama: currentUser.nama
-      };
-
+    async function prosesClosingBulanan() {
+      if (!confirm("Pindahkan seluruh data dari tab 'Laporan' ke tab 'Rekap_Bulanan' dan kosongkan tab 'Laporan'?")) return;
+      setSyncStatus("Memproses closing...");
       try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message || "Proses closing selesai.");
-        loadData();
+        const result = await postToScript({ action: "prosesClosing" });
+        if (result.status === "error" || result.success === false) {
+          throw new Error(result.message || "Gagal memproses closing.");
+        }
+        alert(result.message || "Closing bulanan berhasil diproses!");
+        await loadAllData();
       } catch (err) {
-        alert("Gagal memproses closing.");
+        console.error(err);
+        setSyncStatus("Gagal Closing", true);
+        alert("Gagal memproses closing: " + err.message);
       }
     }
+
+    function formatCellMetric(metric) {
+      const act = Number(metric?.actual) || 0;
+      const tgt = Number(metric?.target) || 0;
+      const acv = metric?.acv || (tgt > 0 ? Math.round((act / tgt) * 100) + "%" : "0%");
+      return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-medium">${escapeHtml(String(acv))}</div>`;
+    }
+
+    function renderTable() {
+      const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const tbody = document.getElementById("laporanTbody");
+
+      const filtered = state.laporan.filter((item) => {
+        if (!keyword) return true;
+        return (
+          String(item.tanggal || "").toLowerCase().includes(keyword) ||
+          String(item.nik || "").toLowerCase().includes(keyword) ||
+          String(item.nama || "").toLowerCase().includes(keyword) ||
+          String(item.shift || "").toLowerCase().includes(keyword)
+        );
+      });
+
+      let sumSg = 0, sumPsm = 0, sumPwp = 0, sumSeger = 0, sumMember = 0;
+      filtered.forEach((row) => {
+        sumSg += Number(row.sg?.actual) || 0;
+        sumPsm += Number(row.psm?.actual) || 0;
+        sumPwp += Number(row.pwp?.actual) || 0;
+        sumSeger += Number(row.seger?.actual) || 0;
+        sumMember += Number(row.member?.actual) || 0;
+      });
+
+      document.getElementById("sum_sg").textContent = sumSg;
+      document.getElementById("sum_psm").textContent = sumPsm;
+      document.getElementById("sum_pwp").textContent = sumPwp;
+      document.getElementById("sum_seger").textContent = sumSeger;
+      document.getElementById("sum_member").textContent = sumMember;
+
+      const nowStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
+      document.getElementById("pdfSubHeader").textContent = `Total Baris: ${filtered.length} • Dicetak pada: ${nowStr} WITA`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data laporan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((row) => `
+        <tr class="hover:bg-slate-50">
+          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.tanggal || ""))}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${escapeHtml(String(row.shift || ""))}</td>
+          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.nik || ""))}</td>
+          <td class="border border-slate-200 px-2 py-2 font-medium">${escapeHtml(String(row.nama || ""))}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.sg)}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.psm)}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.pwp)}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.seger)}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.member)}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center no-print">
+            <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp || ""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">
+              Hapus
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function saveClosingPDF() {
+      const element = document.getElementById("pdfArea");
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const opt = {
+        margin: 8,
+        filename: `Closing_Kasir_SMRP_Martapura_${dateTag}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("inp_tanggal").value = today;
+      loadAllData();
+    });
   </script>
 </body>
 </html>
