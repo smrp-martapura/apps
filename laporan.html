@@ -7,10 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
       body {
         background: #ffffff !important;
         color: #0f172a !important;
-        font-size: 11px;
+        font-size: 10px;
       }
       .no-print,
       #loginSection,
@@ -378,16 +382,26 @@
       return bulanNama;
     }
 
-    // Fitur Save PDF Klosingan Bulanan: HANYA membaca/mencetak tampilan saat ini tanpa menyentuh Spreadsheet
+    // Fitur Save PDF Klosingan Bulanan: HANYA mencetak/menyimpan PDF dari tampilan yang sudah dimuat, tanpa menyentuh Spreadsheet
     function saveClosingPDF() {
-      const bulanNama = updatePeriodeLabel();
-      const originalTitle = document.title;
-      const safeFileName = `Klosingan_Bulanan_SMRP_${bulanNama.replace(/\s+/g, "_")}`;
-      document.title = safeFileName;
-      window.print();
-      setTimeout(() => {
-        document.title = originalTitle;
-      }, 500);
+      try {
+        const bulanNama = updatePeriodeLabel();
+        const originalTitle = document.title;
+        document.title = `Klosingan_Bulanan_SMRP_${bulanNama.replace(/\s+/g, "_")}`;
+
+        if (typeof window.print === "function") {
+          window.print();
+        } else {
+          alert("Browser tidak mendukung cetak langsung. Gunakan menu browser -> Cetak / Simpan sebagai PDF.");
+        }
+
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 800);
+      } catch (err) {
+        console.error("Error Save PDF:", err);
+        alert("Gagal membuka menu Save PDF. Silakan tekan Ctrl+P atau gunakan menu Cetak di browser.");
+      }
     }
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
