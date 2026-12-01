@@ -5,22 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monitoring Kasir — SMRP Martapura</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <style>
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
-    }
-  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
   <!-- HEADER -->
-  <header class="bg-red-700 text-white shadow-md no-print">
+  <header class="bg-red-700 text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR — SMRP MARTAPURA</h1>
-        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Analisis Otomatis, Rekap Closing &amp; Export PDF</p>
+        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Analisis GAP &amp; PSM Mingguan, dan Rekap Closing</p>
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
         <span id="syncStatus" class="bg-red-800/80 px-3 py-1 rounded-full">Siap</span>
@@ -34,11 +27,11 @@
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
     <!-- TARGET TETAP -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h2 class="text-base font-bold text-slate-800">Target Tetap Program (Sheet: Target_Aktif)</h2>
-          <p class="text-xs text-slate-500">Digunakan sebagai acuan persentase pencapaian (% Acv) dan analisis performa</p>
+          <p class="text-xs text-slate-500">Target per shift/periode acuan perhitungan % Acv, akumulasi target s.d. hari ini, dan GAP</p>
         </div>
         <button onclick="saveTargets()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
           Simpan Target Tetap
@@ -69,7 +62,7 @@
     </section>
 
     <!-- FORM INPUT LAPORAN SHIFT -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 no-print">
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <h2 class="text-base font-bold text-slate-800 mb-1">Input Laporan Shift Kasir</h2>
       <p class="text-xs text-slate-500 mb-4">Pilih NIK kasir — nama otomatis terisi dan data dikirim ke tab <span class="font-semibold">Laporan</span></p>
 
@@ -133,108 +126,181 @@
             Simpan Laporan Shift
           </button>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="saveClosingPDF()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-              Save PDF (Tanpa Ubah Sheet)
-            </button>
-            <button type="button" onclick="prosesClosingBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-              Proses Closing Bulanan (Sheet)
-            </button>
-          </div>
+          <button type="button" onclick="prosesClosingBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            Proses Closing Bulanan (Sheet)
+          </button>
         </div>
       </form>
     </section>
 
-    <!-- AREA LAPORAN, ANALISIS & CLOSING PDF -->
-    <section id="pdfArea" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+    <!-- AREA ANALISIS AKUMULASI, GAP, PSM MINGGUAN & KASIR -->
+    <section class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-4 sm:p-6 space-y-6">
+
+      <!-- TOP BAR ANALISIS -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-800">Rekap Laporan Shift, Analisis &amp; Closing — SMRP Martapura</h2>
-          <p id="pdfSubHeader" class="text-xs text-slate-500">Periode Aktif • Dicetak pada: -</p>
+          <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
+            <span>📊 Analisis Akumulasi Aktual, GAP &amp; Rincian PSM per Periode</span>
+          </h2>
+          <p id="subHeaderInfo" class="text-xs text-slate-400 mt-0.5">AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI) • Diperbarui: -</p>
         </div>
-        <div class="no-print flex items-center gap-2">
-          <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-      </div>
-
-      <!-- RINGKASAN TOTAL -->
-      <div id="summaryCards" class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-semibold text-slate-500">Total Actual SG</div>
-          <div id="sum_sg" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
-          <div id="pct_sg" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-semibold text-slate-500">Total Actual PSM</div>
-          <div id="sum_psm" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
-          <div id="pct_psm" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-semibold text-slate-500">Total Actual PWP</div>
-          <div id="sum_pwp" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
-          <div id="pct_pwp" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <div class="text-[11px] font-semibold text-slate-500">Total Actual Seger</div>
-          <div id="sum_seger" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
-          <div id="pct_seger" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
-          <div class="text-[11px] font-semibold text-slate-500">Total Actual Member</div>
-          <div id="sum_member" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
-          <div id="pct_member" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
+        <div class="flex items-center gap-2">
+          <span id="badgeHariBulan" class="bg-indigo-600/90 text-white text-xs font-bold px-3 py-1 rounded-md">
+            Hari Ke-1 (Bulan Ini)
+          </span>
         </div>
       </div>
 
-      <!-- ANALISIS OTOMATIS -->
-      <div id="analisisBox" class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+      <!-- 5 KARTU AKUMULASI & GAP -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-center">
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-medium text-slate-400">Serba Gratis</div>
+          <div id="gap_act_sg" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
+          <div id="gap_tgt_sg" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
+          <div id="gap_val_sg" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-medium text-slate-400">PSM (Total Aktif)</div>
+          <div id="gap_act_psm" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
+          <div id="gap_tgt_psm" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
+          <div id="gap_val_psm" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-medium text-slate-400">PWP</div>
+          <div id="gap_act_pwp" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+          <div id="gap_tgt_pwp" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
+          <div id="gap_val_pwp" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
+          <div class="text-xs font-medium text-slate-400">Seger</div>
+          <div id="gap_act_seger" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
+          <div id="gap_tgt_seger" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
+          <div id="gap_val_seger" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 sm:col-span-2 lg:col-span-1">
+          <div class="text-xs font-medium text-slate-400">STD Member</div>
+          <div id="gap_act_member" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
+          <div id="gap_tgt_member" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
+          <div id="gap_val_member" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
+        </div>
+      </div>
+
+      <!-- RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN -->
+      <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-800">Analisis Performa &amp; Pencapaian Program</h3>
-          <span id="statusPerformaBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Menunggu Data</span>
+          <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
+            🗓️ RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN
+          </h3>
+          <span class="text-[11px] text-slate-400">Update otomatis per minggu (Tgl 1–7, 8–15, 16–23, 24–Akhir)</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
-          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
-            <div class="font-semibold text-slate-500">Rata-Rata Pencapaian (% Acv)</div>
-            <div id="ana_rata" class="text-base font-bold text-slate-800 mt-0.5">0%</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">Periode 1 (Tgl 1 - 7)</div>
+            <div id="psm_p1" class="text-xl font-bold text-white mt-1">0</div>
           </div>
-          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
-            <div class="font-semibold text-slate-500">Program Tertinggi</div>
-            <div id="ana_tertinggi" class="text-sm font-bold text-emerald-700 mt-0.5">-</div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">Periode 2 (Tgl 8 - 15)</div>
+            <div id="psm_p2" class="text-xl font-bold text-white mt-1">0</div>
           </div>
-          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
-            <div class="font-semibold text-slate-500">Program Terendah (Fokus Perbaikan)</div>
-            <div id="ana_terendah" class="text-sm font-bold text-red-700 mt-0.5">-</div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">Periode 3 (Tgl 16 - 23)</div>
+            <div id="psm_p3" class="text-xl font-bold text-white mt-1">0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">Periode 4 (Tgl 24 - Akhir)</div>
+            <div id="psm_p4" class="text-xl font-bold text-white mt-1">0</div>
           </div>
         </div>
-        <p id="ana_catatan" class="text-xs text-slate-700 leading-relaxed pt-1">
-          Belum ada data laporan untuk dianalisis.
-        </p>
       </div>
 
-      <!-- TABEL LAPORAN -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs border-collapse border border-slate-200">
-          <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center no-print">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="laporanTbody" class="divide-y divide-slate-200">
-            <tr>
-              <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- RINCIAN HASIL PENJUALAN LENGKAP PER KASIR -->
+      <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
+        <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
+          🧾 RINCIAN HASIL PENJUALAN LENGKAP PER KASIR
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400">
+                <th class="py-2.5 px-3">Nama Kasir</th>
+                <th class="py-2.5 px-3 text-center">Shift Diproses</th>
+                <th class="py-2.5 px-3 text-right">Serba Gratis</th>
+                <th class="py-2.5 px-3 text-right">PSM</th>
+                <th class="py-2.5 px-3 text-right">PWP</th>
+                <th class="py-2.5 px-3 text-right">Seger</th>
+                <th class="py-2.5 px-3 text-right">Member</th>
+                <th class="py-2.5 px-3 text-right text-white font-bold">Total Item</th>
+              </tr>
+            </thead>
+            <tbody id="kasirSummaryTbody" class="divide-y divide-slate-700/60">
+              <tr>
+                <td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+
+      <!-- EVALUASI & SOLUSI STRATEGIS HARIAN -->
+      <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+            <span>💡 Evaluasi &amp; Solusi Strategis Harian</span>
+          </h3>
+          <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded">
+            Aktif
+          </span>
+        </div>
+        <p id="evaluasiHarianText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Belum ada data shift yang tercatat.
+        </p>
+        <div class="pt-2 border-t border-slate-700/70 space-y-1.5 text-xs">
+          <div class="font-bold text-sky-300 uppercase tracking-wide">🛠️ REKOMENDASI TINDAKAN OPERASIONAL:</div>
+          <ul class="space-y-1 text-slate-300 list-disc list-inside">
+            <li><span class="font-semibold text-white">Kejar Kekurangan GAP:</span> Fokuskan penawaran kasir pada kategori yang masih memiliki GAP minus (kekurangan) agar kembali ke jalur target bulanan.</li>
+            <li><span class="font-semibold text-white">Evaluasi PSM Mingguan:</span> Pantau pencapaian pada Periode 1 hingga 4 agar perolehan mingguan selalu terpantau.</li>
+            <li><span class="font-semibold text-white">Motivasi Kasir:</span> Berikan apresiasi kepada kasir dengan kontribusi tertinggi dan bimbingan bagi kasir yang masih rendah perolehannya.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TABEL DETAIL LAPORAN SHIFT -->
+      <div class="bg-white text-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800">Detail Transaksi Laporan Shift (Tab: Laporan)</h3>
+          <div>
+            <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-800 text-white">
+              <tr>
+                <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
+                <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
+                <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="laporanTbody" class="divide-y divide-slate-200">
+              <tr>
+                <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
     </section>
   </main>
 
@@ -303,7 +369,7 @@
         }
 
         state.laporan = Array.isArray(data.laporan) ? data.laporan : [];
-        renderTable();
+        renderAll();
         setSyncStatus("Tersinkron");
       } catch (err) {
         console.error(err);
@@ -334,7 +400,7 @@
         }
 
         state.targets = newTargets;
-        renderTable();
+        renderAll();
         setSyncStatus("Target Tersimpan");
         alert(result.message || "Target tetap berhasil diperbarui!");
       } catch (err) {
@@ -441,65 +507,30 @@
       return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-medium">${escapeHtml(String(acv))}</div>`;
     }
 
-    function updateAnalisis(rowsCount, totals) {
-      const badge = document.getElementById("statusPerformaBadge");
-      const rataEl = document.getElementById("ana_rata");
-      const tinggiEl = document.getElementById("ana_tertinggi");
-      const rendahEl = document.getElementById("ana_terendah");
-      const catatanEl = document.getElementById("ana_catatan");
-
-      if (rowsCount === 0) {
-        badge.textContent = "Menunggu Data";
-        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700";
-        rataEl.textContent = "0%";
-        tinggiEl.textContent = "-";
-        rendahEl.textContent = "-";
-        catatanEl.textContent = "Belum ada data laporan untuk dianalisis.";
-        return;
-      }
-
-      const items = [
-        { key: "sg", label: "Serba Gratis (SG)", actual: totals.sg, target: (Number(state.targets.sg) || 0) * rowsCount },
-        { key: "psm", label: "PSM", actual: totals.psm, target: (Number(state.targets.psm) || 0) * rowsCount },
-        { key: "pwp", label: "PWP", actual: totals.pwp, target: (Number(state.targets.pwp) || 0) * rowsCount },
-        { key: "seger", label: "Seger", actual: totals.seger, target: (Number(state.targets.seger) || 0) * rowsCount },
-        { key: "member", label: "STD Member", actual: totals.member, target: (Number(state.targets.member) || 0) * rowsCount }
-      ];
-
-      items.forEach((it) => {
-        it.pct = it.target > 0 ? Math.round((it.actual / it.target) * 100) : 0;
-        document.getElementById("pct_" + it.key).textContent = `${it.pct}% dari total target (${it.target})`;
-      });
-
-      const avgPct = Math.round(items.reduce((acc, cur) => acc + cur.pct, 0) / items.length);
-      const sorted = [...items].sort((a, b) => b.pct - a.pct);
-      const best = sorted[0];
-      const worst = sorted[sorted.length - 1];
-
-      rataEl.textContent = `${avgPct}%`;
-      tinggiEl.textContent = `${best.label} (${best.pct}% • ${best.actual}/${best.target})`;
-      rendahEl.textContent = `${worst.label} (${worst.pct}% • ${worst.actual}/${worst.target})`;
-
-      if (avgPct >= 100) {
-        badge.textContent = "Sangat Baik (≥ 100%)";
-        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-      } else if (avgPct >= 75) {
-        badge.textContent = "Baik (75%–99%)";
-        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800";
-      } else {
-        badge.textContent = "Perlu Dorongan (< 75%)";
-        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800";
-      }
-
-      catatanEl.textContent =
-        `Dari ${rowsCount} laporan shift tercatat, rata-rata pencapaian keseluruhan berada di ${avgPct}%. ` +
-        `Performa terkuat ada pada ${best.label} (${best.pct}%), sedangkan perhatian utama perlu diarahkan ke ${worst.label} (${worst.pct}%) agar penawaran kasir di tiap shift lebih optimal.`;
+    function extractDayOfMonth(tanggalStr) {
+      const s = String(tanggalStr || "").trim();
+      const m1 = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m1) return Number(m1[3]);
+      const m2 = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m2) return Number(m2[1]);
+      return null;
     }
 
-    function renderTable() {
-      const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const tbody = document.getElementById("laporanTbody");
+    function renderGapCard(key, actual, targetSdHariIni) {
+      const gap = actual - targetSdHariIni;
+      const isReached = gap >= 0;
+      const sign = gap > 0 ? "+" : "";
+      document.getElementById(`gap_act_${key}`).textContent = actual;
+      document.getElementById(`gap_tgt_${key}`).textContent = `Target s.d. Ini: ${targetSdHariIni}`;
+      const gapEl = document.getElementById(`gap_val_${key}`);
+      gapEl.textContent = `GAP: ${sign}${gap} (${isReached ? "Tercapai" : "Kurang"})`;
+      gapEl.className = isReached
+        ? "text-xs font-bold mt-1 text-emerald-400"
+        : "text-xs font-bold mt-1 text-rose-400";
+    }
 
+    function renderAll() {
+      const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const filtered = state.laporan.filter((item) => {
         if (!keyword) return true;
         return (
@@ -510,32 +541,122 @@
         );
       });
 
-      let sumSg = 0, sumPsm = 0, sumPwp = 0, sumSeger = 0, sumMember = 0;
+      let tot = { sg: 0, psm: 0, pwp: 0, seger: 0, member: 0 };
+      let psmPeriod = { p1: 0, p2: 0, p3: 0, p4: 0 };
+      const kasirMap = {};
+
       filtered.forEach((row) => {
-        sumSg += Number(row.sg?.actual) || 0;
-        sumPsm += Number(row.psm?.actual) || 0;
-        sumPwp += Number(row.pwp?.actual) || 0;
-        sumSeger += Number(row.seger?.actual) || 0;
-        sumMember += Number(row.member?.actual) || 0;
+        const sg = Number(row.sg?.actual) || 0;
+        const psm = Number(row.psm?.actual) || 0;
+        const pwp = Number(row.pwp?.actual) || 0;
+        const seger = Number(row.seger?.actual) || 0;
+        const member = Number(row.member?.actual) || 0;
+
+        tot.sg += sg;
+        tot.psm += psm;
+        tot.pwp += pwp;
+        tot.seger += seger;
+        tot.member += member;
+
+        const tglStr = String(row.tanggal || "").trim();
+        const day = extractDayOfMonth(tglStr);
+        if (day !== null) {
+          if (day <= 7) psmPeriod.p1 += psm;
+          else if (day <= 15) psmPeriod.p2 += psm;
+          else if (day <= 23) psmPeriod.p3 += psm;
+          else psmPeriod.p4 += psm;
+        } else {
+          psmPeriod.p1 += psm;
+        }
+
+        const namaKasir = String(row.nama || "TANPA NAMA").trim() || "TANPA NAMA";
+        if (!kasirMap[namaKasir]) {
+          kasirMap[namaKasir] = { nama: namaKasir, shifts: 0, sg: 0, psm: 0, pwp: 0, seger: 0, member: 0, total: 0 };
+        }
+        kasirMap[namaKasir].shifts += 1;
+        kasirMap[namaKasir].sg += sg;
+        kasirMap[namaKasir].psm += psm;
+        kasirMap[namaKasir].pwp += pwp;
+        kasirMap[namaKasir].seger += seger;
+        kasirMap[namaKasir].member += member;
+        kasirMap[namaKasir].total += (sg + psm + pwp + seger + member);
       });
 
-      document.getElementById("sum_sg").textContent = sumSg;
-      document.getElementById("sum_psm").textContent = sumPsm;
-      document.getElementById("sum_pwp").textContent = sumPwp;
-      document.getElementById("sum_seger").textContent = sumSeger;
-      document.getElementById("sum_member").textContent = sumMember;
+      const inpTgl = document.getElementById("inp_tanggal").value;
+      const hariKe = inpTgl ? Number(inpTgl.split("-")[2]) || new Date().getDate() : new Date().getDate();
+      document.getElementById("badgeHariBulan").textContent = `Hari Ke-${hariKe} (Bulan Ini)`;
 
-      updateAnalisis(filtered.length, {
-        sg: sumSg,
-        psm: sumPsm,
-        pwp: sumPwp,
-        seger: sumSeger,
-        member: sumMember
-      });
+      const shiftFactor = Math.max(1, hariKe * 2);
+      const tgtSdIni = {
+        sg: (Number(state.targets.sg) || 0) * shiftFactor,
+        psm: (Number(state.targets.psm) || 0) * shiftFactor,
+        pwp: (Number(state.targets.pwp) || 0) * shiftFactor,
+        seger: (Number(state.targets.seger) || 0) * shiftFactor,
+        member: (Number(state.targets.member) || 0) * shiftFactor
+      };
+
+      renderGapCard("sg", tot.sg, tgtSdIni.sg);
+      renderGapCard("psm", tot.psm, tgtSdIni.psm);
+      renderGapCard("pwp", tot.pwp, tgtSdIni.pwp);
+      renderGapCard("seger", tot.seger, tgtSdIni.seger);
+      renderGapCard("member", tot.member, tgtSdIni.member);
+
+      document.getElementById("psm_p1").textContent = psmPeriod.p1;
+      document.getElementById("psm_p2").textContent = psmPeriod.p2;
+      document.getElementById("psm_p3").textContent = psmPeriod.p3;
+      document.getElementById("psm_p4").textContent = psmPeriod.p4;
+
+      const kasirList = Object.values(kasirMap).sort((a, b) => b.total - a.total);
+      const kasirTbody = document.getElementById("kasirSummaryTbody");
+      if (kasirList.length === 0) {
+        kasirTbody.innerHTML = `<tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td></tr>`;
+      } else {
+        const maxTotal = kasirList[0].total;
+        kasirTbody.innerHTML = kasirList.map((k) => {
+          const isTop = maxTotal > 0 && k.total === maxTotal;
+          return `
+            <tr class="hover:bg-slate-800/50">
+              <td class="py-2.5 px-3 font-semibold text-white">
+                ${escapeHtml(k.nama)}
+                ${isTop ? `<span class="ml-2 bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[10px] px-2 py-0.5 rounded font-bold">Tertinggi</span>` : ""}
+              </td>
+              <td class="py-2.5 px-3 text-center text-slate-300">${k.shifts} Shift</td>
+              <td class="py-2.5 px-3 text-right text-sky-400 font-semibold">${k.sg}</td>
+              <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${k.psm}</td>
+              <td class="py-2.5 px-3 text-right text-amber-400 font-semibold">${k.pwp}</td>
+              <td class="py-2.5 px-3 text-right text-sky-300 font-semibold">${k.seger}</td>
+              <td class="py-2.5 px-3 text-right text-emerald-300 font-semibold">${k.member}</td>
+              <td class="py-2.5 px-3 text-right text-white font-extrabold">${k.total}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const totalShift = filtered.length;
+      const evalEl = document.getElementById("evaluasiHarianText");
+      if (totalShift === 0) {
+        evalEl.textContent = "Belum ada shift yang tercatat pada periode ini.";
+      } else {
+        const topKasir = kasirList[0]?.nama || "-";
+        const allReached =
+          tot.sg >= tgtSdIni.sg &&
+          tot.psm >= tgtSdIni.psm &&
+          tot.pwp >= tgtSdIni.pwp &&
+          tot.seger >= tgtSdIni.seger &&
+          tot.member >= tgtSdIni.member;
+
+        const statusKalimat = allReached
+          ? `<span class="text-emerald-400 font-semibold">Seluruh kategori telah mencapai target akumulasi hingga hari ke-${hariKe}!</span>`
+          : `<span class="text-amber-300 font-semibold">Masih terdapat kategori dengan GAP minus yang perlu dikejar hingga hari ke-${hariKe}.</span>`;
+
+        evalEl.innerHTML = `Total shift yang telah tercatat adalah <span class="font-bold text-white">${totalShift} shift</span> dengan kontributor penjualan terbanyak dipegang oleh <span class="font-bold text-white">${escapeHtml(topKasir)}</span>. ${statusKalimat}`;
+      }
 
       const nowStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
-      document.getElementById("pdfSubHeader").textContent = `Total Baris: ${filtered.length} • Dicetak pada: ${nowStr} WITA`;
+      document.getElementById("subHeaderInfo").textContent =
+        `AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI) • ${filtered.length} Shift • Diperbarui: ${nowStr} WITA`;
 
+      const tbody = document.getElementById("laporanTbody");
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data laporan.</td></tr>`;
         return;
@@ -552,26 +673,13 @@
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.pwp)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.seger)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.member)}</td>
-          <td class="border border-slate-200 px-2 py-2 text-center no-print">
+          <td class="border border-slate-200 px-2 py-2 text-center">
             <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp || ""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">
               Hapus
             </button>
           </td>
         </tr>
       `).join("");
-    }
-
-    function saveClosingPDF() {
-      const element = document.getElementById("pdfArea");
-      const dateTag = new Date().toISOString().slice(0, 10);
-      const opt = {
-        margin: 8,
-        filename: `Closing_Kasir_SMRP_Martapura_${dateTag}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
-      };
-      html2pdf().set(opt).from(element).save();
     }
 
     function escapeHtml(str) {
