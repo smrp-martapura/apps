@@ -20,7 +20,7 @@
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR — SMRP MARTAPURA</h1>
-        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Rekap Closing &amp; Export PDF</p>
+        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Analisis Otomatis, Rekap Closing &amp; Export PDF</p>
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
         <span id="syncStatus" class="bg-red-800/80 px-3 py-1 rounded-full">Siap</span>
@@ -38,7 +38,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h2 class="text-base font-bold text-slate-800">Target Tetap Program (Sheet: Target_Aktif)</h2>
-          <p class="text-xs text-slate-500">Digunakan sebagai acuan persentase pencapaian (% Acv) setiap laporan shift</p>
+          <p class="text-xs text-slate-500">Digunakan sebagai acuan persentase pencapaian (% Acv) dan analisis performa</p>
         </div>
         <button onclick="saveTargets()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
           Simpan Target Tetap
@@ -145,11 +145,11 @@
       </form>
     </section>
 
-    <!-- AREA LAPORAN / CLOSING PDF -->
-    <section id="pdfArea" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+    <!-- AREA LAPORAN, ANALISIS & CLOSING PDF -->
+    <section id="pdfArea" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-800">Rekap Laporan Shift &amp; Closing — SMRP Martapura</h2>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">Rekap Laporan Shift, Analisis &amp; Closing — SMRP Martapura</h2>
           <p id="pdfSubHeader" class="text-xs text-slate-500">Periode Aktif • Dicetak pada: -</p>
         </div>
         <div class="no-print flex items-center gap-2">
@@ -162,23 +162,53 @@
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
           <div class="text-[11px] font-semibold text-slate-500">Total Actual SG</div>
           <div id="sum_sg" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+          <div id="pct_sg" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
           <div class="text-[11px] font-semibold text-slate-500">Total Actual PSM</div>
           <div id="sum_psm" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+          <div id="pct_psm" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
           <div class="text-[11px] font-semibold text-slate-500">Total Actual PWP</div>
           <div id="sum_pwp" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+          <div id="pct_pwp" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
           <div class="text-[11px] font-semibold text-slate-500">Total Actual Seger</div>
           <div id="sum_seger" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+          <div id="pct_seger" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
           <div class="text-[11px] font-semibold text-slate-500">Total Actual Member</div>
           <div id="sum_member" class="text-lg font-bold text-slate-800 mt-0.5">0</div>
+          <div id="pct_member" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0%</div>
         </div>
+      </div>
+
+      <!-- ANALISIS OTOMATIS -->
+      <div id="analisisBox" class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800">Analisis Performa &amp; Pencapaian Program</h3>
+          <span id="statusPerformaBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Menunggu Data</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
+            <div class="font-semibold text-slate-500">Rata-Rata Pencapaian (% Acv)</div>
+            <div id="ana_rata" class="text-base font-bold text-slate-800 mt-0.5">0%</div>
+          </div>
+          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
+            <div class="font-semibold text-slate-500">Program Tertinggi</div>
+            <div id="ana_tertinggi" class="text-sm font-bold text-emerald-700 mt-0.5">-</div>
+          </div>
+          <div class="bg-white/90 border border-amber-200/80 rounded-lg p-3">
+            <div class="font-semibold text-slate-500">Program Terendah (Fokus Perbaikan)</div>
+            <div id="ana_terendah" class="text-sm font-bold text-red-700 mt-0.5">-</div>
+          </div>
+        </div>
+        <p id="ana_catatan" class="text-xs text-slate-700 leading-relaxed pt-1">
+          Belum ada data laporan untuk dianalisis.
+        </p>
       </div>
 
       <!-- TABEL LAPORAN -->
@@ -411,6 +441,61 @@
       return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-medium">${escapeHtml(String(acv))}</div>`;
     }
 
+    function updateAnalisis(rowsCount, totals) {
+      const badge = document.getElementById("statusPerformaBadge");
+      const rataEl = document.getElementById("ana_rata");
+      const tinggiEl = document.getElementById("ana_tertinggi");
+      const rendahEl = document.getElementById("ana_terendah");
+      const catatanEl = document.getElementById("ana_catatan");
+
+      if (rowsCount === 0) {
+        badge.textContent = "Menunggu Data";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700";
+        rataEl.textContent = "0%";
+        tinggiEl.textContent = "-";
+        rendahEl.textContent = "-";
+        catatanEl.textContent = "Belum ada data laporan untuk dianalisis.";
+        return;
+      }
+
+      const items = [
+        { key: "sg", label: "Serba Gratis (SG)", actual: totals.sg, target: (Number(state.targets.sg) || 0) * rowsCount },
+        { key: "psm", label: "PSM", actual: totals.psm, target: (Number(state.targets.psm) || 0) * rowsCount },
+        { key: "pwp", label: "PWP", actual: totals.pwp, target: (Number(state.targets.pwp) || 0) * rowsCount },
+        { key: "seger", label: "Seger", actual: totals.seger, target: (Number(state.targets.seger) || 0) * rowsCount },
+        { key: "member", label: "STD Member", actual: totals.member, target: (Number(state.targets.member) || 0) * rowsCount }
+      ];
+
+      items.forEach((it) => {
+        it.pct = it.target > 0 ? Math.round((it.actual / it.target) * 100) : 0;
+        document.getElementById("pct_" + it.key).textContent = `${it.pct}% dari total target (${it.target})`;
+      });
+
+      const avgPct = Math.round(items.reduce((acc, cur) => acc + cur.pct, 0) / items.length);
+      const sorted = [...items].sort((a, b) => b.pct - a.pct);
+      const best = sorted[0];
+      const worst = sorted[sorted.length - 1];
+
+      rataEl.textContent = `${avgPct}%`;
+      tinggiEl.textContent = `${best.label} (${best.pct}% • ${best.actual}/${best.target})`;
+      rendahEl.textContent = `${worst.label} (${worst.pct}% • ${worst.actual}/${worst.target})`;
+
+      if (avgPct >= 100) {
+        badge.textContent = "Sangat Baik (≥ 100%)";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      } else if (avgPct >= 75) {
+        badge.textContent = "Baik (75%–99%)";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800";
+      } else {
+        badge.textContent = "Perlu Dorongan (< 75%)";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800";
+      }
+
+      catatanEl.textContent =
+        `Dari ${rowsCount} laporan shift tercatat, rata-rata pencapaian keseluruhan berada di ${avgPct}%. ` +
+        `Performa terkuat ada pada ${best.label} (${best.pct}%), sedangkan perhatian utama perlu diarahkan ke ${worst.label} (${worst.pct}%) agar penawaran kasir di tiap shift lebih optimal.`;
+    }
+
     function renderTable() {
       const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const tbody = document.getElementById("laporanTbody");
@@ -439,6 +524,14 @@
       document.getElementById("sum_pwp").textContent = sumPwp;
       document.getElementById("sum_seger").textContent = sumSeger;
       document.getElementById("sum_member").textContent = sumMember;
+
+      updateAnalisis(filtered.length, {
+        sg: sumSg,
+        psm: sumPsm,
+        pwp: sumPwp,
+        seger: sumSeger,
+        member: sumMember
+      });
 
       const nowStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
       document.getElementById("pdfSubHeader").textContent = `Total Baris: ${filtered.length} • Dicetak pada: ${nowStr} WITA`;
