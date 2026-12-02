@@ -13,7 +13,7 @@
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR — SMRP MARTAPURA</h1>
-        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Rekap Transaksi &amp; Analisis GAP / PSM Mingguan</p>
+        <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Analisis GAP &amp; PSM Mingguan, dan Rekap Closing</p>
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
         <span id="syncStatus" class="bg-red-800/80 px-3 py-1 rounded-full">Siap</span>
@@ -26,7 +26,7 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-    <!-- 1. TARGET TETAP -->
+    <!-- TARGET TETAP -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
@@ -61,7 +61,7 @@
       </div>
     </section>
 
-    <!-- 2. FORM INPUT LAPORAN SHIFT -->
+    <!-- FORM INPUT LAPORAN SHIFT -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <h2 class="text-base font-bold text-slate-800 mb-1">Input Laporan Shift Kasir</h2>
       <p class="text-xs text-slate-500 mb-4">Pilih NIK kasir — nama otomatis terisi dan data dikirim ke tab <span class="font-semibold">Laporan</span></p>
@@ -132,44 +132,7 @@
       </form>
     </section>
 
-    <!-- 3. DATA LAPORAN SHIFT (DI TENGAH) -->
-    <section class="bg-white text-slate-800 rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-slate-800">Detail Transaksi Laporan Shift (Tab: Laporan)</h2>
-          <p id="subHeaderInfo" class="text-xs text-slate-500">Data tersinkronisasi dari Google Spreadsheet • Diperbarui: -</p>
-        </div>
-        <div>
-          <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs border-collapse border border-slate-200">
-          <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="laporanTbody" class="divide-y divide-slate-200">
-            <tr>
-              <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. ANALISIS AKUMULASI, GAP, PSM MINGGUAN & KASIR (DI PALING BAWAH) -->
+    <!-- AREA ANALISIS AKUMULASI, GAP, PSM MINGGUAN & KASIR -->
     <section class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-4 sm:p-6 space-y-6">
 
       <!-- TOP BAR ANALISIS -->
@@ -178,7 +141,7 @@
           <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
             <span>📊 Analisis Akumulasi Aktual, GAP &amp; Rincian PSM per Periode</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI)</p>
+          <p id="subHeaderInfo" class="text-xs text-slate-400 mt-0.5">AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI) • Diperbarui: -</p>
         </div>
         <div class="flex items-center gap-2">
           <span id="badgeHariBulan" class="bg-indigo-600/90 text-white text-xs font-bold px-3 py-1 rounded-md">
@@ -301,6 +264,39 @@
             <li><span class="font-semibold text-white">Evaluasi PSM Mingguan:</span> Pantau pencapaian pada Periode 1 hingga 4 agar perolehan mingguan selalu terpantau.</li>
             <li><span class="font-semibold text-white">Motivasi Kasir:</span> Berikan apresiasi kepada kasir dengan kontribusi tertinggi dan bimbingan bagi kasir yang masih rendah perolehannya.</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- TABEL DETAIL LAPORAN SHIFT -->
+      <div class="bg-white text-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800">Detail Transaksi Laporan Shift (Tab: Laporan)</h3>
+          <div>
+            <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-800 text-white">
+              <tr>
+                <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
+                <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
+                <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
+                <th class="border border-slate-700 px-2 py-2 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="laporanTbody" class="divide-y divide-slate-200">
+              <tr>
+                <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -503,29 +499,11 @@
       }
     }
 
-    function normalizePercentLabel(rawAcv, act, tgt) {
-      if (rawAcv !== undefined && rawAcv !== null && String(rawAcv).trim() !== "") {
-        const str = String(rawAcv).trim();
-        if (str.endsWith("%")) {
-          const parsedPct = parseFloat(str.replace("%", "").replace(",", "."));
-          if (!Number.isNaN(parsedPct)) {
-            return (parsedPct > 0 && parsedPct <= 1 ? Math.round(parsedPct * 100) : Math.round(parsedPct)) + "%";
-          }
-        }
-        const num = Number(str.replace(",", "."));
-        if (!Number.isNaN(num)) {
-          return (num > 0 && num <= 1 ? Math.round(num * 100) : Math.round(num)) + "%";
-        }
-      }
-      if (tgt > 0) return Math.round((act / tgt) * 100) + "%";
-      return "0%";
-    }
-
     function formatCellMetric(metric) {
       const act = Number(metric?.actual) || 0;
       const tgt = Number(metric?.target) || 0;
-      const pctText = normalizePercentLabel(metric?.acv, act, tgt);
-      return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-semibold">${escapeHtml(pctText)}</div>`;
+      const acv = metric?.acv || (tgt > 0 ? Math.round((act / tgt) * 100) + "%" : "0%");
+      return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-medium">${escapeHtml(String(acv))}</div>`;
     }
 
     function extractDayOfMonth(tanggalStr) {
@@ -675,7 +653,7 @@
 
       const nowStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
       document.getElementById("subHeaderInfo").textContent =
-        `Menampilkan ${filtered.length} laporan shift • Diperbarui: ${nowStr} WITA`;
+        `AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI) • ${filtered.length} Shift • Diperbarui: ${nowStr} WITA`;
 
       const tbody = document.getElementById("laporanTbody");
       if (filtered.length === 0) {
