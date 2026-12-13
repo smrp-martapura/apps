@@ -30,11 +30,11 @@
             <i class="fa-brands fa-google-drive text-2xl text-violet-600 mt-0.5"></i>
             <div class="text-sm">
                 <p class="font-bold text-violet-800">Folder Google Drive Terhubung</p>
-                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Foto yang di-upload akan tersimpan di Drive & muncul otomatis di galeri bawah.</p>
+                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Foto diurutkan: <b>Terbaru paling atas</b>. Foto baru akan langsung muncul di paling atas galeri.</p>
             </div>
         </div>
 
-        <!-- UPLOAD VIA KAMERA - UTAMA -->
+        <!-- UPLOAD VIA KAMERA -->
         <div class="bg-white rounded-2xl shadow-sm p-5 space-y-4">
             <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-camera text-violet-600"></i> Upload Bukti Settlement</h2>
 
@@ -53,7 +53,6 @@
             <div id="previewArea" class="hidden space-y-3">
                 <p class="text-sm font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> Foto berhasil diambil:</p>
                 <div id="previewContainer" class="grid grid-cols-2 gap-2"></div>
-
                 <a href="https://drive.google.com/drive/folders/1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-black py-4 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
                     <i class="fa-brands fa-google-drive"></i> UPLOAD FOTO INI KE DRIVE
                 </a>
@@ -61,17 +60,21 @@
             </div>
         </div>
 
-        <!-- GALERI SEMUA FOTO DARI DRIVE -->
+        <!-- GALERI - TERBARU PALING ATAS -->
         <div class="bg-white rounded-2xl shadow-sm p-5 space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-images text-violet-600"></i> Semua Foto Settlement</h2>
-                <button onclick="location.reload()" class="text-xs bg-violet-50 text-violet-700 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-arrow-down-wide-narrow text-violet-600"></i> Foto Terbaru</h2>
+                <div class="flex gap-1.5">
+                    <button onclick="setView('list')" id="btnList" class="text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-list"></i> Terbaru</button>
+                    <button onclick="setView('grid')" id="btnGrid" class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-grip"></i> Grid</button>
+                    <button onclick="location.reload()" class="text-xs bg-violet-50 text-violet-700 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
             </div>
-            <p class="text-xs text-slate-500">Menampilkan <b>semua</b> foto dari folder Drive, urutan terbaru di atas. Scroll ke bawah untuk lihat semuanya.</p>
+            <p class="text-xs text-slate-500">Diurutkan dari <b>yang paling baru di-upload</b> ke yang paling lama. Foto baru otomatis naik ke paling atas.</p>
             
-            <!-- GALERI FULL - TINGGI DIBESARKAN BIAR SEMUA MUNCUL -->
+            <!-- GALERI FULL - MODE LIST = URUT TANGGAL TERBARU -->
             <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                <iframe src="https://drive.google.com/embeddedfolderview?id=1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f#grid" 
+                <iframe id="driveFrame" src="https://drive.google.com/embeddedfolderview?id=1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f#list" 
                     class="w-full border-0" 
                     style="height: 1200px; min-height: 1200px;"
                     frameborder="0">
@@ -94,6 +97,22 @@
         const inputGaleri = document.getElementById('inputGaleri');
         const previewArea = document.getElementById('previewArea');
         const previewContainer = document.getElementById('previewContainer');
+        const driveFrame = document.getElementById('driveFrame');
+        const btnList = document.getElementById('btnList');
+        const btnGrid = document.getElementById('btnGrid');
+        const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
+
+        // Ganti tampilan List (Terbaru di atas) / Grid
+        function setView(mode) {
+            driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${mode}`;
+            if(mode === 'list') {
+                btnList.className = 'text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
+                btnGrid.className = 'text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
+            } else {
+                btnGrid.className = 'text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
+                btnList.className = 'text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
+            }
+        }
 
         function handleFiles(files) {
             if(!files || files.length === 0) return;
