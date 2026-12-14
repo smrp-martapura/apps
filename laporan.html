@@ -125,7 +125,7 @@
             Simpan Laporan Shift
           </button>
 
-          <button type="button" onclick="prosesClosingBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+          <button type="button" id="btnClosingBulanan" onclick="prosesClosingBulanan()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
             Proses Closing Bulanan (Sheet)
           </button>
         </div>
@@ -342,6 +342,19 @@
     function syncKasirFromNik() {
       const nik = document.getElementById("inp_nik").value;
       document.getElementById("inp_nama").value = KASIR_MAP[nik] || "";
+      updateClosingVisibility();
+    }
+
+    function updateClosingVisibility() {
+      const nik = document.getElementById("inp_nik").value.trim();
+      const btnClosing = document.getElementById("btnClosingBulanan");
+      if (!btnClosing) return;
+      // CUMA MUNCUL UNTUK 19012226 - ABDURRAHIM
+      if (nik === "19012226") {
+        btnClosing.classList.remove("hidden");
+      } else {
+        btnClosing.classList.add("hidden");
+      }
     }
 
     function setSyncStatus(text, isError = false) {
@@ -502,6 +515,12 @@
     }
 
     async function prosesClosingBulanan() {
+      // Pengaman tambahan: cuma 19012226 yang boleh closing
+      const nikAktif = document.getElementById("inp_nik").value.trim();
+      if (nikAktif !== "19012226") {
+        alert("Maaf, closing bulanan hanya bisa dilakukan oleh ABDURRAHIM (19012226).");
+        return;
+      }
       if (!confirm("Pindahkan seluruh data dari tab 'Laporan' ke tab 'Rekap_Bulanan' dan kosongkan tab 'Laporan'?")) return;
       setSyncStatus("Memproses closing...");
       try {
@@ -788,6 +807,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById("inp_tanggal").value = today;
+      updateClosingVisibility();
       loadAllData();
     });
   </script>
