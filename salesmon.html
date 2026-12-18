@@ -1,686 +1,166 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SalesMon v9.6 (Clean Sync) - 1GCX SIMPANG MARTAPURA</title>
-    
-    <meta name="theme-color" content="#0f172a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Sales%20Monitoring%20Martapura%22,%22short_name%22:%22SalesMon%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%230f172a%22,%22theme_color%22:%22%230f172a%22,%22icons%22:[{%22src%22:%22https://cdn-icons-png.flaticon.com/512/3222/3222675.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-
-    <style>
-        .printable-only { display: none; }
-        @media print {
-            .non-printable, aside, button, .input-panel-box, .action-column, .modal-box { 
-                display: none !important; 
-            }
-            .printable-only { display: block !important; }
-            body, html { background: #ffffff !important; color: #000000 !important; height: auto !important; overflow: visible !important; position: static !important; }
-            .main-content-wrapper { display: block !important; height: auto !important; overflow: visible !important; position: static !important; }
-            .cards-container-area { display: block !important; width: 100% !important; }
-            .card-print-style { display: flex !important; justify-content: space-between !important; align-items: center !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; padding: 14px !important; margin-bottom: 10px !important; page-break-inside: avoid !important; color: #0f172a !important; }
-            .card-dark-print-style { background-color: #0f172a !important; color: #ffffff !important; border: none !important; }
-            .table-print-style { width: 100% !important; border-collapse: collapse !important; margin-top: 20px !important; }
-            .table-print-style th, .table-print-style td { border: 1px solid #cbd5e1 !important; padding: 8px 12px !important; font-size: 12px !important; }
-            .table-print-style th { background-color: #f1f5f9 !important; }
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalesMon v9.7 (Analisis di Bawah) - 1GCX SIMPANG MARTAPURA</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<style>
+.printable-only{display:none}
+@media print{
+.non-printable,aside,button,.input-panel-box,.action-column,.modal-box{display:none!important}
+.printable-only{display:block!important}
+body,html{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important;position:static!important}
+.main-content-wrapper{display:block!important;height:auto!important;overflow:visible!important;position:static!important}
+.cards-container-area{display:block!important;width:100%!important}
+.card-print-style{display:flex!important;justify-content:space-between!important;align-items:center!important;background:#fff!important;border:1px solid #cbd5e1!important;border-radius:12px!important;padding:14px!important;margin-bottom:10px!important;page-break-inside:avoid!important;color:#0f172a!important}
+.card-dark-print-style{background-color:#0f172a!important;color:#fff!important;border:none!important}
+.table-print-style{width:100%!important;border-collapse:collapse!important;margin-top:20px!important}
+.table-print-style th,.table-print-style td{border:1px solid #cbd5e1!important;padding:8px 12px!important;font-size:12px!important}
+.table-print-style th{background-color:#f1f5f9!important}
+*{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+}
+</style>
 </head>
 <body class="bg-slate-100 font-sans text-slate-800">
-
-    <div class="flex h-screen overflow-hidden main-content-wrapper">
-        
-        <aside class="w-64 bg-slate-900 text-white p-6 hidden md:flex flex-col justify-between non-printable">
-            <div>
-                <div class="flex items-center space-x-3 mb-10">
-                    <i class="fa-solid fa-chart-line text-2xl text-emerald-400"></i>
-                    <span class="text-xl font-bold tracking-wider">SALESMON</span>
-                </div>
-                <nav class="space-y-2">
-                    <a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-slate-300 hover:bg-slate-800 font-medium transition">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span>Menu Utama</span>
-                    </a>
-                    <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-emerald-600 text-white font-medium transition">
-                        <i class="fa-solid fa-house"></i>
-                        <span>Dashboard Sales</span>
-                    </a>
-                </nav>
-            </div>
-            <div class="text-xs text-slate-500 border-t border-slate-800 pt-4">
-                Tokomart &copy; 2026
-            </div>
-        </aside>
-
-        <div class="flex-1 flex flex-col overflow-y-auto main-content-wrapper">
-            
-            <header class="bg-white shadow-sm px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 non-printable">
-                <div class="flex items-center gap-4">
-                    <a href="index.html" class="md:hidden bg-slate-100 p-2.5 rounded-xl text-slate-700 hover:bg-slate-200 transition">
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                    <div>
-                        <span class="text-xs font-bold text-emerald-600 tracking-wider block uppercase">Retail Monitoring System</span>
-                        <h1 class="text-xl font-black text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-store text-slate-700"></i>
-                            1GCX SIMPANG MARTAPURA
-                        </h1>
-                    </div>
-                </div>
-                <div class="text-sm font-semibold text-slate-600 bg-slate-100 px-4 py-2 rounded-full whitespace-nowrap">
-                    <i class="fa-regular fa-clock mr-1.5 text-slate-400"></i><span id="current-date">--/--/----</span>
-                </div>
-            </header>
-
-            <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
-                
-                <div class="printable-only bg-slate-900 text-white p-5 rounded-2xl mb-6">
-                    <p class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Laporan Kinerja Resmi Toko</p>
-                    <h2 class="text-xl font-black tracking-wide">1GCX SIMPANG MARTAPURA</h2>
-                    <p class="text-xs text-slate-400 mt-1">Sistem SalesMon • Dicetak pada: <span id="pdf-print-date"></span></p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    
-                    <div class="lg:col-span-1 space-y-6 non-printable input-panel-box">
-                        
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                            <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                                <h2 class="text-md font-bold text-slate-700">
-                                    <i class="fa-solid fa-sliders mr-2 text-blue-500"></i>Bulan Berjalan
-                                </h2>
-                                <span id="save-status" class="text-xs text-emerald-600 font-bold hidden animate-pulse">
-                                    <i class="fa-solid fa-check-double mr-1"></i>Saved
-                                </span>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Periode Bulan</label>
-                                <input type="text" id="input-nama-bulan" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700" value="Juni 2026" oninput="updateConfigKeFirebase()">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Target Bulanan (Rp)</label>
-                                <input type="number" id="input-target" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 font-bold" value="350000000" oninput="updateConfigKeFirebase()">
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Target GM (%)</label>
-                                    <input type="number" step="0.01" id="input-target-gm" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 font-bold text-center" value="20" oninput="updateConfigKeFirebase()">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Aktual GM (%)</label>
-                                    <input type="number" step="0.01" id="input-aktual-gm" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 font-bold text-center" value="18.5" oninput="updateConfigKeFirebase()">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Hari Kerja Sebulan</label>
-                                <input type="number" id="input-hari-total" class="w-full px-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 font-bold" value="30" oninput="updateConfigKeFirebase()">
-                            </div>
-                        </div>
-
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                            <div class="border-b border-slate-100 pb-2">
-                                <h2 class="text-md font-bold text-slate-700">
-                                    <i class="fa-solid fa-calendar-plus mr-2 text-emerald-500"></i>Input Sales Harian
-                                </h2>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Tanggal</label>
-                                <input type="date" id="input-tgl-harian" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nominal Sales (Rp)</label>
-                                <input type="number" id="input-sales-harian" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold" placeholder="Contoh: 12000000">
-                            </div>
-                            <button onclick="tambahSalesHarianFirebase()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer text-sm shadow-sm">
-                                <i class="fa-solid fa-plus mr-1"></i> Tambah ke Rekapan
-                            </button>
-                        </div>
-
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-sm">
-                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                                <i class="fa-solid fa-share-nodes text-emerald-600"></i> Integrasi Laporan
-                            </h3>
-                            <button onclick="kirimRekapWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 px-4 rounded-xl text-sm transition cursor-pointer shadow-sm flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-lg"></i> SHARE REKAP LENGKAP KE WA
-                            </button>
-                            <button onclick="window.print()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer text-xs text-center flex items-center justify-center gap-2 shadow-sm">
-                                <i class="fa-solid fa-print text-amber-400"></i> Cetak Laporan / PDF
-                            </button>
-                        </div>
-
-                        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-200 space-y-3">
-                            <h3 class="text-sm font-black text-amber-800 uppercase tracking-wide flex items-center gap-1.5">
-                                <i class="fa-solid fa-lock"></i> Manajemen Akhir Bulan
-                            </h3>
-                            <p class="text-xs text-amber-700 leading-relaxed">Jika bulan sudah berakhir, simpan hasilnya ke history permanen dan bersihkan tabel untuk bulan depan.</p>
-                            <button onclick="tutupBukuBulananFirebase()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer shadow-sm">
-                                <i class="fa-solid fa-box-archive mr-1"></i> TUTUP BUKU & PINDAH KE HISTORY
-                            </button>
-                        </div>
-
-                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                            <button onclick="resetKeDataAwalFirebase()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-2 px-4 rounded-xl transition cursor-pointer text-xs text-center block">
-                                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Total & Bersihkan Database
-                            </button>
-                        </div>
-
-                    </div>
-
-                    <div class="lg:col-span-2 space-y-6">
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 cards-container-area">
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Target (<span class="target-label-bulan">Bulan Ini</span>)</p>
-                                    <h3 class="text-2xl font-black text-slate-800 mt-1" id="card-target">Rp 0</h3>
-                                </div>
-                                <div class="p-4 bg-blue-50 text-blue-600 rounded-xl non-printable"><i class="fa-solid fa-bullseye text-2xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Actual Sales</p>
-                                    <h3 class="text-2xl font-black text-slate-800 mt-1" id="card-aktual">Rp 0</h3>
-                                    <span class="inline-block mt-1 text-xs font-bold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full" id="badge-persen-aktual">0%</span>
-                                </div>
-                                <div class="p-4 bg-emerald-50 text-emerald-600 rounded-xl non-printable"><i class="fa-solid fa-cash-register text-2xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between sm:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-md card-print-style card-dark-print-style">
-                                <div class="space-y-1 w-full">
-                                    <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Gross Margin (GM%) Performance</p>
-                                    <div class="flex items-baseline justify-between sm:justify-start gap-4 sm:gap-8 pt-1">
-                                        <div><span class="text-xs text-slate-400 block">Target GM</span><span class="text-xl font-bold" id="card-target-gm">0%</span></div>
-                                        <div><span class="text-xs text-slate-400 block">Aktual GM</span><span class="text-2xl font-black text-emerald-400" id="card-aktual-gm">0%</span></div>
-                                        <div><span class="text-xs text-slate-400 block">Variance</span><span class="text-lg font-bold" id="card-variance-gm">0%</span></div>
-                                    </div>
-                                </div>
-                                <div class="p-4 bg-slate-800 text-emerald-400 rounded-xl border border-slate-700 non-printable"><i class="fa-solid fa-percent text-xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Rataan / Hari (<span id="text-hari-lewat">0</span> Hari)</p>
-                                    <h3 class="text-2xl font-black text-slate-700 mt-1" id="card-rata-hari">Rp 0</h3>
-                                </div>
-                                <div class="p-4 bg-sky-50 text-sky-600 rounded-xl non-printable"><i class="fa-solid fa-calculator text-2xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Sisa Kekurangan</p>
-                                    <h3 class="text-2xl font-black text-rose-600 mt-1" id="card-selisih">Rp 0</h3>
-                                    <span class="text-xs font-bold text-rose-400" id="card-persen-sisa">0% sisa</span>
-                                </div>
-                                <div class="p-4 bg-rose-50 text-rose-600 rounded-xl non-printable"><i class="fa-solid fa-layer-group text-2xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between sm:col-span-2 border-l-4 border-l-indigo-500 card-print-style">
-                                <div>
-                                    <p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Beban Wajib Harian (<span id="text-hari-sisa">0</span> Hari Sisa)</p>
-                                    <h3 class="text-2xl font-black text-indigo-600 mt-1" id="card-target-per-hari">Rp 0</h3>
-                                </div>
-                                <div class="p-4 bg-indigo-50 text-indigo-600 rounded-xl non-printable"><i class="fa-solid fa-hourglass-half text-2xl"></i></div>
-                            </div>
-
-                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 sm:col-span-2 card-print-style" style="display: block !important;">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sales Achievement Progress</span>
-                                    <span class="text-sm font-bold text-emerald-600" id="text-progres-persen">0% Terpenuhi</span>
-                                </div>
-                                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
-                                    <div id="progress-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 non-printable">
-                            <h3 class="text-lg font-black text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3 mb-4">
-                                <i class="fa-solid fa-folder-closed text-amber-500"></i>
-                                Arsip History Performa Bulanan
-                            </h3>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm text-left text-slate-600">
-                                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
-                                        <tr>
-                                            <th class="py-2.5 px-3">Periode</th>
-                                            <th class="py-2.5 px-3 text-right">Target</th>
-                                            <th class="py-2.5 px-3 text-right">Pencapaian</th>
-                                            <th class="py-2.5 px-3 text-center">Achv (%)</th>
-                                            <th class="py-2.5 px-3 text-center">Aktual GM</th>
-                                            <th class="py-2.5 px-3 text-center">Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="history-table-body" class="divide-y divide-slate-100 font-medium">
-                                        </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
-                                <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
-                                    <i class="fa-solid fa-list-check text-emerald-600"></i>
-                                    Rincian Harian Hari Ini: <span class="text-emerald-600 target-label-bulan">Juni 2026</span>
-                                </h3>
-                                <span class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full non-printable" id="count-data-harian">0 Data</span>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm text-left text-slate-600 table-print-style" id="tabel-sales-harian">
-                                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
-                                        <tr>
-                                            <th class="py-3 px-4">Hari / Tanggal</th>
-                                            <th class="py-3 px-4 text-right">Nominal Sales</th>
-                                            <th class="py-3 px-4 text-center action-column">Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="sales-table-body" class="divide-y divide-slate-100">
-                                        </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </main>
-        </div>
-    </div>
-
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyCLyqeyjuftUE_0XHEO2_LZbTyQGlRAqrM",
-            authDomain: "smrp-martapura-app.firebaseapp.com",
-            databaseURL: "https://smrp-martapura-app-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "smrp-martapura-app",
-            storageBucket: "smrp-martapura-app.firebasestorage.app",
-            messagingSenderId: "772741424585",
-            appId: "1:772741424585:web:3a098d8fd6023d172e3418",
-            measurementId: "G-BS19RWF3GX"
-        };
-        
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
-        const db = firebase.database();
-
-        let dbSales = [];
-        let dbHistory = [];
-        let isListening = true; 
-
-        function initTanggal() {
-            const sekarang = new Date();
-            const opsi = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('current-date').innerText = sekarang.toLocaleDateString('id-ID', opsi);
-            document.getElementById('pdf-print-date').innerText = BirdFormatTglIndo(sekarang);
-            document.getElementById('input-tgl-harian').value = machinedateFormat(sekarang);
-        }
-
-        function machinedateFormat(d) {
-            let month = '' + (d.getMonth() + 1), day = '' + d.getDate(), year = d.getFullYear();
-            if (month.length < 2) month = '0' + month;
-            if (day.length < 2) day = '0' + day;
-            return [year, month, day].join('-');
-        }
-
-        function BirdFormatTglIndo(d) {
-            const opsi = { year: 'numeric', month: 'long', day: 'numeric' };
-            return d.toLocaleDateString('id-ID', opsi);
-        }
-
-        function formatRupiah(angka) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
-        }
-
-        function picuStatusSimpan() {
-            const status = document.getElementById('save-status');
-            status.classList.remove('hidden');
-            setTimeout(() => status.classList.add('hidden'), 1200);
-        }
-
-        function muatKonfigurasiLokalCadangan() {
-            const lokalData = localStorage.getItem('salesmon_lock_config');
-            if (lokalData) {
-                const data = JSON.parse(lokalData);
-                document.getElementById('input-nama-bulan').value = data.namaBulan;
-                document.getElementById('input-target').value = data.target;
-                document.getElementById('input-target-gm').value = data.targetGm;
-                document.getElementById('input-aktual-gm').value = data.aktualGm;
-                document.getElementById('input-hari-total').value = data.hariTotal;
-            }
-        }
-
-        db.ref('salesmon_config').on('value', (snapshot) => {
-            if (!isListening) return; 
-            const data = snapshot.val();
-            if (data) {
-                document.getElementById('input-nama-bulan').value = data.namaBulan !== undefined ? data.namaBulan : "Juni 2026";
-                document.getElementById('input-target').value = data.target !== undefined ? data.target : 350000000;
-                document.getElementById('input-target-gm').value = data.targetGm !== undefined ? data.targetGm : 20;
-                document.getElementById('input-aktual-gm').value = data.aktualGm !== undefined ? data.aktualGm : 18.5;
-                document.getElementById('input-hari-total').value = data.hariTotal !== undefined ? data.hariTotal : 30;
-                
-                localStorage.setItem('salesmon_lock_config', JSON.stringify(data));
-                kalkulasiLokalDashboard();
-            }
-        }, (error) => {
-            console.warn("Koneksi Firebase offline. Menggunakan data lokal.");
-            muatKonfigurasiLokalCadangan();
-            kalkulasiLokalDashboard();
-        });
-
-        db.ref('salesmon_db').on('value', (snapshot) => {
-            const data = snapshot.val();
-            dbSales = [];
-            if (data) {
-                Object.keys(data).forEach(key => {
-                    dbSales.push({ id: key, ...data[key] });
-                });
-                dbSales.sort((a, b) => new Date(a.tanggalAsli) - new Date(b.tanggalAsli));
-            }
-            kalkulasiLokalDashboard();
-        });
-
-        db.ref('salesmon_history').on('value', (snapshot) => {
-            const data = snapshot.val();
-            dbHistory = [];
-            if (data) {
-                Object.keys(data).forEach(key => {
-                    dbHistory.push({ id: key, ...data[key] });
-                });
-            }
-            renderTabelHistory();
-        });
-
-        function updateConfigKeFirebase() {
-            isListening = false; 
-
-            const namaBulan = document.getElementById('input-nama-bulan').value || "Bulan Ini";
-            const targetTotal = parseFloat(document.getElementById('input-target').value) || 0;
-            const targetGm = parseFloat(document.getElementById('input-target-gm').value) || 0;
-            const aktualGm = parseFloat(document.getElementById('input-aktual-gm').value) || 0;
-            const hariTotal = parseInt(document.getElementById('input-hari-total').value) || 1;
-
-            const objekKonfig = {
-                namaBulan: namaBulan,
-                target: targetTotal,
-                targetGm: targetGm,
-                aktualGm: aktualGm,
-                hariTotal: hariTotal
-            };
-
-            localStorage.setItem('salesmon_lock_config', JSON.stringify(objekKonfig));
-
-            db.ref('salesmon_config').set(objekKonfig, (error) => {
-                if (!error) {
-                    picuStatusSimpan();
-                }
-                isListening = true; 
-            });
-
-            kalkulasiLokalDashboard();
-        }
-
-        function tambahSalesHarianFirebase() {
-            const tglInput = document.getElementById('input-tgl-harian').value;
-            const nominalInput = parseFloat(document.getElementById('input-sales-harian').value);
-
-            if (!tglInput || isNaN(nominalInput) || nominalInput <= 0) {
-                alert('Masukkan tanggal dan nominal yang valid!');
-                return;
-            }
-
-            const opsi = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
-            const tglFormatted = new Date(tglInput).toLocaleDateString('id-ID', opsi);
-
-            const objekSales = {
-                tanggalAsli: tglInput,
-                tanggalFormat: tglFormatted,
-                nominal: nominalInput
-            };
-
-            db.ref('salesmon_db').push().set(objekSales, (error) => {
-                if (!error) {
-                    document.getElementById('input-sales-harian').value = '';
-                    picuStatusSimpan();
-                }
-            });
-        }
-
-        function htmlEscape(str) {
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        function hapusSalesHarianFirebase(id) {
-            if(confirm("Hapus permanen baris penjualan ini?")) {
-                db.ref('salesmon_db').child(id).remove((err) => {
-                    if(!err) picuStatusSimpan();
-                });
-            }
-        }
-
-        function kalkulasiLokalDashboard() {
-            const namaBulan = document.getElementById('input-nama-bulan').value || "Bulan Ini";
-            const targetTotal = parseFloat(document.getElementById('input-target').value) || 0;
-            const targetGm = parseFloat(document.getElementById('input-target-gm').value) || 0;
-            const aktualGm = parseFloat(document.getElementById('input-aktual-gm').value) || 0;
-            const hariTotal = parseInt(document.getElementById('input-hari-total').value) || 1;
-
-            const totalAktualSales = dbSales.reduce((sum, item) => sum + item.nominal, 0);
-            const hariLewat = dbSales.length;
-            const hariSisa = Math.max(0, hariTotal - hariLewat);
-
-            const varianceGm = aktualGm - targetGm;
-            const rataHari = hariLewat > 0 ? totalAktualSales / hariLewat : 0;
-            const selisihKekurangan = Math.max(0, targetTotal - totalAktualSales);
-            const persenAktual = targetTotal > 0 ? (totalAktualSales / targetTotal) * 100 : 0;
-            const persenSisa = Math.max(0, 100 - persenAktual);
-            const bebanHarianSisa = hariSisa > 0 ? selisihKekurangan / hariSisa : 0;
-
-            document.querySelectorAll('.target-label-bulan').forEach(el => el.innerText = namaBulan);
-
-            document.getElementById('card-target').innerText = formatRupiah(targetTotal);
-            document.getElementById('card-aktual').innerText = formatRupiah(totalAktualSales);
-            document.getElementById('badge-persen-aktual').innerText = `${persenAktual.toFixed(1)}%`;
-            
-            document.getElementById('card-target-gm').innerText = `${targetGm.toFixed(2)}%`;
-            document.getElementById('card-aktual-gm').innerText = `${aktualGm.toFixed(2)}%`;
-            
-            const elVariance = document.getElementById('card-variance-gm');
-            elVariance.innerText = `${varianceGm >= 0 ? '+' : ''}${varianceGm.toFixed(2)}%`;
-            elVariance.className = `text-lg font-bold ${varianceGm >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-
-            document.getElementById('text-hari-lewat').innerText = hariLewat;
-            document.getElementById('card-rata-hari').innerText = formatRupiah(rataHari);
-            document.getElementById('card-selisih').innerText = formatRupiah(selisihKekurangan);
-            document.getElementById('card-persen-sisa').innerText = `${persenSisa.toFixed(1)}% sisa`;
-            document.getElementById('text-hari-sisa').innerText = hariSisa;
-            document.getElementById('card-target-per-hari').innerText = formatRupiah(bebanHarianSisa);
-            document.getElementById('text-progres-persen').innerText = `${persenAktual.toFixed(1)}% Terpenuhi`;
-            document.getElementById('progress-bar').style.width = `${Math.min(100, persenAktual)}%`;
-
-            renderTabelHarian();
-        }
-
-        // FIX UTAMA: Fungsi reset sekarang benar-benar mengosongkan tabel harian tanpa isi data demo lagi
-        function resetKeDataAwalFirebase() {
-            if(confirm("Apakah Anda yakin ingin RESET TOTAL dan menghapus seluruh rekapan sales harian saat ini?")) {
-                db.ref('salesmon_db').set(null).then(() => {
-                    const initConfig = {
-                        namaBulan: "Juni 2026",
-                        target: 350000000,
-                        targetGm: 20,
-                        aktualGm: 0,
-                        hariTotal: 30
-                    };
-                    db.ref('salesmon_config').set(initConfig);
-                    localStorage.setItem('salesmon_lock_config', JSON.stringify(initConfig));
-                    alert("Database berhasil dibersihkan! Mulai dari nol.");
-                });
-            }
-        }
-
-        function tutupBukuBulananFirebase() {
-            const namaBulan = document.getElementById('input-nama-bulan').value.trim();
-            const targetTotal = parseFloat(document.getElementById('input-target').value) || 0;
-            const aktualSales = dbSales.reduce((sum, item) => sum + item.nominal, 0);
-            const aktualGm = parseFloat(document.getElementById('input-aktual-gm').value) || 0;
-            const persenAchv = targetTotal > 0 ? (aktualSales / targetTotal) * 100 : 0;
-
-            if (dbSales.length === 0) {
-                alert("Tabel harian kosong!");
-                return;
-            }
-
-            if(confirm(`TUTUP BUKU PERIODE: "${namaBulan}"?`)) {
-                const objekHistory = {
-                    bulan: namaBulan,
-                    target: targetTotal,
-                    pencapaian: aktualSales,
-                    achv: persenAchv,
-                    gm: aktualGm
-                };
-
-                db.ref('salesmon_history').push().set(objekHistory).then(() => {
-                    db.ref('salesmon_db').set(null).then(() => {
-                        const nextMonthConfig = {
-                            namaBulan: "Bulan Baru",
-                            target: 350000000,
-                            targetGm: 20,
-                            aktualGm: 20,
-                            hariTotal: 30
-                        };
-                        db.ref('salesmon_config').set(nextMonthConfig);
-                        localStorage.setItem('salesmon_lock_config', JSON.stringify(nextMonthConfig));
-                        alert("Bulan lama masuk Arsip! Form kembali kosong.");
-                    });
-                });
-            }
-        }
-
-        function htmlEscape(str) {
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        function hapusHistoryBulanFirebase(id) {
-            if(confirm("Hapus arsip history ini permanen?")) {
-                db.ref('salesmon_history').child(id).remove();
-            }
-        }
-
-        function renderTabelHarian() {
-            const tbody = document.getElementById('sales-table-body');
-            document.getElementById('count-data-harian').innerText = `${dbSales.length} Hari`;
-            
-            if (dbSales.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400"><i class="fa-solid fa-folder-open text-xl block mb-1 opacity-40"></i>Belum ada data input harian.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = dbSales.map(item => `
-                <tr class="hover:bg-slate-50 transition">
-                    <td class="py-3 px-4 font-semibold text-slate-700">${htmlEscape(item.tanggalFormat)}</td>
-                    <td class="py-3 px-4 text-right font-bold text-slate-900">${formatRupiah(item.nominal)}</td>
-                    <td class="py-3 px-4 text-center action-column">
-                        <button onclick="hapusSalesHarianFirebase('${item.id}')" class="text-rose-500 hover:text-rose-700 p-1 rounded-md transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function renderTabelHistory() {
-            const tbody = document.getElementById('history-table-body');
-            if (dbHistory.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Belum ada arsip.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = dbHistory.map(h => `
-                <tr class="hover:bg-slate-50 text-xs border-b border-slate-100">
-                    <td class="py-2.5 px-3 font-bold text-slate-800">${htmlEscape(h.bulan)}</td>
-                    <td class="py-2.5 px-3 text-right text-slate-500">${formatRupiah(h.target)}</td>
-                    <td class="py-2.5 px-3 text-right text-emerald-600 font-bold">${formatRupiah(h.pencapaian)}</td>
-                    <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded ${h.achv >= 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} font-bold">${h.achv.toFixed(1)}%</span></td>
-                    <td class="py-2.5 px-3 text-center text-slate-700 font-semibold">${h.gm.toFixed(1)}%</td>
-                    <td class="py-2.5 px-3 text-center">
-                        <button onclick="hapusHistoryBulanFirebase('${h.id}')" class="text-slate-400 hover:text-rose-600 p-1 transition cursor-pointer"><i class="fa-solid fa-square-minus"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function kirimRekapWhatsApp() {
-            const namaBulan = document.getElementById('input-nama-bulan').value || "Bulan Ini";
-            const targetTotal = parseFloat(document.getElementById('input-target').value) || 0;
-            const targetGm = parseFloat(document.getElementById('input-target-gm').value) || 0;
-            const aktualGm = parseFloat(document.getElementById('input-aktual-gm').value) || 0;
-            const hariTotal = parseInt(document.getElementById('input-hari-total').value) || 1;
-
-            const totalAktualSales = dbSales.reduce((sum, item) => sum + item.nominal, 0);
-            const hariLewat = dbSales.length;
-            const hariSisa = Math.max(0, hariTotal - hariLewat);
-            const varianceGm = aktualGm - targetGm;
-            const rataHari = hariLewat > 0 ? totalAktualSales / hariLewat : 0;
-            const selisihKekurangan = Math.max(0, targetTotal - totalAktualSales);
-            const persenAktual = targetTotal > 0 ? (totalAktualSales / targetTotal) * 100 : 0;
-            const bebanHarianSisa = hariSisa > 0 ? selisihKekurangan / hariSisa : 0;
-
-            let teksWA = `*LAPORAN KINERJA SALESMON - 1GCX SIMPANG MARTAPURA*\n`;
-            teksWA += `Periode Laporan: *${namaBulan}*\n`;
-            teksWA += `Tanggal Cetak: ${document.getElementById('current-date').innerText}\n`;
-            teksWA += `-------------------------------------------\n\n`;
-            
-            teksWA += `🎯 *TARGET & ACTUAL SALES*\n`;
-            teksWA += `• Target Bulanan: *${formatRupiah(targetTotal)}*\n`;
-            teksWA += `• Realisasi Sales: *${formatRupiah(totalAktualSales)}*\n`;
-            teksWA += `• Achievement: *${persenAktual.toFixed(1)}%*\n\n`;
-
-            teksWA += `📈 *PERFORMA GROSS MARGIN (GM)*\n`;
-            teksWA += `• Target GM: ${targetGm.toFixed(2)}%\n`;
-            teksWA += `• Realisasi GM: *${aktualGm.toFixed(2)}%*\n`;
-            teksWA += `• Variance GM: *${varianceGm >= 0 ? '+' : ''}${varianceGm.toFixed(2)}%* ${varianceGm >= 0 ? '✅' : '❌'}\n\n`;
-
-            teksWA += `🗓️ *ANALISIS HARI KERJA*\n`;
-            teksWA += `• Hari Berjalan: ${hariLewat} dari ${hariTotal} Hari\n`;
-            teksWA += `• Rataan Sales/Hari: *${formatRupiah(rataHari)}*\n`;
-            teksWA += `• Sisa Hari Kerja: ${hariSisa} Hari Lagi\n\n`;
-
-            teksWA += `🚨 *KEKURANGAN & BEBAN BEBAN*\n`;
-            teksWA += `• Sisa Minus Target: *${formatRupiah(selisihKekurangan)}*\n`;
-            teksWA += `• Wajib Kejar per Hari: *${formatRupiah(bebanHarianSisa)}*\n\n`;
-            
-            teksWA += `📊 *RINCIAN PENJUALAN HARIAN*:\n`;
-            if(dbSales.length === 0) {
-                teksWA += `_Belum ada data input harian_\n`;
-            } else {
-                dbSales.forEach((item, index) => {
-                    const nomor = String(index + 1).padStart(2, '0');
-                    teksWA += `${nomor}. ${item.tanggalFormat} : *${formatRupiah(item.nominal)}*\n`;
-                });
-            }
-            teksWA += `\n-------------------------------------------\n`;
-            teksWA += `_Generated otomatis via SalesMon System v9.6_`;
-
-            navigator.clipboard.writeText(teksWA).then(() => {
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(teksWA)}`, '_blank');
-            }).catch(() => {
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(teksWA)}`, '_blank');
-            });
-        }
-
-        window.onload = function() {
-            muatKonfigurasiLokalCadangan();
-            initTanggal();
-        };
-    </script>
+<div class="flex h-screen overflow-hidden main-content-wrapper">
+<aside class="w-64 bg-slate-900 text-white p-6 hidden md:flex flex-col justify-between non-printable">
+<div>
+<div class="flex items-center space-x-3 mb-10"><i class="fa-solid fa-chart-line text-2xl text-emerald-400"></i><span class="text-xl font-bold tracking-wider">SALESMON</span></div>
+<nav class="space-y-2">
+<a href="index.html" class="flex items-center space-x-3 p-3 rounded-lg text-slate-300 hover:bg-slate-800 font-medium"><i class="fa-solid fa-arrow-left"></i><span>Menu Utama</span></a>
+<a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-emerald-600 text-white font-medium"><i class="fa-solid fa-house"></i><span>Dashboard Sales</span></a>
+</nav>
+</div>
+<div class="text-xs text-slate-500 border-t border-slate-800 pt-4">Tokomart &copy; 2026</div>
+</aside>
+<div class="flex-1 flex flex-col overflow-y-auto main-content-wrapper">
+<header class="bg-white shadow-sm px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 non-printable">
+<div class="flex items-center gap-4">
+<a href="index.html" class="md:hidden bg-slate-100 p-2.5 rounded-xl text-slate-700 hover:bg-slate-200"><i class="fa-solid fa-arrow-left"></i></a>
+<div><span class="text-xs font-bold text-emerald-600 tracking-wider block uppercase">Retail Monitoring System</span><h1 class="text-xl font-black text-slate-900 flex items-center gap-2"><i class="fa-solid fa-store text-slate-700"></i>1GCX SIMPANG MARTAPURA</h1></div>
+</div>
+<div class="text-sm font-semibold text-slate-600 bg-slate-100 px-4 py-2 rounded-full whitespace-nowrap"><i class="fa-regular fa-clock mr-1.5 text-slate-400"></i><span id="current-date">--/--/----</span></div>
+</header>
+<main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+<div class="printable-only bg-slate-900 text-white p-5 rounded-2xl mb-6"><p class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Laporan Kinerja Resmi Toko</p><h2 class="text-xl font-black tracking-wide">1GCX SIMPANG MARTAPURA</h2><p class="text-xs text-slate-400 mt-1">Sistem SalesMon • Dicetak pada: <span id="pdf-print-date"></span></p></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-1 space-y-6 non-printable input-panel-box">
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+<div class="flex justify-between items-center border-b border-slate-100 pb-2"><h2 class="text-md font-bold text-slate-700"><i class="fa-solid fa-sliders mr-2 text-blue-500"></i>Bulan Berjalan</h2><span id="save-status" class="text-xs text-emerald-600 font-bold hidden animate-pulse"><i class="fa-solid fa-check-double mr-1"></i>Saved</span></div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Periode Bulan</label><input type="text" id="input-nama-bulan" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700" value="Juni 2026" oninput="updateConfigKeFirebase()"></div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Target Bulanan (Rp)</label><input type="number" id="input-target" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold" value="350000000" oninput="updateConfigKeFirebase()"></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Target GM (%)</label><input type="number" step="0.01" id="input-target-gm" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold text-center" value="20" oninput="updateConfigKeFirebase()"></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Aktual GM (%)</label><input type="number" step="0.01" id="input-aktual-gm" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold text-center" value="18.5" oninput="updateConfigKeFirebase()"></div></div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Total Hari Kerja Sebulan</label><input type="number" id="input-hari-total" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold" value="30" oninput="updateConfigKeFirebase()"></div>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+<div class="border-b border-slate-100 pb-2"><h2 class="text-md font-bold text-slate-700"><i class="fa-solid fa-calendar-plus mr-2 text-emerald-500"></i>Input Sales Harian</h2></div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Tanggal</label><input type="date" id="input-tgl-harian" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold"></div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal Sales (Rp)</label><input type="number" id="input-sales-harian" class="w-full px-4 py-2 rounded-xl border border-slate-300 font-bold" placeholder="Contoh: 12000000"></div>
+<button onclick="tambahSalesHarianFirebase()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm"><i class="fa-solid fa-plus mr-1"></i> Tambah ke Rekapan</button>
+</div>
+<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-share-nodes text-emerald-600"></i> Integrasi Laporan</h3>
+<button onclick="kirimRekapWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 px-4 rounded-xl text-sm shadow-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> SHARE REKAP LENGKAP KE WA</button>
+<button onclick="window.print()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm"><i class="fa-solid fa-print text-amber-400"></i> Cetak Laporan / PDF</button>
+</div>
+<div class="bg-amber-50 p-5 rounded-2xl border border-amber-200 space-y-3"><h3 class="text-sm font-black text-amber-800 uppercase flex items-center gap-1.5"><i class="fa-solid fa-lock"></i> Manajemen Akhir Bulan</h3><p class="text-xs text-amber-700 leading-relaxed">Jika bulan sudah berakhir, simpan hasilnya ke history permanen dan bersihkan tabel untuk bulan depan.</p><button onclick="tutupBukuBulananFirebase()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm"><i class="fa-solid fa-box-archive mr-1"></i> TUTUP BUKU & PINDAH KE HISTORY</button></div>
+<div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><button onclick="resetKeDataAwalFirebase()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-2 px-4 rounded-xl text-xs"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Total & Bersihkan Database</button></div>
+</div>
+
+<div class="lg:col-span-2 space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 cards-container-area">
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style"><div><p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Target (<span class="target-label-bulan">Bulan Ini</span>)</p><h3 class="text-2xl font-black text-slate-800 mt-1" id="card-target">Rp 0</h3></div><div class="p-4 bg-blue-50 text-blue-600 rounded-xl non-printable"><i class="fa-solid fa-bullseye text-2xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style"><div><p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Actual Sales</p><h3 class="text-2xl font-black text-slate-800 mt-1" id="card-aktual">Rp 0</h3><span class="inline-block mt-1 text-xs font-bold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full" id="badge-persen-aktual">0%</span></div><div class="p-4 bg-emerald-50 text-emerald-600 rounded-xl non-printable"><i class="fa-solid fa-cash-register text-2xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between sm:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-md card-print-style card-dark-print-style"><div class="space-y-1 w-full"><p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Gross Margin (GM%) Performance</p><div class="flex items-baseline justify-between sm:justify-start gap-4 sm:gap-8 pt-1"><div><span class="text-xs text-slate-400 block">Target GM</span><span class="text-xl font-bold" id="card-target-gm">0%</span></div><div><span class="text-xs text-slate-400 block">Aktual GM</span><span class="text-2xl font-black text-emerald-400" id="card-aktual-gm">0%</span></div><div><span class="text-xs text-slate-400 block">Variance</span><span class="text-lg font-bold" id="card-variance-gm">0%</span></div></div></div><div class="p-4 bg-slate-800 text-emerald-400 rounded-xl border border-slate-700 non-printable"><i class="fa-solid fa-percent text-xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style"><div><p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Rataan / Hari (<span id="text-hari-lewat">0</span> Hari)</p><h3 class="text-2xl font-black text-slate-700 mt-1" id="card-rata-hari">Rp 0</h3></div><div class="p-4 bg-sky-50 text-sky-600 rounded-xl non-printable"><i class="fa-solid fa-calculator text-2xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between card-print-style"><div><p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Sisa Kekurangan</p><h3 class="text-2xl font-black text-rose-600 mt-1" id="card-selisih">Rp 0</h3><span class="text-xs font-bold text-rose-400" id="card-persen-sisa">0% sisa</span></div><div class="p-4 bg-rose-50 text-rose-600 rounded-xl non-printable"><i class="fa-solid fa-layer-group text-2xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between sm:col-span-2 border-l-4 border-l-indigo-500 card-print-style"><div><p class="text-sm font-medium text-slate-400 uppercase tracking-wider">Beban Wajib Harian (<span id="text-hari-sisa">0</span> Hari Sisa)</p><h3 class="text-2xl font-black text-indigo-600 mt-1" id="card-target-per-hari">Rp 0</h3></div><div class="p-4 bg-indigo-50 text-indigo-600 rounded-xl non-printable"><i class="fa-solid fa-hourglass-half text-2xl"></i></div></div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 sm:col-span-2 card-print-style" style="display:block!important"><div class="flex justify-between items-center mb-2"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sales Achievement Progress</span><span class="text-sm font-bold text-emerald-600" id="text-progres-persen">0% Terpenuhi</span></div><div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"><div id="progress-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width:0%"></div></div></div>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 non-printable">
+<h3 class="text-lg font-black text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3 mb-4"><i class="fa-solid fa-folder-closed text-amber-500"></i> Arsip History Performa Bulanan</h3>
+<div class="overflow-x-auto"><table class="w-full text-sm text-left text-slate-600"><thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200"><tr><th class="py-2.5 px-3">Periode</th><th class="py-2.5 px-3 text-right">Target</th><th class="py-2.5 px-3 text-right">Pencapaian</th><th class="py-2.5 px-3 text-center">Achv (%)</th><th class="py-2.5 px-3 text-center">Aktual GM</th><th class="py-2.5 px-3 text-center">Aksi</th></tr></thead><tbody id="history-table-body" class="divide-y divide-slate-100 font-medium"></tbody></table></div>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4"><h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i class="fa-solid fa-list-check text-emerald-600"></i> Rincian Harian: <span class="text-emerald-600 target-label-bulan">Juni 2026</span></h3><span class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full non-printable" id="count-data-harian">0 Data</span></div>
+<div class="overflow-x-auto"><table class="w-full text-sm text-left text-slate-600 table-print-style"><thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200"><tr><th class="py-3 px-4">Hari / Tanggal</th><th class="py-3 px-4 text-right">Nominal Sales</th><th class="py-3 px-4 text-center action-column">Aksi</th></tr></thead><tbody id="sales-table-body" class="divide-y divide-slate-100"></tbody></table></div>
+</div>
+
+<!-- ===== ANALISIS SALES - PALING BAWAH ===== -->
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-3 mb-4"><h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i class="fa-solid fa-chart-line text-violet-600"></i> Analisis Sales Otomatis</h3><span class="text-xs font-bold bg-violet-100 text-violet-700 px-3 py-1 rounded-full" id="analisis-badge">0 Data</span></div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Total</p><p class="font-black text-slate-800" id="an-total">Rp 0</p></div>
+<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Rata-rata</p><p class="font-black text-slate-800" id="an-rata">Rp 0</p></div>
+<div class="bg-emerald-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-emerald-600 uppercase">Tertinggi</p><p class="font-black text-emerald-700" id="an-max">-</p></div>
+<div class="bg-rose-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-rose-500 uppercase">Terendah</p><p class="font-black text-rose-600" id="an-min">-</p></div>
+</div>
+<div id="an-chart" class="flex items-end gap-1 h-32 border-b border-slate-200 mb-2 overflow-x-auto"></div>
+<div id="an-kesimpulan" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm leading-relaxed text-amber-900">Belum ada data untuk dianalisis.</div>
+<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-left text-slate-600"><thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th class="py-2 px-3">Ke-</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Naik / Turun</th><th class="py-2 px-3">Status</th></tr></thead><tbody id="an-tabel" class="divide-y divide-slate-100 font-medium"></tbody></table></div>
+<p class="text-[11px] text-slate-400 mt-3">* Analisis ini ngitung otomatis dari data harian di atas. Kalau Bun tambah data baru, grafik & kesimpulan ikut berubah sendiri.</p>
+</div>
+<!-- ===== AKHIR ANALISIS ===== -->
+
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCLyqeyjuftUE_0XHEO2_LZbTyQGlRAqrM",authDomain:"smrp-martapura-app.firebaseapp.com",databaseURL:"https://smrp-martapura-app-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"smrp-martapura-app",storageBucket:"smrp-martapura-app.firebasestorage.app",messagingSenderId:"772741424585",appId:"1:772741424585:web:3a098d8fd6023d172e3418",measurementId:"G-BS19RWF3GX"};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+let dbSales=[]; let dbHistory=[]; let isListening=true;
+const CONTOH_17=[12878454,17909710,12894302,16047920,16021625,15288646,10989241,16826926,17574852,18113662,23429572,33979317,36693245,23763851,17152468,13360181,11583529];
+function initTanggal(){const s=new Date();const o={year:'numeric',month:'long',day:'numeric'};document.getElementById('current-date').innerText=s.toLocaleDateString('id-ID',o);document.getElementById('pdf-print-date').innerText=BirdFormatTglIndo(s);document.getElementById('input-tgl-harian').value=machinedateFormat(s);}
+function machinedateFormat(d){let m=''+(d.getMonth()+1),day=''+d.getDate(),y=d.getFullYear();if(m.length<2)m='0'+m;if(day.length<2)day='0'+day;return [y,m,day].join('-');}
+function BirdFormatTglIndo(d){return d.toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'});}
+function formatRupiah(a){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(a);}
+function picuStatusSimpan(){const s=document.getElementById('save-status');s.classList.remove('hidden');setTimeout(()=>s.classList.add('hidden'),1200);}
+function muatKonfigurasiLokalCadangan(){const l=localStorage.getItem('salesmon_lock_config');if(l){const d=JSON.parse(l);document.getElementById('input-nama-bulan').value=d.namaBulan;document.getElementById('input-target').value=d.target;document.getElementById('input-target-gm').value=d.targetGm;document.getElementById('input-aktual-gm').value=d.aktualGm;document.getElementById('input-hari-total').value=d.hariTotal;}}
+db.ref('salesmon_config').on('value',(snap)=>{if(!isListening)return;const d=snap.val();if(d){document.getElementById('input-nama-bulan').value=d.namaBulan??"Juni 2026";document.getElementById('input-target').value=d.target??350000000;document.getElementById('input-target-gm').value=d.targetGm??20;document.getElementById('input-aktual-gm').value=d.aktualGm??18.5;document.getElementById('input-hari-total').value=d.hariTotal??30;localStorage.setItem('salesmon_lock_config',JSON.stringify(d));kalkulasiLokalDashboard();}},()=>{muatKonfigurasiLokalCadangan();kalkulasiLokalDashboard();});
+db.ref('salesmon_db').on('value',(snap)=>{const d=snap.val();dbSales=[];if(d){Object.keys(d).forEach(k=>dbSales.push({id:k,...d[k]}));dbSales.sort((a,b)=>new Date(a.tanggalAsli)-new Date(b.tanggalAsli));}kalkulasiLokalDashboard();});
+db.ref('salesmon_history').on('value',(snap)=>{const d=snap.val();dbHistory=[];if(d){Object.keys(d).forEach(k=>dbHistory.push({id:k,...d[k]}));}renderTabelHistory();});
+function updateConfigKeFirebase(){isListening=false;const o={namaBulan:document.getElementById('input-nama-bulan').value||"Bulan Ini",target:parseFloat(document.getElementById('input-target').value)||0,targetGm:parseFloat(document.getElementById('input-target-gm').value)||0,aktualGm:parseFloat(document.getElementById('input-aktual-gm').value)||0,hariTotal:parseInt(document.getElementById('input-hari-total').value)||1};localStorage.setItem('salesmon_lock_config',JSON.stringify(o));db.ref('salesmon_config').set(o,()=>{picuStatusSimpan();isListening=true;});kalkulasiLokalDashboard();}
+function tambahSalesHarianFirebase(){const t=document.getElementById('input-tgl-harian').value;const n=parseFloat(document.getElementById('input-sales-harian').value);if(!t||isNaN(n)||n<=0){alert('Masukkan tanggal dan nominal yang valid!');return;}const f=new Date(t).toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'short',day:'numeric'});db.ref('salesmon_db').push().set({tanggalAsli:t,tanggalFormat:f,nominal:n},()=>{document.getElementById('input-sales-harian').value='';picuStatusSimpan();});}
+function htmlEscape(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function hapusSalesHarianFirebase(id){if(confirm("Hapus permanen baris ini?")) db.ref('salesmon_db').child(id).remove(()=>picuStatusSimpan());}
+function kalkulasiLokalDashboard(){const nama=document.getElementById('input-nama-bulan').value||"Bulan Ini";const target=parseFloat(document.getElementById('input-target').value)||0;const tGm=parseFloat(document.getElementById('input-target-gm').value)||0;const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const hTot=parseInt(document.getElementById('input-hari-total').value)||1;const total=dbSales.reduce((s,i)=>s+i.nominal,0);const hLewat=dbSales.length;const hSisa=Math.max(0,hTot-hLewat);const varGm=aGm-tGm;const rata=hLewat>0?total/hLewat:0;const selisih=Math.max(0,target-total);const persen=target>0?(total/target)*100:0;const persenSisa=Math.max(0,100-persen);const beban=hSisa>0?selisih/hSisa:0;document.querySelectorAll('.target-label-bulan').forEach(e=>e.innerText=nama);document.getElementById('card-target').innerText=formatRupiah(target);document.getElementById('card-aktual').innerText=formatRupiah(total);document.getElementById('badge-persen-aktual').innerText=`${persen.toFixed(1)}%`;document.getElementById('card-target-gm').innerText=`${tGm.toFixed(2)}%`;document.getElementById('card-aktual-gm').innerText=`${aGm.toFixed(2)}%`;const ev=document.getElementById('card-variance-gm');ev.innerText=`${varGm>=0?'+':''}${varGm.toFixed(2)}%`;ev.className=`text-lg font-bold ${varGm>=0?'text-emerald-400':'text-rose-400'}`;document.getElementById('text-hari-lewat').innerText=hLewat;document.getElementById('card-rata-hari').innerText=formatRupiah(rata);document.getElementById('card-selisih').innerText=formatRupiah(selisih);document.getElementById('card-persen-sisa').innerText=`${persenSisa.toFixed(1)}% sisa`;document.getElementById('text-hari-sisa').innerText=hSisa;document.getElementById('card-target-per-hari').innerText=formatRupiah(beban);document.getElementById('text-progres-persen').innerText=`${persen.toFixed(1)}% Terpenuhi`;document.getElementById('progress-bar').style.width=`${Math.min(100,persen)}%`;renderTabelHarian();renderAnalisis();}
+function renderAnalisis(){
+let arr=dbSales.length>0?dbSales.map(x=>x.nominal):CONTOH_17;
+let total=arr.reduce((a,b)=>a+b,0);let rata=total/arr.length;
+let mx=Math.max(...arr),mn=Math.min(...arr);let iMx=arr.indexOf(mx)+1,iMn=arr.indexOf(mn)+1;
+document.getElementById('an-total').innerText=formatRupiah(total);
+document.getElementById('an-rata').innerText=formatRupiah(Math.round(rata));
+document.getElementById('an-max').innerText=formatRupiah(mx)+' (ke-'+iMx+')';
+document.getElementById('an-min').innerText=formatRupiah(mn)+' (ke-'+iMn+')';
+document.getElementById('analisis-badge').innerText=arr.length+' Data'+(dbSales.length===0?' • Contoh 17':' • Live Firebase');
+document.getElementById('an-chart').innerHTML=arr.map((v,i)=>{let h=Math.round(v/mx*100);let warna=v===mx?'bg-emerald-500':v===mn?'bg-rose-500':v<rata?'bg-amber-400':'bg-slate-800';return `<div class="flex-1 flex flex-col items-center justify-end min-w-[18px]" title="Ke-${i+1}: ${formatRupiah(v)}"><div class="${warna} w-full rounded-t" style="height:${h}px"></div><span class="text-[9px] text-slate-400 mt-1">${i+1}</span></div>`;}).join('');
+let naik=0,turun=0,streak=0,maxStreak=0;
+document.getElementById('an-tabel').innerHTML=arr.map((v,i)=>{if(i===0)return `<tr><td class="py-2 px-3">1</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right">-</td><td class="py-2 px-3">Awal</td></tr>`;let chg=(v-arr[i-1])/arr[i-1]*100;if(chg>=0){naik++;streak=0;}else{turun++;streak++;maxStreak=Math.max(maxStreak,streak);}let c=chg>=0?'text-emerald-600':'text-rose-600';return `<tr><td class="py-2 px-3">${i+1}</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right ${c}">${chg>=0?'+':''}${chg.toFixed(1)}%</td><td class="py-2 px-3">${chg>=0?'📈 Naik':'📉 Turun'}</td></tr>`;}).join('');
+let last=arr[arr.length-1],prev=arr[arr.length-2];
+let teks=`<b>📊 Total ${formatRupiah(total)} • Rata-rata ${formatRupiah(Math.round(rata))}</b><br>• Tertinggi di ke-${iMx} (${formatRupiah(mx)}), terendah di ke-${iMn} (${formatRupiah(mn)}).<br>• Naik ${naik}x, Turun ${turun}x. Terakhir ${last>prev?'naik':'turun'} dari ${formatRupiah(prev)} ke ${formatRupiah(last)}.<br>`;
+if(maxStreak>=3) teks+=`• ⚠️ <b>WASPADA:</b> Pernah turun ${maxStreak}x berturut-turut! Cek stok, promo & display setelah puncak ke-${iMx}.<br>`;
+teks+=last<rata?`• Data terakhir masih di bawah rata-rata, perlu dorongan promo.`:`• Data terakhir sudah di atas rata-rata, pertahankan!`;
+document.getElementById('an-kesimpulan').innerHTML=teks;
+}
+function resetKeDataAwalFirebase(){if(confirm("RESET TOTAL dan hapus seluruh rekapan?")){db.ref('salesmon_db').set(null).then(()=>{const c={namaBulan:"Juni 2026",target:350000000,targetGm:20,aktualGm:0,hariTotal:30};db.ref('salesmon_config').set(c);localStorage.setItem('salesmon_lock_config',JSON.stringify(c));alert("Database berhasil dibersihkan!");});}}
+function tutupBukuBulananFirebase(){const nama=document.getElementById('input-nama-bulan').value.trim();const target=parseFloat(document.getElementById('input-target').value)||0;const aktual=dbSales.reduce((s,i)=>s+i.nominal,0);const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const persen=target>0?(aktual/target)*100:0;if(dbSales.length===0){alert("Tabel harian kosong!");return;}if(confirm(`TUTUP BUKU: "${nama}"?`)){db.ref('salesmon_history').push().set({bulan:nama,target:target,pencapaian:aktual,achv:persen,gm:aGm}).then(()=>{db.ref('salesmon_db').set(null).then(()=>{const n={namaBulan:"Bulan Baru",target:350000000,targetGm:20,aktualGm:20,hariTotal:30};db.ref('salesmon_config').set(n);localStorage.setItem('salesmon_lock_config',JSON.stringify(n));alert("Bulan lama masuk Arsip!");});});}}
+function hapusHistoryBulanFirebase(id){if(confirm("Hapus arsip ini?")) db.ref('salesmon_history').child(id).remove();}
+function renderTabelHarian(){const tb=document.getElementById('sales-table-body');document.getElementById('count-data-harian').innerText=`${dbSales.length} Hari`;if(dbSales.length===0){tb.innerHTML=`<tr><td colspan="3" class="py-8 text-center text-slate-400"><i class="fa-solid fa-folder-open text-xl block mb-1 opacity-40"></i>Belum ada data input harian.</td></tr>`;return;}tb.innerHTML=dbSales.map(i=>`<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-semibold text-slate-700">${htmlEscape(i.tanggalFormat)}</td><td class="py-3 px-4 text-right font-bold text-slate-900">${formatRupiah(i.nominal)}</td><td class="py-3 px-4 text-center action-column"><button onclick="hapusSalesHarianFirebase('${i.id}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash-can"></i></button></td></tr>`).join('');}
+function renderTabelHistory(){const tb=document.getElementById('history-table-body');if(dbHistory.length===0){tb.innerHTML=`<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Belum ada arsip.</td></tr>`;return;}tb.innerHTML=dbHistory.map(h=>`<tr class="hover:bg-slate-50 text-xs border-b border-slate-100"><td class="py-2.5 px-3 font-bold text-slate-800">${htmlEscape(h.bulan)}</td><td class="py-2.5 px-3 text-right text-slate-500">${formatRupiah(h.target)}</td><td class="py-2.5 px-3 text-right text-emerald-600 font-bold">${formatRupiah(h.pencapaian)}</td><td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded ${h.achv>=100?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'} font-bold">${h.achv.toFixed(1)}%</span></td><td class="py-2.5 px-3 text-center font-semibold">${h.gm.toFixed(1)}%</td><td class="py-2.5 px-3 text-center"><button onclick="hapusHistoryBulanFirebase('${h.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-square-minus"></i></button></td></tr>`).join('');}
+function kirimRekapWhatsApp(){const nama=document.getElementById('input-nama-bulan').value||"Bulan Ini";const target=parseFloat(document.getElementById('input-target').value)||0;const tGm=parseFloat(document.getElementById('input-target-gm').value)||0;const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const hTot=parseInt(document.getElementById('input-hari-total').value)||1;const total=dbSales.reduce((s,i)=>s+i.nominal,0);const hLewat=dbSales.length;const hSisa=Math.max(0,hTot-hLewat);const varGm=aGm-tGm;const rata=hLewat>0?total/hLewat:0;const selisih=Math.max(0,target-total);const persen=target>0?(total/target)*100:0;const beban=hSisa>0?selisih/hSisa:0;let t=`*LAPORAN KINERJA SALESMON - 1GCX SIMPANG MARTAPURA*\nPeriode: *${nama}*\nTanggal: ${document.getElementById('current-date').innerText}\n-------------------------------------------\n\n🎯 *TARGET & ACTUAL*\n• Target: *${formatRupiah(target)}*\n• Realisasi: *${formatRupiah(total)}*\n• Achievement: *${persen.toFixed(1)}%*\n\n📈 *GM*\n• Target GM: ${tGm.toFixed(2)}%\n• Realisasi GM: *${aGm.toFixed(2)}%*\n• Variance: *${varGm>=0?'+':''}${varGm.toFixed(2)}%*\n\n🗓️ *HARI KERJA*\n• Hari: ${hLewat} dari ${hTot}\n• Rataan/Hari: *${formatRupiah(rata)}*\n• Sisa Hari: ${hSisa}\n\n🚨 *KEKURANGAN*\n• Sisa Minus: *${formatRupiah(selisih)}*\n• Wajib/Hari: *${formatRupiah(beban)}*\n\n📊 *RINCIAN HARIAN*:\n`;if(dbSales.length===0)t+=`_Belum ada data_\n`;else dbSales.forEach((it,ix)=>{t+=`${String(ix+1).padStart(2,'0')}. ${it.tanggalFormat} : *${formatRupiah(it.nominal)}*\n`;});t+=`\n-------------------------------------------\n_Generated via SalesMon v9.7_`;navigator.clipboard.writeText(t).then(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank')).catch(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank'));}
+window.onload=function(){muatKonfigurasiLokalCadangan();initTanggal();};
+</script>
 </body>
 </html>
