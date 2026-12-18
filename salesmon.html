@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SalesMon v9.9 (GM Rupiah) - 1GCX SIMPANG MARTAPURA</title>
+<title>SalesMon v9.8 (Strategi) - 1GCX SIMPANG MARTAPURA</title>
 <meta name="theme-color" content="#0f172a">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -93,35 +93,21 @@ body,html{background:#fff!important;color:#000!important;height:auto!important;o
 <div class="overflow-x-auto"><table class="w-full text-sm text-left text-slate-600 table-print-style"><thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200"><tr><th class="py-3 px-4">Hari / Tanggal</th><th class="py-3 px-4 text-right">Nominal Sales</th><th class="py-3 px-4 text-center action-column">Aksi</th></tr></thead><tbody id="sales-table-body" class="divide-y divide-slate-100"></tbody></table></div>
 </div>
 
-<!-- ===== ANALISIS SALES + PERKIRAAN GM RUPIAH ===== -->
+<!-- ===== ANALISIS SALES ===== -->
 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
 <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-3 mb-4"><h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i class="fa-solid fa-chart-line text-violet-600"></i> Analisis Sales Otomatis</h3><span class="text-xs font-bold bg-violet-100 text-violet-700 px-3 py-1 rounded-full" id="analisis-badge">0 Data</span></div>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Total Sales</p><p class="font-black text-slate-800" id="an-total">Rp 0</p></div>
-<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Rata-rata / Hari</p><p class="font-black text-slate-800" id="an-rata">Rp 0</p></div>
+<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Total</p><p class="font-black text-slate-800" id="an-total">Rp 0</p></div>
+<div class="bg-slate-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-slate-400 uppercase">Rata-rata</p><p class="font-black text-slate-800" id="an-rata">Rp 0</p></div>
 <div class="bg-emerald-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-emerald-600 uppercase">Tertinggi</p><p class="font-black text-emerald-700" id="an-max">-</p></div>
 <div class="bg-rose-50 p-3 rounded-xl"><p class="text-[11px] font-bold text-rose-500 uppercase">Terendah</p><p class="font-black text-rose-600" id="an-min">-</p></div>
 </div>
-
-<!-- BARU: GM RUPIAH -->
-<div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl mb-4">
-<div class="flex flex-wrap justify-between items-center gap-2 mb-3"><h4 class="font-black flex items-center gap-2"><i class="fa-solid fa-money-bill-wave text-emerald-400"></i> Perkiraan GM Rupiah <span class="text-[11px] font-bold bg-slate-700 px-2 py-0.5 rounded-full" id="gm-persen-label">GM 18.5%</span></h4><span class="text-[11px] text-slate-400">Rumus: Sales x Aktual GM %</span></div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-white/10 p-3 rounded-xl"><p class="text-[11px] text-slate-300 uppercase font-bold">GM / Hari (dari rata-rata)</p><p class="font-black text-emerald-400 text-lg" id="gm-perhari">Rp 0</p><p class="text-[11px] text-slate-400" id="gm-perhari-detail">-</p></div>
-<div class="bg-white/10 p-3 rounded-xl"><p class="text-[11px] text-slate-300 uppercase font-bold">GM Total Sampai Sekarang</p><p class="font-black text-white text-lg" id="gm-total">Rp 0</p><p class="text-[11px] text-slate-400" id="gm-total-detail">-</p></div>
-<div class="bg-white/10 p-3 rounded-xl"><p class="text-[11px] text-slate-300 uppercase font-bold">GM Kalau Capai Target</p><p class="font-black text-amber-300 text-lg" id="gm-target">Rp 0</p><p class="text-[11px] text-slate-400">Target x GM %</p></div>
-<div class="bg-white/10 p-3 rounded-xl"><p class="text-[11px] text-slate-300 uppercase font-bold">GM Yang Hilang (Selisih)</p><p class="font-black text-rose-400 text-lg" id="gm-hilang">Rp 0</p><p class="text-[11px] text-slate-400" id="gm-hilang-detail">-</p></div>
-</div>
-<div class="mt-3 bg-white/5 rounded-xl p-3 text-[13px] leading-relaxed text-slate-200" id="gm-kesimpulan">-</div>
-</div>
-
 <div id="an-chart" class="flex items-end gap-1 h-32 border-b border-slate-200 mb-2 overflow-x-auto"></div>
 <div id="an-kesimpulan" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm leading-relaxed text-amber-900">Belum ada data untuk dianalisis.</div>
-<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-left text-slate-600"><thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th class="py-2 px-3">Ke-</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Perkiraan GM Rp</th><th class="py-2 px-3 text-right">Naik / Turun</th><th class="py-2 px-3">Status</th></tr></thead><tbody id="an-tabel" class="divide-y divide-slate-100 font-medium"></tbody></table></div>
-<p class="text-[11px] text-slate-400 mt-3">* GM Rupiah = Sales x Aktual GM %. Ganti Aktual GM di kiri atas, semua angka GM ikut berubah otomatis.</p>
+<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-left text-slate-600"><thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th class="py-2 px-3">Ke-</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Naik / Turun</th><th class="py-2 px-3">Status</th></tr></thead><tbody id="an-tabel" class="divide-y divide-slate-100 font-medium"></tbody></table></div>
 </div>
 
-<!-- ===== STRATEGI KEJAR TARGET ===== -->
+<!-- ===== BARU: STRATEGI KEJAR TARGET ===== -->
 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
 <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-3 mb-4"><h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i class="fa-solid fa-rocket text-emerald-600"></i> Strategi Kejar Target</h3><span class="text-xs font-bold px-3 py-1 rounded-full" id="str-badge">-</span></div>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
@@ -129,10 +115,11 @@ body,html{background:#fff!important;color:#000!important;height:auto!important;o
 <div class="bg-emerald-50 p-4 rounded-xl text-center"><p class="text-[11px] font-bold text-emerald-600 uppercase">Harus Naik Dari Rataan</p><p class="text-xl font-black text-emerald-700" id="str-naik">+0%</p><p class="text-[11px] text-emerald-500">vs rata-rata sekarang</p></div>
 <div class="bg-rose-50 p-4 rounded-xl text-center"><p class="text-[11px] font-bold text-rose-500 uppercase">Sisa Kekurangan</p><p class="text-xl font-black text-rose-600" id="str-sisa">Rp 0</p><p class="text-[11px] text-rose-400" id="str-persen">0% belum tercapai</p></div>
 </div>
-<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-3 text-sm leading-relaxed" id="str-gm-box">-</div>
 <div id="str-list" class="space-y-3 text-sm leading-relaxed"></div>
 <div class="bg-slate-900 text-white rounded-xl p-4 mt-4 text-sm leading-relaxed"><p class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">🎯 Target Harian Tim - Tempel di Grup WA / Papan Toko</p><p id="str-wa-text" class="font-semibold"></p><button onclick="copyStrategiWA()" class="mt-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp"></i> Copy Teks Buat WA Tim</button></div>
+<p class="text-[11px] text-slate-400 mt-3">* Strategi ini berubah otomatis sesuai sisa target & sisa hari. Kalau target sudah tercapai, strateginya berubah jadi mode pertahankan.</p>
 </div>
+<!-- ===== AKHIR STRATEGI ===== -->
 
 </div>
 </div>
@@ -161,45 +148,26 @@ function hapusSalesHarianFirebase(id){if(confirm("Hapus permanen baris ini?")) d
 function kalkulasiLokalDashboard(){const nama=document.getElementById('input-nama-bulan').value||"Bulan Ini";const target=parseFloat(document.getElementById('input-target').value)||0;const tGm=parseFloat(document.getElementById('input-target-gm').value)||0;const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const hTot=parseInt(document.getElementById('input-hari-total').value)||1;const total=dbSales.reduce((s,i)=>s+i.nominal,0);const hLewat=dbSales.length;const hSisa=Math.max(0,hTot-hLewat);const varGm=aGm-tGm;const rata=hLewat>0?total/hLewat:0;const selisih=Math.max(0,target-total);const persen=target>0?(total/target)*100:0;const persenSisa=Math.max(0,100-persen);const beban=hSisa>0?selisih/hSisa:0;document.querySelectorAll('.target-label-bulan').forEach(e=>e.innerText=nama);document.getElementById('card-target').innerText=formatRupiah(target);document.getElementById('card-aktual').innerText=formatRupiah(total);document.getElementById('badge-persen-aktual').innerText=`${persen.toFixed(1)}%`;document.getElementById('card-target-gm').innerText=`${tGm.toFixed(2)}%`;document.getElementById('card-aktual-gm').innerText=`${aGm.toFixed(2)}%`;const ev=document.getElementById('card-variance-gm');ev.innerText=`${varGm>=0?'+':''}${varGm.toFixed(2)}%`;ev.className=`text-lg font-bold ${varGm>=0?'text-emerald-400':'text-rose-400'}`;document.getElementById('text-hari-lewat').innerText=hLewat;document.getElementById('card-rata-hari').innerText=formatRupiah(rata);document.getElementById('card-selisih').innerText=formatRupiah(selisih);document.getElementById('card-persen-sisa').innerText=`${persenSisa.toFixed(1)}% sisa`;document.getElementById('text-hari-sisa').innerText=hSisa;document.getElementById('card-target-per-hari').innerText=formatRupiah(beban);document.getElementById('text-progres-persen').innerText=`${persen.toFixed(1)}% Terpenuhi`;document.getElementById('progress-bar').style.width=`${Math.min(100,persen)}%`;renderTabelHarian();renderAnalisis();renderStrategi();}
 function renderAnalisis(){
 let arr=dbSales.length>0?dbSales.map(x=>x.nominal):CONTOH_17;
-let gmPersen=parseFloat(document.getElementById('input-aktual-gm').value)||0;
-let gmTargetPersen=parseFloat(document.getElementById('input-target-gm').value)||0;
-let targetTotal=parseFloat(document.getElementById('input-target').value)||0;
 let total=arr.reduce((a,b)=>a+b,0);let rata=total/arr.length;
 let mx=Math.max(...arr),mn=Math.min(...arr);let iMx=arr.indexOf(mx)+1,iMn=arr.indexOf(mn)+1;
-// --- GM RUPIAH ---
-let gmPerHari=rata*gmPersen/100;
-let gmTotal=total*gmPersen/100;
-let gmTarget=targetTotal*gmPersen/100;
-let gmTargetIdeal=targetTotal*gmTargetPersen/100;
-let gmHilang=Math.max(0,gmTargetIdeal-gmTotal);
-let gmHilangSales=Math.max(0,targetTotal-total);
 document.getElementById('an-total').innerText=formatRupiah(total);
 document.getElementById('an-rata').innerText=formatRupiah(Math.round(rata));
 document.getElementById('an-max').innerText=formatRupiah(mx)+' (ke-'+iMx+')';
 document.getElementById('an-min').innerText=formatRupiah(mn)+' (ke-'+iMn+')';
 document.getElementById('analisis-badge').innerText=arr.length+' Data'+(dbSales.length===0?' • Contoh 17':' • Live Firebase');
-document.getElementById('gm-persen-label').innerText='GM '+gmPersen.toFixed(2)+'%';
-document.getElementById('gm-perhari').innerText=formatRupiah(Math.round(gmPerHari));
-document.getElementById('gm-perhari-detail').innerText=formatRupiah(Math.round(rata))+' x '+gmPersen.toFixed(2)+'%';
-document.getElementById('gm-total').innerText=formatRupiah(Math.round(gmTotal));
-document.getElementById('gm-total-detail').innerText=formatRupiah(total)+' x '+gmPersen.toFixed(2)+'%';
-document.getElementById('gm-target').innerText=formatRupiah(Math.round(gmTarget));
-document.getElementById('gm-hilang').innerText=formatRupiah(Math.round(gmHilang));
-document.getElementById('gm-hilang-detail').innerText='Sisa sales '+formatRupiah(gmHilangSales)+' x '+gmTargetPersen.toFixed(2)+'% target GM';
-document.getElementById('gm-kesimpulan').innerHTML=`💡 Kalau toko jalan di rata-rata <b>${formatRupiah(Math.round(rata))} / hari</b> dengan GM <b>${gmPersen.toFixed(2)}%</b>, maka untung kotor per hari sekitar <b>${formatRupiah(Math.round(gmPerHari))}</b>. Total GM sampai sekarang <b>${formatRupiah(Math.round(gmTotal))}</b>. Kalau target ${formatRupiah(targetTotal)} tercapai dengan GM target ${gmTargetPersen.toFixed(2)}%, GM sebulan seharusnya <b>${formatRupiah(Math.round(gmTargetIdeal))}</b> — masih ada <b>${formatRupiah(Math.round(gmHilang))}</b> GM yang belum kejar. ${gmPersen<gmTargetPersen?'⚠️ GM aktual masih di bawah target, jangan jor-joran promo barang tipis!':'✅ GM aktual sudah bagus, pertahankan!'} `;
-document.getElementById('an-chart').innerHTML=arr.map((v,i)=>{let h=Math.round(v/mx*100);let warna=v===mx?'bg-emerald-500':v===mn?'bg-rose-500':v<rata?'bg-amber-400':'bg-slate-800';return `<div class="flex-1 flex flex-col items-center justify-end min-w-[18px]" title="Ke-${i+1}: ${formatRupiah(v)} | GM ${formatRupiah(Math.round(v*gmPersen/100))}"><div class="${warna} w-full rounded-t" style="height:${h}px"></div><span class="text-[9px] text-slate-400 mt-1">${i+1}</span></div>`;}).join('');
+document.getElementById('an-chart').innerHTML=arr.map((v,i)=>{let h=Math.round(v/mx*100);let warna=v===mx?'bg-emerald-500':v===mn?'bg-rose-500':v<rata?'bg-amber-400':'bg-slate-800';return `<div class="flex-1 flex flex-col items-center justify-end min-w-[18px]" title="Ke-${i+1}: ${formatRupiah(v)}"><div class="${warna} w-full rounded-t" style="height:${h}px"></div><span class="text-[9px] text-slate-400 mt-1">${i+1}</span></div>`;}).join('');
 let naik=0,turun=0,streak=0,maxStreak=0;
-document.getElementById('an-tabel').innerHTML=arr.map((v,i)=>{if(i===0)return `<tr><td class="py-2 px-3">1</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right text-emerald-700 font-bold">${formatRupiah(Math.round(v*gmPersen/100))}</td><td class="py-2 px-3 text-right">-</td><td class="py-2 px-3">Awal</td></tr>`;let chg=(v-arr[i-1])/arr[i-1]*100;if(chg>=0){naik++;streak=0;}else{turun++;streak++;maxStreak=Math.max(maxStreak,streak);}let c=chg>=0?'text-emerald-600':'text-rose-600';return `<tr><td class="py-2 px-3">${i+1}</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right text-emerald-700 font-bold">${formatRupiah(Math.round(v*gmPersen/100))}</td><td class="py-2 px-3 text-right ${c}">${chg>=0?'+':''}${chg.toFixed(1)}%</td><td class="py-2 px-3">${chg>=0?'📈 Naik':'📉 Turun'}</td></tr>`;}).join('');
+document.getElementById('an-tabel').innerHTML=arr.map((v,i)=>{if(i===0)return `<tr><td class="py-2 px-3">1</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right">-</td><td class="py-2 px-3">Awal</td></tr>`;let chg=(v-arr[i-1])/arr[i-1]*100;if(chg>=0){naik++;streak=0;}else{turun++;streak++;maxStreak=Math.max(maxStreak,streak);}let c=chg>=0?'text-emerald-600':'text-rose-600';return `<tr><td class="py-2 px-3">${i+1}</td><td class="py-2 px-3 text-right font-bold">${formatRupiah(v)}</td><td class="py-2 px-3 text-right ${c}">${chg>=0?'+':''}${chg.toFixed(1)}%</td><td class="py-2 px-3">${chg>=0?'📈 Naik':'📉 Turun'}</td></tr>`;}).join('');
 let last=arr[arr.length-1],prev=arr[arr.length-2];
-let teks=`<b>📊 Total ${formatRupiah(total)} • Rata-rata ${formatRupiah(Math.round(rata))} • GM Total ${formatRupiah(Math.round(gmTotal))}</b><br>• Tertinggi di ke-${iMx} (${formatRupiah(mx)} / GM ${formatRupiah(Math.round(mx*gmPersen/100))}), terendah di ke-${iMn} (${formatRupiah(mn)} / GM ${formatRupiah(Math.round(mn*gmPersen/100))}).<br>• Naik ${naik}x, Turun ${turun}x. Terakhir ${last>prev?'naik':'turun'} dari ${formatRupiah(prev)} ke ${formatRupiah(last)}.<br>`;
+let teks=`<b>📊 Total ${formatRupiah(total)} • Rata-rata ${formatRupiah(Math.round(rata))}</b><br>• Tertinggi di ke-${iMx} (${formatRupiah(mx)}), terendah di ke-${iMn} (${formatRupiah(mn)}).<br>• Naik ${naik}x, Turun ${turun}x. Terakhir ${last>prev?'naik':'turun'} dari ${formatRupiah(prev)} ke ${formatRupiah(last)}.<br>`;
 if(maxStreak>=3) teks+=`• ⚠️ <b>WASPADA:</b> Pernah turun ${maxStreak}x berturut-turut! Cek stok, promo & display setelah puncak ke-${iMx}.<br>`;
 teks+=last<rata?`• Data terakhir masih di bawah rata-rata, perlu dorongan promo.`:`• Data terakhir sudah di atas rata-rata, pertahankan!`;
 document.getElementById('an-kesimpulan').innerHTML=teks;
 }
+// ===== STRATEGI KEJAR TARGET - OTOMATIS =====
 function renderStrategi(){
 const target=parseFloat(document.getElementById('input-target').value)||0;
 const hTot=parseInt(document.getElementById('input-hari-total').value)||1;
-const gmPersen=parseFloat(document.getElementById('input-aktual-gm').value)||0;
 const total=dbSales.reduce((s,i)=>s+i.nominal,0);
 const hLewat=dbSales.length; const hSisa=Math.max(0,hTot-hLewat);
 const rata=hLewat>0?total/hLewat:0;
@@ -207,23 +175,41 @@ const selisih=Math.max(0,target-total);
 const persenSisa=target>0?(selisih/target*100):0;
 const beban=hSisa>0?selisih/hSisa:0;
 const naikPersen=rata>0?((beban-rata)/rata*100):0;
-const gmPerHariBeban=beban*gmPersen/100;
-const gmPerHariRata=rata*gmPersen/100;
 document.getElementById('str-perhari').innerText=formatRupiah(Math.round(beban));
 document.getElementById('str-sisa-hari').innerText=hSisa+' hari sisa • '+hLewat+' hari jalan';
 document.getElementById('str-naik').innerText=(naikPersen>=0?'+':'')+naikPersen.toFixed(1)+'%';
 document.getElementById('str-sisa').innerText=formatRupiah(selisih);
 document.getElementById('str-persen').innerText=persenSisa.toFixed(1)+'% belum tercapai';
-document.getElementById('str-gm-box').innerHTML=`💰 <b>Target GM Harian:</b> Kalau wajib sales <b>${formatRupiah(Math.round(beban))} / hari</b> dengan GM ${gmPersen.toFixed(2)}%, maka GM yang harus didapat tiap hari = <b>${formatRupiah(Math.round(gmPerHariBeban))}</b>. Sekarang baru <b>${formatRupiah(Math.round(gmPerHariRata))} / hari</b>, jadi kurang <b>${formatRupiah(Math.round(Math.max(0,gmPerHariBeban-gmPerHariRata)))} GM / hari</b>. Fokus jual barang margin bagus, jangan cuma kejar omzet!`;
 let badge=document.getElementById('str-badge');
 let list='';
-if(selisih<=0){badge.innerText='✅ TARGET TERCAPAI';badge.className='text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';list=`<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>🎉 Target udah tercapai!</b> Sekarang fokus pertahankan: jangan kendor display, jaga stok fast-moving, dan kejar GM jangan sampai turun.</div>`;}
-else if(hSisa===0){badge.innerText='⛔ WAKTU HABIS';badge.className='text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-600';list=`<div class="bg-rose-50 border border-rose-200 rounded-xl p-4"><b>Hari kerja sudah habis</b> tapi masih kurang ${formatRupiah(selisih)}.</div>`;}
-else if(naikPersen>50){badge.innerText='🔴 MODE DARURAT';badge.className='text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-600';list=`<div class="bg-rose-50 border border-rose-200 rounded-xl p-4"><b>1. GEBER PROMO</b><br>Butuh naik +${naikPersen.toFixed(0)}% dari biasanya. Bundling kecap + saos + minyak, atau tebus murah. Pasang banner depan, update status WA tiap pagi.</div><div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>2. DISPLAY & STOK</b><br>Cek 10 barang paling laku, jangan sampai kosong. Pindahkan ke rak depan / dekat kasir.</div><div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4"><b>3. KEJAR TRANSAKSI</b><br>Target per kasir: minimal ${formatRupiah(Math.round(beban/2))} / shift. Upselling di kasir.</div><div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><b>4. JAGA GM</b><br>Promo jangan bunuh GM. Utamakan barang margin bagus.</div>`;}
-else if(naikPersen>20){badge.innerText='🟡 MODE KEJAR';badge.className='text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';list=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>1. FOKUS 3 HARI KE DEPAN</b><br>Harus tembus ${formatRupiah(Math.round(beban))} / hari, naik ${naikPersen.toFixed(1)}% dari rataan ${formatRupiah(Math.round(rata))}.</div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>2. BUNDLING & PAKET HEMAT</b><br>Buat 2-3 paket hemat, display depan + foto buat status WA.</div><div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4"><b>3. CEK JAM SEPI</b><br>Jam sepi isi posting / bersih rak. Jam rame, semua kasir standby.</div>`;}
-else{badge.innerText='🟢 MODE STABIL';badge.className='text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';list=`<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>1. TINGGAL JAGA RITME</b><br>Cuma perlu naik ${naikPersen.toFixed(1)}% aja dari biasanya.</div><div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><b>2. JANGAN SAMPAI DROP</b><br>Kalau hari ini turun, besok langsung kejar.</div><div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>3. SIAPKAN STOK AKHIR BULAN</b><br>Pastikan stok aman sampai tanggal terakhir.</div>`;}
+if(selisih<=0){
+badge.innerText='✅ TARGET TERCAPAI'; badge.className='text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+list=`<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>🎉 Target udah tercapai!</b> Sekarang fokus pertahankan: jangan kendor display, jaga stok fast-moving, dan kejar GM jangan sampai turun.</div>`;
+} else if(hSisa===0){
+badge.innerText='⛔ WAKTU HABIS'; badge.className='text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-600';
+list=`<div class="bg-rose-50 border border-rose-200 rounded-xl p-4"><b>Hari kerja sudah habis</b> tapi masih kurang ${formatRupiah(selisih)}. Evaluasi untuk bulan depan: target per hari kemarin cuma ${formatRupiah(Math.round(rata))}, padahal butuh ${formatRupiah(Math.round(target/hTot))}.</div>`;
+} else if(naikPersen>50){
+badge.innerText='🔴 MODE DARURAT'; badge.className='text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-600';
+list=`
+<div class="bg-rose-50 border border-rose-200 rounded-xl p-4"><b>1. GEBER PROMO (Hari ini - 3 hari ke depan)</b><br>Butuh naik +${naikPersen.toFixed(0)}% dari biasanya. Jalankan promo bundling: kecap + saos + minyak, atau tebus murah. Pasang banner di depan, update status WA toko tiap pagi.</div>
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>2. DISPLAY & STOK</b><br>Cek 10 barang paling laku, jangan sampai kosong. Pindahkan ke rak depan / dekat kasir. Barang slow-moving geser ke belakang.</div>
+<div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4"><b>3. KEJAR TRANSAKSI, BUKAN CUMA NOMINAL</b><br>Target per kasir: minimal ${formatRupiah(Math.round(beban/2))} / shift. Tawarkan upselling di kasir: "Tambah ini aja kak, cuma segini". Catat tiap jam, jangan nunggu sore baru kejar.</div>
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><b>4. JAGA GM</b><br>Promo jangan sampai bunuh GM. Utamakan promo barang margin bagus, bukan barang yang udah tipis. Target GM tetap ${document.getElementById('input-target-gm').value}%.</div>`;
+} else if(naikPersen>20){
+badge.innerText='🟡 MODE KEJAR'; badge.className='text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+list=`
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>1. FOKUS 3 HARI KE DEPAN</b><br>Harus tembus ${formatRupiah(Math.round(beban))} / hari, naik ${naikPersen.toFixed(1)}% dari rataan ${formatRupiah(Math.round(rata))}. Buat promo kecil tiap hari, bukan nunggu akhir bulan.</div>
+<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>2. BUNDLING & PAKET HEMAT</b><br>Buat 2-3 paket hemat (misal paket dapur / paket sarapan). Display di depan + foto buat status WA.</div>
+<div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4"><b>3. CEK JAM SEPI</b><br>Jam sepi isi dengan live / posting / bersih-bersih rak biar toko kelihatan rame. Jam rame, semua kasir standby, jangan ada yang keluar.</div>`;
+} else {
+badge.innerText='🟢 MODE STABIL - TINGGAL JAGA'; badge.className='text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+list=`
+<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4"><b>1. TINGGAL JAGA RITME</b><br>Cuma perlu naik ${naikPersen.toFixed(1)}% aja dari biasanya. Pertahankan rataan ${formatRupiah(Math.round(rata))} + sedikit upselling di kasir udah cukup.</div>
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><b>2. JANGAN SAMPAI DROP</b><br>Yang bikin gagal biasanya 2-3 hari drop berturut-turut. Kalau hari ini turun, besok langsung kejar, jangan ditunda.</div>
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-4"><b>3. SIAPKAN STOK AKHIR BULAN</b><br>Pastikan stok aman sampai tanggal terakhir, jangan sampai target udah dekat tapi barang kosong.</div>`;
+}
 document.getElementById('str-list').innerHTML=list;
-document.getElementById('str-wa-text').innerText=`🎯 TARGET HARI INI ${document.getElementById('input-nama-bulan').value} - 1GCX SIMPANG MARTAPURA | Sisa: ${formatRupiah(selisih)} | Sisa hari: ${hSisa} hari | Wajib hari ini: ${formatRupiah(Math.round(beban))} (GM ${formatRupiah(Math.round(gmPerHariBeban))}) | Rataan kemarin: ${formatRupiah(Math.round(rata))} (GM ${formatRupiah(Math.round(gmPerHariRata))}) | Semangat tim! 💪`;
+document.getElementById('str-wa-text').innerText=`🎯 TARGET HARI INI ${document.getElementById('input-nama-bulan').value} - 1GCX SIMPANG MARTAPURA | Sisa: ${formatRupiah(selisih)} | Sisa hari: ${hSisa} hari | Wajib hari ini: ${formatRupiah(Math.round(beban))} | Rataan kemarin: ${formatRupiah(Math.round(rata))} | Semangat tim, kita kejar bareng! 💪`;
 }
 function copyStrategiWA(){let t=document.getElementById('str-wa-text').innerText;navigator.clipboard.writeText(t).then(()=>alert('Teks strategi udah ke-copy, tinggal paste di WA tim!'));}
 function resetKeDataAwalFirebase(){if(confirm("RESET TOTAL dan hapus seluruh rekapan?")){db.ref('salesmon_db').set(null).then(()=>{const c={namaBulan:"Juni 2026",target:350000000,targetGm:20,aktualGm:0,hariTotal:30};db.ref('salesmon_config').set(c);localStorage.setItem('salesmon_lock_config',JSON.stringify(c));alert("Database berhasil dibersihkan!");});}}
@@ -231,7 +217,7 @@ function tutupBukuBulananFirebase(){const nama=document.getElementById('input-na
 function hapusHistoryBulanFirebase(id){if(confirm("Hapus arsip ini?")) db.ref('salesmon_history').child(id).remove();}
 function renderTabelHarian(){const tb=document.getElementById('sales-table-body');document.getElementById('count-data-harian').innerText=`${dbSales.length} Hari`;if(dbSales.length===0){tb.innerHTML=`<tr><td colspan="3" class="py-8 text-center text-slate-400"><i class="fa-solid fa-folder-open text-xl block mb-1 opacity-40"></i>Belum ada data input harian.</td></tr>`;return;}tb.innerHTML=dbSales.map(i=>`<tr class="hover:bg-slate-50"><td class="py-3 px-4 font-semibold text-slate-700">${htmlEscape(i.tanggalFormat)}</td><td class="py-3 px-4 text-right font-bold text-slate-900">${formatRupiah(i.nominal)}</td><td class="py-3 px-4 text-center action-column"><button onclick="hapusSalesHarianFirebase('${i.id}')" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash-can"></i></button></td></tr>`).join('');}
 function renderTabelHistory(){const tb=document.getElementById('history-table-body');if(dbHistory.length===0){tb.innerHTML=`<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Belum ada arsip.</td></tr>`;return;}tb.innerHTML=dbHistory.map(h=>`<tr class="hover:bg-slate-50 text-xs border-b border-slate-100"><td class="py-2.5 px-3 font-bold text-slate-800">${htmlEscape(h.bulan)}</td><td class="py-2.5 px-3 text-right text-slate-500">${formatRupiah(h.target)}</td><td class="py-2.5 px-3 text-right text-emerald-600 font-bold">${formatRupiah(h.pencapaian)}</td><td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded ${h.achv>=100?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'} font-bold">${h.achv.toFixed(1)}%</span></td><td class="py-2.5 px-3 text-center font-semibold">${h.gm.toFixed(1)}%</td><td class="py-2.5 px-3 text-center"><button onclick="hapusHistoryBulanFirebase('${h.id}')" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-square-minus"></i></button></td></tr>`).join('');}
-function kirimRekapWhatsApp(){const nama=document.getElementById('input-nama-bulan').value||"Bulan Ini";const target=parseFloat(document.getElementById('input-target').value)||0;const tGm=parseFloat(document.getElementById('input-target-gm').value)||0;const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const hTot=parseInt(document.getElementById('input-hari-total').value)||1;const total=dbSales.reduce((s,i)=>s+i.nominal,0);const hLewat=dbSales.length;const hSisa=Math.max(0,hTot-hLewat);const varGm=aGm-tGm;const rata=hLewat>0?total/hLewat:0;const selisih=Math.max(0,target-total);const persen=target>0?(total/target)*100:0;const beban=hSisa>0?selisih/hSisa:0;let t=`*LAPORAN KINERJA SALESMON - 1GCX SIMPANG MARTAPURA*\nPeriode: *${nama}*\nTanggal: ${document.getElementById('current-date').innerText}\n-------------------------------------------\n\n🎯 *TARGET & ACTUAL*\n• Target: *${formatRupiah(target)}*\n• Realisasi: *${formatRupiah(total)}*\n• Achievement: *${persen.toFixed(1)}%*\n\n📈 *GM*\n• Target GM: ${tGm.toFixed(2)}%\n• Realisasi GM: *${aGm.toFixed(2)}%*\n• Perkiraan GM Rp: *${formatRupiah(Math.round(total*aGm/100))}*\n• Variance: *${varGm>=0?'+':''}${varGm.toFixed(2)}%*\n\n🗓️ *HARI KERJA*\n• Hari: ${hLewat} dari ${hTot}\n• Rataan/Hari: *${formatRupiah(rata)}* (GM ${formatRupiah(Math.round(rata*aGm/100))})\n• Sisa Hari: ${hSisa}\n\n🚨 *KEKURANGAN*\n• Sisa Minus: *${formatRupiah(selisih)}*\n• Wajib/Hari: *${formatRupiah(beban)}* (GM ${formatRupiah(Math.round(beban*aGm/100))})\n\n📊 *RINCIAN HARIAN*:\n`;if(dbSales.length===0)t+=`_Belum ada data_\n`;else dbSales.forEach((it,ix)=>{t+=`${String(ix+1).padStart(2,'0')}. ${it.tanggalFormat} : *${formatRupiah(it.nominal)}* (GM ${formatRupiah(Math.round(it.nominal*aGm/100))})\n`;});t+=`\n-------------------------------------------\n_Generated via SalesMon v9.9_`;navigator.clipboard.writeText(t).then(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank')).catch(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank'));}
+function kirimRekapWhatsApp(){const nama=document.getElementById('input-nama-bulan').value||"Bulan Ini";const target=parseFloat(document.getElementById('input-target').value)||0;const tGm=parseFloat(document.getElementById('input-target-gm').value)||0;const aGm=parseFloat(document.getElementById('input-aktual-gm').value)||0;const hTot=parseInt(document.getElementById('input-hari-total').value)||1;const total=dbSales.reduce((s,i)=>s+i.nominal,0);const hLewat=dbSales.length;const hSisa=Math.max(0,hTot-hLewat);const varGm=aGm-tGm;const rata=hLewat>0?total/hLewat:0;const selisih=Math.max(0,target-total);const persen=target>0?(total/target)*100:0;const beban=hSisa>0?selisih/hSisa:0;let t=`*LAPORAN KINERJA SALESMON - 1GCX SIMPANG MARTAPURA*\nPeriode: *${nama}*\nTanggal: ${document.getElementById('current-date').innerText}\n-------------------------------------------\n\n🎯 *TARGET & ACTUAL*\n• Target: *${formatRupiah(target)}*\n• Realisasi: *${formatRupiah(total)}*\n• Achievement: *${persen.toFixed(1)}%*\n\n📈 *GM*\n• Target GM: ${tGm.toFixed(2)}%\n• Realisasi GM: *${aGm.toFixed(2)}%*\n• Variance: *${varGm>=0?'+':''}${varGm.toFixed(2)}%*\n\n🗓️ *HARI KERJA*\n• Hari: ${hLewat} dari ${hTot}\n• Rataan/Hari: *${formatRupiah(rata)}*\n• Sisa Hari: ${hSisa}\n\n🚨 *KEKURANGAN*\n• Sisa Minus: *${formatRupiah(selisih)}*\n• Wajib/Hari: *${formatRupiah(beban)}*\n\n📊 *RINCIAN HARIAN*:\n`;if(dbSales.length===0)t+=`_Belum ada data_\n`;else dbSales.forEach((it,ix)=>{t+=`${String(ix+1).padStart(2,'0')}. ${it.tanggalFormat} : *${formatRupiah(it.nominal)}*\n`;});t+=`\n-------------------------------------------\n_Generated via SalesMon v9.8_`;navigator.clipboard.writeText(t).then(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank')).catch(()=>window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank'));}
 window.onload=function(){muatKonfigurasiLokalCadangan();initTanggal();};
 </script>
 </body>
