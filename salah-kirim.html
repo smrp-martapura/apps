@@ -9,12 +9,19 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   input{outline:none} input:focus{background:#fff7cc}
+  /* BORDER TABEL DI LAYAR - LEBIH TEBAL */
+  table{border-collapse:collapse}
+  table th, table td{border:1.5px solid #334155 !important}
+  /* BORDER PAS PRINT - TEBAL HITAM PEKAT */
   @media print{
     .no-print{display:none!important}
     body{background:#fff!important}
     .wrap{box-shadow:none!important;padding:0!important}
     #print-area{display:block!important}
     #main-area{display:none!important}
+    #print-area table{border-collapse:collapse !important; width:100% !important}
+    #print-area table th, #print-area table td{border:2.5px solid #000 !important; padding:8px !important}
+    #print-area table th{background:#000 !important; color:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
     @page{size:landscape;margin:10mm}
   }
   #print-area{display:none}
@@ -27,8 +34,8 @@
   <p class="text-center text-sm mb-4">Simpang Martapura</p>
   <div id="print-content"></div>
   <div class="flex justify-between mt-10">
-    <div class="text-center border-t border-black pt-2 w-48"><b>Dibuat Oleh</b><br><br><br><span class="text-slate-400">Staff Toko</span></div>
-    <div class="text-center border-t border-black pt-2 w-48"><b>Mengetahui AC</b><br><br><br><span class="text-slate-400">Area Coordinator</span></div>
+    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Dibuat Oleh</b><br><br><br><span class="text-slate-400">Staff Toko</span></div>
+    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Mengetahui AC</b><br><br><br><span class="text-slate-400">Area Coordinator</span></div>
   </div>
 </div>
 
@@ -54,7 +61,7 @@
     <button onclick="clearAll()" class="bg-red-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Hapus Semua</button>
   </div>
   <div id="status" class="no-print text-sm font-bold mb-2"></div>
-  <div class="overflow-x-auto border rounded-xl">
+  <div class="overflow-x-auto border-2 border-slate-700 rounded-xl">
   <table class="w-full text-[13px] border-collapse min-w-[900px]">
     <thead><tr class="bg-slate-900 text-white text-center">
       <th class="p-2 border w-9">NO</th><th class="p-2 border">PLU - DESKRIPSI</th>
@@ -67,8 +74,8 @@
   </div>
   <div class="mt-3 text-sm"><b>Total:</b> <span id="total">0</span> item</div>
   <div class="flex justify-between gap-6 mt-8 flex-wrap">
-    <div class="flex-1 min-w-[170px] text-center border-t border-black pt-2"><b class="block mb-7 text-sm">Dibuat Oleh</b><input placeholder="Nama Staff" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Staff Toko</div></div>
-    <div class="flex-1 min-w-[170px] text-center border-t border-black pt-2"><b class="block mb-7 text-sm">Mengetahui AC</b><input placeholder="Nama AC" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Area Coordinator</div></div>
+    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Dibuat Oleh</b><input placeholder="Nama Staff" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Staff Toko</div></div>
+    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Mengetahui AC</b><input placeholder="Nama AC" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Area Coordinator</div></div>
   </div>
   <p class="text-[11px] text-slate-400 mt-4">FISIK = Barang datang • MINES = Selisih kurang • PEMBANDING = Barang seharusnya • PLUS = Selisih lebih</p>
 </div>
@@ -149,7 +156,7 @@ async function loadHistory(){
         const d=it.data;
         return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${fmtDate(d[8])}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td></tr>`;
       }).join('');
-      return `<div class="border rounded-xl overflow-hidden">
+      return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
           <div class="flex gap-1">
