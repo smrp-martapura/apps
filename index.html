@@ -4,23 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMRP MARTAPURA</title>
-    
-    <!-- Meta Tags untuk PWA -->
     <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="description" content="SMRP Martapura Operasional App">
-    
-    <!-- Manifest Data Terintegrasi -->
     <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22SMRP%20Martapura%22,%22short_name%22:%22SMRP%20App%22,%22start_url%22:%22index.html%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f8fafc%22,%22theme_color%22:%22%231d4ed8%22,%22icons%22:[{%22src%22:%22https://cdn-icons-png.flaticon.com/512/3222/3222675.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
-
-    <!-- Tailwind CSS & FontAwesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- HEADER UTAMA (SMRP MARTAPURA) -->
     <header class="bg-blue-700 text-white py-6 px-4 text-center shadow-md space-y-2">
         <h1 class="text-2xl sm:text-3xl font-black tracking-wide uppercase">SMRP MARTAPURA</h1>
         <div class="text-xs sm:text-sm text-blue-100 font-medium space-y-0.5 leading-relaxed">
@@ -31,90 +24,71 @@
         </div>
     </header>
 
-    <!-- TOMBOL INSTALASI -->
     <div id="install-container" class="hidden max-w-xl w-full mx-auto px-6 pt-4">
         <button id="btn-install" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-black py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition animate-bounce">
             <i class="fa-solid fa-download"></i> INSTAL APLIKASI DI HP
         </button>
     </div>
 
-    <!-- KONTEN MENU UTAMA -->
     <main class="flex-1 max-w-xl w-full mx-auto p-6 space-y-6">
 
-        <!-- Tombol List RH -->
         <a href="list_rh.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-blue-600 hover:shadow-md active:scale-[0.98] transition">
             <div class="flex items-start space-x-4">
                 <div class="p-3 bg-blue-50 text-blue-600 rounded-xl"><i class="fa-solid fa-clipboard-list text-2xl w-8 text-center"></i></div>
-                <div>
-                    <h2 class="text-xl font-bold">ListRH</h2>
-                    <p class="text-sm text-slate-500">Akses data administrasi ListRH.</p>
-                </div>
+                <div><h2 class="text-xl font-bold">ListRH</h2><p class="text-sm text-slate-500">Akses data administrasi ListRH.</p></div>
             </div>
         </a>
 
-        <!-- Tombol IKT / Sales Monitoring -->
         <a href="salesmon.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-rose-600 hover:shadow-md active:scale-[0.98] transition">
             <div class="flex items-start space-x-4">
                 <div class="p-3 bg-rose-50 text-rose-600 rounded-xl"><i class="fa-solid fa-chart-simple text-2xl w-8 text-center"></i></div>
-                <div>
-                    <h2 class="text-xl font-bold">IKT & Sales Monitoring</h2>
-                    <p class="text-sm text-slate-500">Laporan performa dan pencapaian sales.</p>
-                </div>
+                <div><h2 class="text-xl font-bold">IKT & Sales Monitoring</h2><p class="text-sm text-slate-500">Laporan performa dan pencapaian sales.</p></div>
             </div>
         </a>
 
-        <!-- Tombol Monitoring Kasir -->
         <a href="laporan.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-emerald-600 hover:shadow-md active:scale-[0.98] transition">
             <div class="flex items-start space-x-4">
                 <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl"><i class="fa-solid fa-cash-register text-2xl w-8 text-center"></i></div>
-                <div>
-                    <h2 class="text-xl font-bold">Monitoring Kasir</h2>
-                    <p class="text-sm text-slate-500">Input actual, sisa target, & laporan shift kasir.</p>
-                </div>
+                <div><h2 class="text-xl font-bold">Monitoring Kasir</h2><p class="text-sm text-slate-500">Input actual, sisa target, & laporan shift kasir.</p></div>
             </div>
         </a>
 
-        <!-- Tombol Settlement - BARU -->
         <a href="settlement.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-violet-600 hover:shadow-md active:scale-[0.98] transition">
             <div class="flex items-start space-x-4">
                 <div class="p-3 bg-violet-50 text-violet-600 rounded-xl"><i class="fa-solid fa-money-bill-transfer text-2xl w-8 text-center"></i></div>
-                <div>
-                    <h2 class="text-xl font-bold">Settlement</h2>
-                    <p class="text-sm text-slate-500">Rekonsiliasi pembayaran, EDC, & setoran kasir.</p>
-                </div>
+                <div><h2 class="text-xl font-bold">Settlement</h2><p class="text-sm text-slate-500">Rekonsiliasi pembayaran, EDC, & setoran kasir.</p></div>
             </div>
         </a>
 
-        <!-- Tombol Pengetahuan Dasar -->
+        <!-- MENU BARU: SALAH KIRIM WAREHOUSE -->
+        <a href="salah-kirim.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-orange-600 hover:shadow-md active:scale-[0.98] transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-orange-50 text-orange-600 rounded-xl"><i class="fa-solid fa-truck-ramp-box text-2xl w-8 text-center"></i></div>
+                <div><h2 class="text-xl font-bold">Salah Kirim Warehouse</h2><p class="text-sm text-slate-500">Laporan item salah kirim, simpan ke Google Sheet & Print PDF.</p></div>
+            </div>
+        </a>
+
         <a href="pengetahuan_dasar.html" class="block bg-white p-5 rounded-2xl shadow-sm border-t-4 border-amber-500 hover:shadow-md active:scale-[0.98] transition">
             <div class="flex items-start space-x-4">
                 <div class="p-3 bg-amber-50 text-amber-600 rounded-xl"><i class="fa-solid fa-book-open text-2xl w-8 text-center"></i></div>
-                <div>
-                    <h2 class="text-xl font-bold">Pengetahuan Dasar</h2>
-                    <p class="text-sm text-slate-500">Panduan dan referensi operasional toko.</p>
-                </div>
+                <div><h2 class="text-xl font-bold">Pengetahuan Dasar</h2><p class="text-sm text-slate-500">Panduan dan referensi operasional toko.</p></div>
             </div>
         </a>
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="text-center py-4 text-xs text-slate-400 font-medium">
         SMRP Martapura &copy; 2026 • 1GCX SIMPANG MARTAPURA
     </footer>
 
-    <!-- SCRIPT UTK MEMICU FITUR INSTAL HP & BERSIHKAN CACHE LAMA -->
     <script>
         let deferredPrompt;
         const installContainer = document.getElementById('install-container');
         const btnInstall = document.getElementById('btn-install');
-
         window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
+            e.preventDefault(); deferredPrompt = e;
             installContainer.classList.remove('hidden');
         });
-
         btnInstall.addEventListener('click', async () => {
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
@@ -122,23 +96,12 @@
             deferredPrompt = null;
             installContainer.classList.add('hidden');
         });
-
-        window.addEventListener('appinstalled', () => {
-            installContainer.classList.add('hidden');
-        });
-
+        window.addEventListener('appinstalled', () => { installContainer.classList.add('hidden'); });
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                for(let registration of registrations) {
-                    registration.unregister();
-                }
+                for(let registration of registrations) { registration.unregister(); }
             });
-
-            const swCode = `
-                self.addEventListener('install', e => self.skipWaiting());
-                self.addEventListener('activate', e => self.claim());
-                self.addEventListener('fetch', e => e.respondWith(fetch(e.request)));
-            `;
+            const swCode = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('activate', e => self.claim()); self.addEventListener('fetch', e => e.respondWith(fetch(e.request)));`;
             const blob = new Blob([swCode], { type: 'application/javascript' });
             const swUrl = URL.createObjectURL(blob);
             navigator.serviceWorker.register(swUrl).catch(err => console.log(err));
