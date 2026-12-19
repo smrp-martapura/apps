@@ -43,11 +43,11 @@
 
 <main class="max-w-5xl mx-auto p-4 space-y-4">
 <div class="wrap bg-white rounded-2xl shadow-sm p-4 sm:p-5">
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+  <!-- FORM ATAS - WAREHOUSE SUDAH DIHAPUS -->
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
     <div><label class="text-[11px] font-bold">TANGGAL</label><input id="tanggal" type="date" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-    <div><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-    <div><label class="text-[11px] font-bold">WAREHOUSE / DC</label><input id="warehouse" placeholder="Nama DC" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+    <div class="col-span-2 md:col-span-1"><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
   </div>
 
   <div class="no-print flex flex-wrap gap-2 mb-3">
@@ -123,7 +123,7 @@ async function saveToSheet(){
   const st=document.getElementById('status');
   const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
   if(rows.length===0){ st.textContent="❌ Isi dulu PLU-nya Bun!"; st.style.color="red"; return; }
-  const payload={ action:"save", tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:document.getElementById('warehouse').value, rows };
+  const payload={ action:"save", tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:"", rows };
   st.textContent="⏳ Menyimpan..."; st.style.color="orange";
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
@@ -167,7 +167,7 @@ function printOne(row){
   const h=HISTORY.find(x=>x.row===row); if(!h) return;
   const d=h.data;
   document.getElementById('print-content').innerHTML=`
-    <p class="text-sm mb-2"><b>Tanggal:</b> ${d[0]||''} &nbsp;|&nbsp; <b>Toko:</b> ${d[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${d[2]||''} &nbsp;|&nbsp; <b>Warehouse:</b> ${d[3]||''}</p>
+    <p class="text-sm mb-2"><b>Tanggal:</b> ${d[0]||''} &nbsp;|&nbsp; <b>Toko:</b> ${d[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${d[2]||''}</p>
     <table class="w-full border-collapse text-[13px]"><thead><tr class="bg-black text-white">
       <th class="border p-2">PLU - DESKRIPSI</th><th class="border p-2">FISIK</th><th class="border p-2">QTY</th><th class="border p-2">MINES</th><th class="border p-2">Tgl Resip</th><th class="border p-2">NO Faktur</th><th class="border p-2">PEMBANDING</th><th class="border p-2">PLUS</th>
     </tr></thead><tbody><tr class="text-center">
