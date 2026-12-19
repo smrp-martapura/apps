@@ -52,7 +52,6 @@
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div class="col-span-2 md:col-span-1"><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
   </div>
-  <!-- TOMBOL ATAS - PRINT SUDAH DIHAPUS, TINGGAL DI RIWAYAT BAWAH -->
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
     <button onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
@@ -83,7 +82,7 @@
     <h2 class="font-black text-base"><i class="fa-solid fa-clock-rotate-left text-orange-600"></i> RIWAYAT TERSIMPAN <span class="text-xs font-normal text-slate-400">(Dari Google Sheet)</span></h2>
     <button onclick="loadHistory()" class="bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
   </div>
-  <p class="text-xs text-slate-500 mb-3">1x Simpan = 1 Laporan gabung. Simpan baru lagi = Laporan baru lagi. Bisa Print / Hapus per Laporan.</p>
+  <p class="text-xs text-slate-500 mb-3">Isi SEMUA baris dulu, baru 1x klik Simpan = 1 Laporan gabung. Buat baru lagi = Laporan baru lagi.</p>
   <div id="history-list" class="space-y-4"><p class="text-center text-slate-400 text-sm py-4">Memuat riwayat...</p></div>
   <div class="mt-2 text-xs text-slate-500">Total Laporan: <b id="history-count">0</b> laporan</div>
 </div>
@@ -93,13 +92,7 @@
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxSZPt-6yPAEVre3tGgNSRpglZ0zBhqO8-gA2pg9zcIV9PVQFbQf9Bl4ImWV2wh4pES/exec";
 let GROUPS = [];
-
-function fmtDate(v){
-  if(!v) return "";
-  const s=String(v);
-  if(s.includes("T")) return s.split("T")[0];
-  return s;
-}
+function fmtDate(v){ if(!v) return ""; const s=String(v); if(s.includes("T")) return s.split("T")[0]; return s; }
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
   tr.innerHTML=`<td class="text-center p-1 border text-slate-400">${tb.children.length+1}</td>
@@ -114,9 +107,8 @@ function addRow(data=[]){
   tb.appendChild(tr); tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',hitung)); renumber(); hitung();
 }
 function renumber(){ [...document.querySelectorAll('#tbody tr')].forEach((tr,i)=>tr.querySelector('td').textContent=i+1); }
-function hitung(){ const rows=document.querySelectorAll('#tbody tr'); document.getElementById('total').textContent=rows.length; }
+function hitung(){ document.getElementById('total').textContent=document.querySelectorAll('#tbody tr').length; }
 function clearAll(){ if(confirm('Hapus semua?')){ document.getElementById('tbody').innerHTML=''; addRow(); } }
-
 async function saveToSheet(){
   const st=document.getElementById('status');
   const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
@@ -131,7 +123,6 @@ async function saveToSheet(){
     setTimeout(loadHistory, 1500);
   }catch(e){ st.textContent="❌ Gagal: "+e.message; st.style.color="red"; }
 }
-
 async function loadHistory(){
   const list=document.getElementById('history-list');
   try{
@@ -169,7 +160,6 @@ async function loadHistory(){
     }).join('');
   }catch(e){ list.innerHTML='<p class="text-center text-red-500 text-sm py-4">Gagal muat riwayat. Cek Deploy Apps Script sudah Anyone.</p>'; }
 }
-
 async function deleteGroup(gi){
   const g=GROUPS[gi]; if(!g) return;
   if(!confirm('Hapus 1 laporan ini ('+g.items.length+' item) dari Google Sheet?')) return;
@@ -178,7 +168,6 @@ async function deleteGroup(gi){
   alert('✅ Laporan terhapus!');
   setTimeout(loadHistory, 1200);
 }
-
 function printGroup(gi){
   const g=GROUPS[gi]; if(!g) return;
   const h=g.head;
@@ -191,7 +180,6 @@ function printGroup(gi){
     <table class="w-full border-collapse text-[13px]"><thead><tr class="bg-black text-white"><th class="border p-2">NO</th><th class="border p-2">PLU - DESKRIPSI</th><th class="border p-2">FISIK</th><th class="border p-2">MINES</th><th class="border p-2">Tgl Resip</th><th class="border p-2">NO Faktur</th><th class="border p-2">PEMBANDING</th><th class="border p-2">PLUS</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
   window.print();
 }
-
 addRow(); document.getElementById('tanggal').valueAsDate=new Date();
 loadHistory();
 </script>
