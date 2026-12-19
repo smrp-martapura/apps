@@ -132,7 +132,8 @@ async function loadHistory(){
     const map={};
     all.forEach(h=>{
       const d=h.data;
-      const batch=d[12] || ("OLD-"+fmtDate(d[0])+"-"+(d[9]||"")+"-"+(d[2]||""));
+      // SHEET BARU TANPA QTY: BATCH_ID di kolom L = index 11
+      const batch=d[11] || ("OLD-"+fmtDate(d[0])+"-"+(d[8]||"")+"-"+(d[2]||""));
       if(!map[batch]) map[batch]={ batch:batch, head:d, items:[] };
       map[batch].items.push(h);
     });
@@ -143,7 +144,8 @@ async function loadHistory(){
       const h=g.head;
       const rowsHtml=g.items.map((it,i)=>{
         const d=it.data;
-        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${fmtDate(d[8])}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td></tr>`;
+        // BARU: [0 TGL,1 TOKO,2 DIBUAT,3 WH,4 PLU,5 FISIK,6 MINES,7 TGL RESIP,8 FAKTUR,9 PEMBANDING,10 PLUS,11 BATCH]
+        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDate(d[7])}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
       }).join('');
       return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -173,7 +175,7 @@ function printGroup(gi){
   const h=g.head;
   const rowsHtml=g.items.map((it,i)=>{
     const d=it.data;
-    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${fmtDate(d[8])}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td></tr>`;
+    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDate(d[7])}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
   }).join('');
   document.getElementById('print-content').innerHTML=`
     <p class="text-sm mb-2"><b>Tanggal:</b> ${fmtDate(h[0])} &nbsp;|&nbsp; <b>Toko:</b> ${h[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${h[2]||''}</p>
