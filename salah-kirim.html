@@ -22,7 +22,6 @@
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen">
 
-<!-- AREA KHUSUS PRINT RIWAYAT -->
 <div id="print-area" class="p-4">
   <h1 class="text-center font-black text-lg uppercase">Laporan Item Salah Kirim Barang Dari Warehouse</h1>
   <p class="text-center text-sm mb-4">Simpang Martapura</p>
@@ -43,13 +42,11 @@
 
 <main class="max-w-5xl mx-auto p-4 space-y-4">
 <div class="wrap bg-white rounded-2xl shadow-sm p-4 sm:p-5">
-  <!-- FORM ATAS - WAREHOUSE SUDAH DIHAPUS -->
   <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
     <div><label class="text-[11px] font-bold">TANGGAL</label><input id="tanggal" type="date" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div class="col-span-2 md:col-span-1"><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
   </div>
-
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
     <button onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
@@ -57,7 +54,6 @@
     <button onclick="clearAll()" class="bg-red-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Hapus Semua</button>
   </div>
   <div id="status" class="no-print text-sm font-bold mb-2"></div>
-
   <div class="overflow-x-auto border rounded-xl">
   <table class="w-full text-[13px] border-collapse min-w-[950px]">
     <thead><tr class="bg-slate-900 text-white text-center">
@@ -77,30 +73,28 @@
   <p class="text-[11px] text-slate-400 mt-4">FISIK = Barang datang • QTY = Jumlah salah kirim • MINES = Selisih kurang • PEMBANDING = Barang seharusnya • PLUS = Selisih lebih</p>
 </div>
 
-<!-- RIWAYAT TERSIMPAN - PALING BAWAH -->
 <div class="bg-white rounded-2xl shadow-sm p-4 sm:p-5">
-  <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+  <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
     <h2 class="font-black text-base"><i class="fa-solid fa-clock-rotate-left text-orange-600"></i> RIWAYAT TERSIMPAN <span class="text-xs font-normal text-slate-400">(Dari Google Sheet)</span></h2>
     <button onclick="loadHistory()" class="bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
   </div>
-  <p class="text-xs text-slate-500 mb-3">Data yang sudah disimpan muncul di sini. Bisa di-Print kapan saja, dan di-Hapus kapan saja.</p>
-  <div class="overflow-x-auto border rounded-xl">
-  <table class="w-full text-[12px] border-collapse min-w-[1000px]">
-    <thead><tr class="bg-orange-600 text-white text-center">
-      <th class="p-2 border">TANGGAL</th><th class="p-2 border">PLU - DESKRIPSI</th><th class="p-2 border">FISIK</th><th class="p-2 border">QTY</th><th class="p-2 border">MINES</th><th class="p-2 border">Tgl Resip</th><th class="p-2 border">NO Faktur</th><th class="p-2 border">PEMBANDING</th><th class="p-2 border">PLUS</th><th class="p-2 border w-[120px]">AKSI</th>
-    </tr></thead>
-    <tbody id="history-body"><tr><td colspan="10" class="p-4 text-center text-slate-400">Memuat riwayat...</td></tr></tbody>
-  </table>
-  </div>
-  <div class="mt-2 text-xs text-slate-500">Total tersimpan: <b id="history-count">0</b> baris</div>
+  <p class="text-xs text-slate-500 mb-3">1x Simpan = 1 Laporan gabung. Simpan baru lagi = Laporan baru lagi. Bisa Print / Hapus per Laporan.</p>
+  <div id="history-list" class="space-y-4"><p class="text-center text-slate-400 text-sm py-4">Memuat riwayat...</p></div>
+  <div class="mt-2 text-xs text-slate-500">Total Laporan: <b id="history-count">0</b> laporan</div>
 </div>
 </main>
 </div>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyZK1fmb7tBmasSyAAVB6pEvJVVyGVZiXKujjNW665kEUf1Ly29ptrMgHI8JgNu_Ows/exec";
-let HISTORY = [];
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzBKh6CGxLURyxEqHDi790EhdgXukpXFZ34omjZf0qRym8P9Jm0k4CGZW6Iwgn0lAVc/exec";
+let GROUPS = [];
 
+function fmtDate(v){
+  if(!v) return "";
+  const s=String(v);
+  if(s.includes("T")) return s.split("T")[0];
+  return s;
+}
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
   tr.innerHTML=`<td class="text-center p-1 border text-slate-400">${tb.children.length+1}</td>
@@ -123,56 +117,74 @@ async function saveToSheet(){
   const st=document.getElementById('status');
   const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
   if(rows.length===0){ st.textContent="❌ Isi dulu PLU-nya Bun!"; st.style.color="red"; return; }
-  const payload={ action:"save", tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:"", rows };
-  st.textContent="⏳ Menyimpan..."; st.style.color="orange";
+  const batchId="B"+new Date().getTime();
+  const payload={ action:"save", batchId:batchId, tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:"", rows };
+  st.textContent="⏳ Menyimpan "+rows.length+" baris jadi 1 laporan..."; st.style.color="orange";
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
-    st.textContent="✅ Berhasil tersimpan! Lihat di Riwayat di bawah."; st.style.color="green";
+    st.textContent="✅ Berhasil tersimpan jadi 1 laporan! Lihat di Riwayat di bawah."; st.style.color="green";
     document.getElementById('tbody').innerHTML=''; addRow();
     setTimeout(loadHistory, 1500);
   }catch(e){ st.textContent="❌ Gagal: "+e.message; st.style.color="red"; }
 }
 
 async function loadHistory(){
-  const body=document.getElementById('history-body');
+  const list=document.getElementById('history-list');
   try{
     const res=await fetch(SHEET_URL);
     const json=await res.json();
-    HISTORY=json.rows||[];
-    document.getElementById('history-count').textContent=HISTORY.length;
-    if(HISTORY.length===0){ body.innerHTML='<tr><td colspan="10" class="p-4 text-center text-slate-400">Belum ada data tersimpan</td></tr>'; return; }
-    body.innerHTML=[...HISTORY].reverse().map(h=>{
+    const all=json.rows||[];
+    const map={};
+    all.forEach(h=>{
       const d=h.data;
-      return `<tr class="text-center">
-        <td class="border p-2">${d[0]||''}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td>
-        <td class="border p-2">${d[5]||''}</td><td class="border p-2 font-bold">${d[6]||''}</td>
-        <td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td>
-        <td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td>
-        <td class="border p-2"><div class="flex gap-1 justify-center">
-          <button onclick="printOne(${h.row})" class="bg-blue-600 text-white px-2 py-1.5 rounded-lg text-[11px] font-bold">🖨️ Print</button>
-          <button onclick="deleteOne(${h.row})" class="bg-red-500 text-white px-2 py-1.5 rounded-lg text-[11px] font-bold">🗑️ Hapus</button>
-        </div></td></tr>`;
+      const batch=d[12] || ("OLD-"+fmtDate(d[0])+"-"+(d[9]||"")+"-"+(d[2]||""));
+      if(!map[batch]) map[batch]={ batch:batch, head:d, items:[] };
+      map[batch].items.push(h);
+    });
+    GROUPS=Object.values(map).reverse();
+    document.getElementById('history-count').textContent=GROUPS.length;
+    if(GROUPS.length===0){ list.innerHTML='<p class="text-center text-slate-400 text-sm py-4">Belum ada data tersimpan</p>'; return; }
+    list.innerHTML=GROUPS.map((g,gi)=>{
+      const h=g.head;
+      const rowsHtml=g.items.map((it,i)=>{
+        const d=it.data;
+        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2 font-bold">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${fmtDate(d[8])}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td></tr>`;
+      }).join('');
+      return `<div class="border rounded-xl overflow-hidden">
+        <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
+          <div class="flex gap-1">
+            <button onclick="printGroup(${gi})" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🖨️ Print Laporan Ini</button>
+            <button onclick="deleteGroup(${gi})" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🗑️ Hapus Laporan Ini</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-[12px] border-collapse min-w-[900px]">
+          <thead><tr class="bg-orange-600 text-white text-center"><th class="p-2 border w-9">NO</th><th class="p-2 border">PLU - DESKRIPSI</th><th class="p-2 border">FISIK</th><th class="p-2 border">QTY</th><th class="p-2 border">MINES</th><th class="p-2 border">Tgl Resip</th><th class="p-2 border">NO Faktur</th><th class="p-2 border">PEMBANDING</th><th class="p-2 border">PLUS</th></tr></thead>
+          <tbody>${rowsHtml}</tbody></table></div>
+      </div>`;
     }).join('');
-  }catch(e){ body.innerHTML='<tr><td colspan="10" class="p-4 text-center text-red-500">Gagal muat riwayat. Cek Deploy Apps Script sudah Anyone / Siapa saja.</td></tr>'; }
+  }catch(e){ list.innerHTML='<p class="text-center text-red-500 text-sm py-4">Gagal muat riwayat. Cek Deploy Apps Script sudah Anyone.</p>'; }
 }
 
-async function deleteOne(row){
-  if(!confirm('Hapus data ini dari Google Sheet?')) return;
-  await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"delete",row:row})});
-  alert('✅ Terhapus!');
-  setTimeout(loadHistory, 1000);
+async function deleteGroup(gi){
+  const g=GROUPS[gi]; if(!g) return;
+  if(!confirm('Hapus 1 laporan ini ('+g.items.length+' item) dari Google Sheet?')) return;
+  const rowNums=g.items.map(x=>x.row);
+  await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"deleteBatch",rows:rowNums})});
+  alert('✅ Laporan terhapus!');
+  setTimeout(loadHistory, 1200);
 }
 
-function printOne(row){
-  const h=HISTORY.find(x=>x.row===row); if(!h) return;
-  const d=h.data;
+function printGroup(gi){
+  const g=GROUPS[gi]; if(!g) return;
+  const h=g.head;
+  const rowsHtml=g.items.map((it,i)=>{
+    const d=it.data;
+    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${fmtDate(d[8])}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td></tr>`;
+  }).join('');
   document.getElementById('print-content').innerHTML=`
-    <p class="text-sm mb-2"><b>Tanggal:</b> ${d[0]||''} &nbsp;|&nbsp; <b>Toko:</b> ${d[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${d[2]||''}</p>
-    <table class="w-full border-collapse text-[13px]"><thead><tr class="bg-black text-white">
-      <th class="border p-2">PLU - DESKRIPSI</th><th class="border p-2">FISIK</th><th class="border p-2">QTY</th><th class="border p-2">MINES</th><th class="border p-2">Tgl Resip</th><th class="border p-2">NO Faktur</th><th class="border p-2">PEMBANDING</th><th class="border p-2">PLUS</th>
-    </tr></thead><tbody><tr class="text-center">
-      <td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2">${d[9]||''}</td><td class="border p-2 text-left">${d[10]||''}</td><td class="border p-2">${d[11]||''}</td>
-    </tr></tbody></table>`;
+    <p class="text-sm mb-2"><b>Tanggal:</b> ${fmtDate(h[0])} &nbsp;|&nbsp; <b>Toko:</b> ${h[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${h[2]||''}</p>
+    <table class="w-full border-collapse text-[13px]"><thead><tr class="bg-black text-white"><th class="border p-2">NO</th><th class="border p-2">PLU - DESKRIPSI</th><th class="border p-2">FISIK</th><th class="border p-2">QTY</th><th class="border p-2">MINES</th><th class="border p-2">Tgl Resip</th><th class="border p-2">NO Faktur</th><th class="border p-2">PEMBANDING</th><th class="border p-2">PLUS</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
   window.print();
 }
 
