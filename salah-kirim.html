@@ -9,10 +9,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   input{outline:none} input:focus{background:#fff7cc}
-  /* BORDER TABEL DI LAYAR - LEBIH TEBAL */
   table{border-collapse:collapse}
   table th, table td{border:1.5px solid #334155 !important}
-  /* BORDER PAS PRINT - TEBAL HITAM PEKAT */
   @media print{
     .no-print{display:none!important}
     body{background:#fff!important}
@@ -54,10 +52,10 @@
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div class="col-span-2 md:col-span-1"><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
   </div>
+  <!-- TOMBOL ATAS - PRINT SUDAH DIHAPUS, TINGGAL DI RIWAYAT BAWAH -->
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
     <button onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
-    <button onclick="window.print()" class="bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-print"></i> Print / PDF</button>
     <button onclick="clearAll()" class="bg-red-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Hapus Semua</button>
   </div>
   <div id="status" class="no-print text-sm font-bold mb-2"></div>
