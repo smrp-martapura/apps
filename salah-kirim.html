@@ -47,6 +47,7 @@
 
 <main class="max-w-5xl mx-auto p-4 space-y-4">
 <div class="wrap bg-white rounded-2xl shadow-sm p-4 sm:p-5">
+  <div id="edit-banner" class="no-print hidden bg-yellow-100 border-2 border-yellow-500 text-yellow-900 font-bold text-sm px-3 py-2 rounded-xl mb-3">✏️ MODE EDIT — Laporan ini lagi diubah. Klik "Update Laporan" untuk simpan, atau "Batal Edit" untuk batal.</div>
   <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
     <div><label class="text-[11px] font-bold">TANGGAL</label><input id="tanggal" type="date" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
@@ -54,7 +55,8 @@
   </div>
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
-    <button onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
+    <button id="btn-save" onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
+    <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden bg-slate-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Batal Edit</button>
     <button onclick="clearAll()" class="bg-red-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Hapus Semua</button>
   </div>
   <div id="status" class="no-print text-sm font-bold mb-2"></div>
@@ -82,7 +84,7 @@
     <h2 class="font-black text-base"><i class="fa-solid fa-clock-rotate-left text-orange-600"></i> RIWAYAT TERSIMPAN <span class="text-xs font-normal text-slate-400">(Dari Google Sheet)</span></h2>
     <button onclick="loadHistory()" class="bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
   </div>
-  <p class="text-xs text-slate-500 mb-3">Isi SEMUA baris dulu, baru 1x klik Simpan = 1 Laporan gabung. Buat baru lagi = Laporan baru lagi.</p>
+  <p class="text-xs text-slate-500 mb-3">Isi SEMUA baris dulu, baru 1x klik Simpan = 1 Laporan gabung. Klik Edit untuk ubah laporan yang sudah tersimpan.</p>
   <div id="history-list" class="space-y-4"><p class="text-center text-slate-400 text-sm py-4">Memuat riwayat...</p></div>
   <div class="mt-2 text-xs text-slate-500">Total Laporan: <b id="history-count">0</b> laporan</div>
 </div>
@@ -92,6 +94,8 @@
 <script>
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxSZPt-6yPAEVre3tGgNSRpglZ0zBhqO8-gA2pg9zcIV9PVQFbQf9Bl4ImWV2wh4pES/exec";
 let GROUPS = [];
+let EDITING = null; // { batch, rows:[nomor baris di Sheet] }
+
 function fmtDate(v){ if(!v) return ""; const s=String(v); if(s.includes("T")) return s.split("T")[0]; return s; }
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
@@ -109,20 +113,65 @@ function addRow(data=[]){
 function renumber(){ [...document.querySelectorAll('#tbody tr')].forEach((tr,i)=>tr.querySelector('td').textContent=i+1); }
 function hitung(){ document.getElementById('total').textContent=document.querySelectorAll('#tbody tr').length; }
 function clearAll(){ if(confirm('Hapus semua?')){ document.getElementById('tbody').innerHTML=''; addRow(); } }
+
+function cancelEdit(){
+  EDITING = null;
+  document.getElementById('edit-banner').classList.add('hidden');
+  document.getElementById('btn-cancel-edit').classList.add('hidden');
+  document.getElementById('btn-save').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet';
+  document.getElementById('tbody').innerHTML=''; addRow();
+  document.getElementById('status').textContent='Edit dibatalkan.';
+}
+
+function editGroup(gi){
+  const g=GROUPS[gi]; if(!g) return;
+  if(EDITING && !confirm('Lagi mode Edit laporan lain. Ganti ke laporan ini?')) return;
+  const h=g.head;
+  // Isi form atas dari data lama
+  const tglRaw = fmtDate(h[0]);
+  if(tglRaw) document.getElementById('tanggal').value = tglRaw;
+  document.getElementById('toko').value = h[1]||'SIMPANG MARTAPURA';
+  document.getElementById('dibuat').value = h[2]||'';
+  // Kosongin form, isi ulang dari riwayat
+  document.getElementById('tbody').innerHTML='';
+  g.items.forEach(it=>{
+    const d=it.data;
+    // Sheet baru: [0 TGL,1 TOKO,2 DIBUAT,3 WH,4 PLU,5 FISIK,6 MINES,7 TGL RESIP,8 FAKTUR,9 PEMBANDING,10 PLUS]
+    addRow([d[4]||'', d[5]||'', d[6]||'', fmtDate(d[7]), d[8]||'', d[9]||'', d[10]||'']);
+  });
+  EDITING = { batch: g.batch, rows: g.items.map(x=>x.row) };
+  document.getElementById('edit-banner').classList.remove('hidden');
+  document.getElementById('btn-cancel-edit').classList.remove('hidden');
+  document.getElementById('btn-save').innerHTML='✏️ Update Laporan';
+  document.getElementById('status').textContent='✏️ Lagi edit '+g.items.length+' item. Ubah di atas, lalu klik Update Laporan.';
+  document.getElementById('status').style.color='orange';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
 async function saveToSheet(){
   const st=document.getElementById('status');
   const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
   if(rows.length===0){ st.textContent="❌ Isi dulu PLU-nya Bun!"; st.style.color="red"; return; }
+  // Kalau lagi mode Edit, hapus dulu laporan lama di Sheet, baru simpan yang baru
+  if(EDITING){
+    st.textContent="⏳ Menghapus laporan lama..."; st.style.color="orange";
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"deleteBatch",rows:EDITING.rows})}); }catch(e){}
+  }
   const batchId="B"+new Date().getTime();
   const payload={ action:"save", batchId:batchId, tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:"", rows };
-  st.textContent="⏳ Menyimpan "+rows.length+" baris jadi 1 laporan..."; st.style.color="orange";
+  st.textContent= EDITING ? "⏳ Menyimpan hasil edit..." : "⏳ Menyimpan "+rows.length+" baris jadi 1 laporan..."; st.style.color="orange";
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
-    st.textContent="✅ Berhasil tersimpan jadi 1 laporan! Lihat di Riwayat di bawah."; st.style.color="green";
+    st.textContent= EDITING ? "✅ Edit berhasil tersimpan!" : "✅ Berhasil tersimpan jadi 1 laporan! Lihat di Riwayat di bawah."; st.style.color="green";
+    EDITING = null;
+    document.getElementById('edit-banner').classList.add('hidden');
+    document.getElementById('btn-cancel-edit').classList.add('hidden');
+    document.getElementById('btn-save').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet';
     document.getElementById('tbody').innerHTML=''; addRow();
     setTimeout(loadHistory, 1500);
   }catch(e){ st.textContent="❌ Gagal: "+e.message; st.style.color="red"; }
 }
+
 async function loadHistory(){
   const list=document.getElementById('history-list');
   try{
@@ -132,7 +181,6 @@ async function loadHistory(){
     const map={};
     all.forEach(h=>{
       const d=h.data;
-      // SHEET BARU TANPA QTY: BATCH_ID di kolom L = index 11
       const batch=d[11] || ("OLD-"+fmtDate(d[0])+"-"+(d[8]||"")+"-"+(d[2]||""));
       if(!map[batch]) map[batch]={ batch:batch, head:d, items:[] };
       map[batch].items.push(h);
@@ -144,13 +192,13 @@ async function loadHistory(){
       const h=g.head;
       const rowsHtml=g.items.map((it,i)=>{
         const d=it.data;
-        // BARU: [0 TGL,1 TOKO,2 DIBUAT,3 WH,4 PLU,5 FISIK,6 MINES,7 TGL RESIP,8 FAKTUR,9 PEMBANDING,10 PLUS,11 BATCH]
         return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDate(d[7])}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
       }).join('');
       return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
           <div class="flex gap-1">
+            <button onclick="editGroup(${gi})" class="bg-yellow-400 text-slate-950 px-3 py-1.5 rounded-lg text-[11px] font-bold">✏️ Edit</button>
             <button onclick="printGroup(${gi})" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🖨️ Print Laporan Ini</button>
             <button onclick="deleteGroup(${gi})" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🗑️ Hapus Laporan Ini</button>
           </div>
