@@ -32,8 +32,8 @@
   <p class="text-center text-sm mb-4">Simpang Martapura</p>
   <div id="print-content"></div>
   <div class="flex justify-between mt-10">
-    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Dibuat Oleh</b><br><br><br><span class="text-slate-400">Staff Toko</span></div>
-    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Mengetahui AC</b><br><br><br><span class="text-slate-400">Area Coordinator</span></div>
+    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Dibuat Oleh</b><br><br><br><span id="print-dibuat" class="font-bold"></span><br><span class="text-slate-400">Staff Toko</span></div>
+    <div class="text-center border-t-[2.5px] border-black pt-2 w-48"><b>Mengetahui AC</b><br><br><br><span id="print-mengetahui" class="font-bold"></span><br><span class="text-slate-400">Area Coordinator</span></div>
   </div>
 </div>
 
@@ -47,11 +47,12 @@
 
 <main class="max-w-5xl mx-auto p-4 space-y-4">
 <div class="wrap bg-white rounded-2xl shadow-sm p-4 sm:p-5">
-  <div id="edit-banner" class="no-print hidden bg-yellow-100 border-2 border-yellow-500 text-yellow-900 font-bold text-sm px-3 py-2 rounded-xl mb-3">✏️ MODE EDIT — Laporan ini lagi diubah. Klik "Update Laporan" untuk simpan, atau "Batal Edit" untuk batal.</div>
-  <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+  <div id="edit-banner" class="no-print hidden bg-yellow-100 border-2 border-yellow-500 text-yellow-900 font-bold text-sm px-3 py-2 rounded-xl mb-3">✏️ MODE EDIT — Ubah di bawah, lalu klik "Update Laporan".</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
     <div><label class="text-[11px] font-bold">TANGGAL</label><input id="tanggal" type="date" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
     <div><label class="text-[11px] font-bold">TOKO</label><input id="toko" value="SIMPANG MARTAPURA" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
-    <div class="col-span-2 md:col-span-1"><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+    <div><label class="text-[11px] font-bold">DIBUAT OLEH</label><input id="dibuat" placeholder="Nama Staff" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+    <div><label class="text-[11px] font-bold">MENGETAHUI AC</label><input id="mengetahui" placeholder="Nama AC" value="SURYA M." class="w-full border rounded-lg px-3 py-2 text-sm"></div>
   </div>
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
@@ -73,8 +74,8 @@
   </div>
   <div class="mt-3 text-sm"><b>Total:</b> <span id="total">0</span> item</div>
   <div class="flex justify-between gap-6 mt-8 flex-wrap">
-    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Dibuat Oleh</b><input placeholder="Nama Staff" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Staff Toko</div></div>
-    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Mengetahui AC</b><input placeholder="Nama AC" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Area Coordinator</div></div>
+    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Dibuat Oleh</b><input id="ttd-dibuat" placeholder="Nama Staff" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Staff Toko</div></div>
+    <div class="flex-1 min-w-[170px] text-center border-t-2 border-black pt-2"><b class="block mb-7 text-sm">Mengetahui AC</b><input id="ttd-mengetahui" placeholder="Nama AC" class="w-full text-center border-b border-dashed text-sm py-1"><div class="text-[11px] text-slate-400 mt-1">Area Coordinator</div></div>
   </div>
   <p class="text-[11px] text-slate-400 mt-4">FISIK = Barang datang • MINES = Selisih kurang • PEMBANDING = Barang seharusnya • PLUS = Selisih lebih</p>
 </div>
@@ -84,7 +85,7 @@
     <h2 class="font-black text-base"><i class="fa-solid fa-clock-rotate-left text-orange-600"></i> RIWAYAT TERSIMPAN <span class="text-xs font-normal text-slate-400">(Dari Google Sheet)</span></h2>
     <button onclick="loadHistory()" class="bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
   </div>
-  <p class="text-xs text-slate-500 mb-3">Isi SEMUA baris dulu, baru 1x klik Simpan = 1 Laporan gabung. Klik Edit untuk ubah laporan yang sudah tersimpan.</p>
+  <p class="text-xs text-slate-500 mb-3">Isi SEMUA baris dulu, baru 1x klik Simpan = 1 Laporan gabung.</p>
   <div id="history-list" class="space-y-4"><p class="text-center text-slate-400 text-sm py-4">Memuat riwayat...</p></div>
   <div class="mt-2 text-xs text-slate-500">Total Laporan: <b id="history-count">0</b> laporan</div>
 </div>
@@ -92,11 +93,11 @@
 </div>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbxSZPt-6yPAEVre3tGgNSRpglZ0zBhqO8-gA2pg9zcIV9PVQFbQf9Bl4ImWV2wh4pES/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyc9tXfMJJP1OzJGBa3CPjdKl9Bm5DCq6F-RCZqN7rgZnKzy6OBZ0IuC3vC3JcGdP_W/exec";
 let GROUPS = [];
-let EDITING = null; // { batch, rows:[nomor baris di Sheet] }
-
+let EDITING = null;
 function fmtDate(v){ if(!v) return ""; const s=String(v); if(s.includes("T")) return s.split("T")[0]; return s; }
+function syncTTD(){ document.getElementById('ttd-dibuat').value=document.getElementById('dibuat').value; document.getElementById('ttd-mengetahui').value=document.getElementById('mengetahui').value; }
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
   tr.innerHTML=`<td class="text-center p-1 border text-slate-400">${tb.children.length+1}</td>
@@ -113,33 +114,29 @@ function addRow(data=[]){
 function renumber(){ [...document.querySelectorAll('#tbody tr')].forEach((tr,i)=>tr.querySelector('td').textContent=i+1); }
 function hitung(){ document.getElementById('total').textContent=document.querySelectorAll('#tbody tr').length; }
 function clearAll(){ if(confirm('Hapus semua?')){ document.getElementById('tbody').innerHTML=''; addRow(); } }
-
 function cancelEdit(){
-  EDITING = null;
+  EDITING=null;
   document.getElementById('edit-banner').classList.add('hidden');
   document.getElementById('btn-cancel-edit').classList.add('hidden');
   document.getElementById('btn-save').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet';
   document.getElementById('tbody').innerHTML=''; addRow();
   document.getElementById('status').textContent='Edit dibatalkan.';
 }
-
 function editGroup(gi){
   const g=GROUPS[gi]; if(!g) return;
-  if(EDITING && !confirm('Lagi mode Edit laporan lain. Ganti ke laporan ini?')) return;
   const h=g.head;
-  // Isi form atas dari data lama
-  const tglRaw = fmtDate(h[0]);
-  if(tglRaw) document.getElementById('tanggal').value = tglRaw;
-  document.getElementById('toko').value = h[1]||'SIMPANG MARTAPURA';
-  document.getElementById('dibuat').value = h[2]||'';
-  // Kosongin form, isi ulang dari riwayat
+  const tglRaw=fmtDate(h[0]);
+  if(tglRaw) document.getElementById('tanggal').value=tglRaw;
+  document.getElementById('toko').value=h[1]||'SIMPANG MARTAPURA';
+  document.getElementById('dibuat').value=h[2]||'';
+  document.getElementById('mengetahui').value=h[3]||'SURYA M.';
+  syncTTD();
   document.getElementById('tbody').innerHTML='';
   g.items.forEach(it=>{
     const d=it.data;
-    // Sheet baru: [0 TGL,1 TOKO,2 DIBUAT,3 WH,4 PLU,5 FISIK,6 MINES,7 TGL RESIP,8 FAKTUR,9 PEMBANDING,10 PLUS]
-    addRow([d[4]||'', d[5]||'', d[6]||'', fmtDate(d[7]), d[8]||'', d[9]||'', d[10]||'']);
+    addRow([d[4]||'', d[5]||'', d[6]||'', d[7]||'', d[8]||'', d[9]||'', d[10]||'']);
   });
-  EDITING = { batch: g.batch, rows: g.items.map(x=>x.row) };
+  EDITING={ batch:g.batch, rows:g.items.map(x=>x.row) };
   document.getElementById('edit-banner').classList.remove('hidden');
   document.getElementById('btn-cancel-edit').classList.remove('hidden');
   document.getElementById('btn-save').innerHTML='✏️ Update Laporan';
@@ -147,23 +144,23 @@ function editGroup(gi){
   document.getElementById('status').style.color='orange';
   window.scrollTo({top:0, behavior:'smooth'});
 }
-
 async function saveToSheet(){
   const st=document.getElementById('status');
   const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
   if(rows.length===0){ st.textContent="❌ Isi dulu PLU-nya Bun!"; st.style.color="red"; return; }
-  // Kalau lagi mode Edit, hapus dulu laporan lama di Sheet, baru simpan yang baru
+  syncTTD();
+  const payload={ tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, mengetahui:document.getElementById('mengetahui').value, warehouse:"", rows };
   if(EDITING){
-    st.textContent="⏳ Menghapus laporan lama..."; st.style.color="orange";
-    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"deleteBatch",rows:EDITING.rows})}); }catch(e){}
+    payload.action="updateBatch"; payload.batchId=EDITING.batch; payload.oldRows=EDITING.rows;
+    st.textContent="⏳ Mengupdate laporan (hapus + simpan 1x kirim)..."; st.style.color="orange";
+  } else {
+    payload.action="save"; payload.batchId="B"+new Date().getTime();
+    st.textContent="⏳ Menyimpan "+rows.length+" baris jadi 1 laporan..."; st.style.color="orange";
   }
-  const batchId="B"+new Date().getTime();
-  const payload={ action:"save", batchId:batchId, tanggal:document.getElementById('tanggal').value, toko:document.getElementById('toko').value, dibuatOleh:document.getElementById('dibuat').value, warehouse:"", rows };
-  st.textContent= EDITING ? "⏳ Menyimpan hasil edit..." : "⏳ Menyimpan "+rows.length+" baris jadi 1 laporan..."; st.style.color="orange";
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
-    st.textContent= EDITING ? "✅ Edit berhasil tersimpan!" : "✅ Berhasil tersimpan jadi 1 laporan! Lihat di Riwayat di bawah."; st.style.color="green";
-    EDITING = null;
+    st.textContent= EDITING ? "✅ Edit berhasil tersimpan, tetap 1 laporan!" : "✅ Berhasil tersimpan jadi 1 laporan!"; st.style.color="green";
+    EDITING=null;
     document.getElementById('edit-banner').classList.add('hidden');
     document.getElementById('btn-cancel-edit').classList.add('hidden');
     document.getElementById('btn-save').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet';
@@ -171,7 +168,6 @@ async function saveToSheet(){
     setTimeout(loadHistory, 1500);
   }catch(e){ st.textContent="❌ Gagal: "+e.message; st.style.color="red"; }
 }
-
 async function loadHistory(){
   const list=document.getElementById('history-list');
   try{
@@ -192,11 +188,11 @@ async function loadHistory(){
       const h=g.head;
       const rowsHtml=g.items.map((it,i)=>{
         const d=it.data;
-        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDate(d[7])}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
+        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
       }).join('');
       return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
+          <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; Mengetahui: <b>${h[3]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
           <div class="flex gap-1">
             <button onclick="editGroup(${gi})" class="bg-yellow-400 text-slate-950 px-3 py-1.5 rounded-lg text-[11px] font-bold">✏️ Edit</button>
             <button onclick="printGroup(${gi})" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🖨️ Print Laporan Ini</button>
@@ -221,15 +217,19 @@ async function deleteGroup(gi){
 function printGroup(gi){
   const g=GROUPS[gi]; if(!g) return;
   const h=g.head;
+  document.getElementById('print-dibuat').textContent=h[2]||'';
+  document.getElementById('print-mengetahui').textContent=h[3]||'';
   const rowsHtml=g.items.map((it,i)=>{
     const d=it.data;
-    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDate(d[7])}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
+    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
   }).join('');
   document.getElementById('print-content').innerHTML=`
-    <p class="text-sm mb-2"><b>Tanggal:</b> ${fmtDate(h[0])} &nbsp;|&nbsp; <b>Toko:</b> ${h[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${h[2]||''}</p>
+    <p class="text-sm mb-2"><b>Tanggal:</b> ${fmtDate(h[0])} &nbsp;|&nbsp; <b>Toko:</b> ${h[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${h[2]||''} &nbsp;|&nbsp; <b>Mengetahui AC:</b> ${h[3]||''}</p>
     <table class="w-full border-collapse text-[13px]"><thead><tr class="bg-black text-white"><th class="border p-2">NO</th><th class="border p-2">PLU - DESKRIPSI</th><th class="border p-2">FISIK</th><th class="border p-2">MINES</th><th class="border p-2">Tgl Resip</th><th class="border p-2">NO Faktur</th><th class="border p-2">PEMBANDING</th><th class="border p-2">PLUS</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
   window.print();
 }
+document.getElementById('dibuat').addEventListener('input', syncTTD);
+document.getElementById('mengetahui').addEventListener('input', syncTTD);
 addRow(); document.getElementById('tanggal').valueAsDate=new Date();
 loadHistory();
 </script>
