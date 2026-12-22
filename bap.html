@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAP - SMRP Martapura</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#eef2f7;font-family:Arial,Helvetica,sans-serif;padding:12px}
+  .topbar{max-width:1200px;margin:0 auto 12px;display:flex;align-items:center;gap:10px}
+  .topbar a{background:#fff;padding:9px 14px;border-radius:10px;text-decoration:none;color:#1d4ed8;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .wrap{max-width:1200px;margin:auto;display:flex;gap:16px;align-items:flex-start}
+  @media(max-width:900px){.wrap{flex-direction:column}}
+  .form{width:420px;max-width:100%;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.08);position:sticky;top:12px}
+  @media(max-width:900px){.form{position:static;width:100%}}
+  .form h1{color:#1d4ed8;font-size:22px}
+  .form p.sub{color:#64748b;font-size:12px;margin-bottom:12px}
+  label{display:block;font-size:11px;font-weight:800;color:#334155;margin:10px 0 4px;text-transform:uppercase}
+  input,select{width:100%;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 11px;font-size:14px;background:#fff}
+  input:focus,select:focus{border-color:#2563eb;outline:none}
+  .row2{display:flex;gap:10px}.row2>div{flex:1}
+  .section{border-top:1px solid #e2e8f0;margin-top:14px;padding-top:10px}
+  .section h3{color:#1d4ed8;font-size:12px;margin-bottom:8px}
+  .item-row{display:flex;gap:6px;margin-bottom:6px}
+  .item-row input:nth-child(1){width:80px}.item-row input:nth-child(3){width:70px}
+  .btn-add{width:100%;background:#eff6ff;color:#1d4ed8;border:0;font-weight:800;padding:10px;border-radius:10px;cursor:pointer}
+  .btn-print{flex:1;background:#1d4ed8;color:#fff;border:0;font-weight:900;padding:13px;border-radius:12px;cursor:pointer;font-size:15px}
+  .btn-reset{background:#f1f5f9;border:0;font-weight:700;padding:13px 16px;border-radius:12px;cursor:pointer}
+  .btn-row{display:flex;gap:8px;margin-top:14px}
+  .note{text-align:center;font-size:11px;color:#94a3b8;margin-top:8px}
+  .preview{flex:1;overflow:auto;width:100%}
+  #paper{background:#fff;width:210mm;min-height:297mm;padding:18mm 20mm 12mm 20mm;margin:auto;box-shadow:0 4px 20px rgba(0,0,0,.12);font-family:"Times New Roman",Times,serif;color:#000;font-size:14px;line-height:1.5}
+  .pt{font-weight:bold;font-size:16px}.branch{font-size:14px}
+  .center{text-align:center}.bold{font-weight:bold}.underline{text-decoration:underline}
+  .judul-box{border:2.5px solid #000;width:78%;margin:4px auto;text-align:center;padding:6px;font-weight:bold;font-size:16px;letter-spacing:3px}
+  .isi{padding:0 8px}.ml{margin-left:32px}
+  table.info{margin-top:8px;margin-left:32px;line-height:1.4} table.info td:first-child{width:85px} table.info td:nth-child(2){width:15px}
+  table.ttd{width:100%;border:1.5px solid #000;border-collapse:collapse;text-align:center;font-size:13px;margin-top:4px}
+  table.ttd td, table.ttd th{border:1px solid #000;padding:6px}
+  table.ttd td{height:90px;vertical-align:bottom}
+  @media print{
+    body{background:#fff;padding:0}.form,.topbar{display:none!important}.wrap{display:block}.preview{overflow:visible}
+    #paper{box-shadow:none;margin:0;width:100%;min-height:auto}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">← Kembali ke Menu</a><span style="font-weight:800;color:#334155">BAP - SMRP Martapura</span></div>
+<div class="wrap">
+  <div class="form">
+    <h1>Form BAP</h1>
+    <p class="sub">SMRP Martapura • Isi kiri, kanan langsung jadi</p>
+    <label>Judul *</label>
+    <select id="inJudul"><option value="BK">BK</option><option value="BTA">BTA</option><option value="SJI">SJI</option></select>
+    <label>Nama (Dibuat Oleh)</label>
+    <input id="inNama" value="ABDURRAHIM" style="text-transform:uppercase">
+    <div class="row2">
+      <div><label>NIK</label><input id="inNik" value="19012226"></div>
+      <div><label>Jabatan</label><select id="inJabatan"><option value="ACOS">ACOS</option><option value="COS">COS</option></select></div>
+    </div>
+    <label>Toko</label>
+    <input id="inToko" value="SIMPANG MARTAPURA (1GCX)" style="text-transform:uppercase">
+    <div class="row2">
+      <div><label>Tanggal Pembuatan</label><input id="inTanggal" type="date" value="2026-12-22"></div>
+      <div><label>Dibuat Di</label><input id="inKota" value="MARTAPURA" style="text-transform:uppercase"></div>
+    </div>
+    <label>No Faktur</label>
+    <input id="inFaktur" value="" placeholder="JL26010507" style="text-transform:uppercase">
+    <div class="section">
+      <h3>LIST ITEM TERLAMPIR</h3>
+      <div id="itemList"></div>
+      <button class="btn-add" onclick="addItem()">+ Tambah Item</button>
+    </div>
+    <div class="section">
+      <h3>TANDA TANGAN</h3>
+      <label>Nama AC (Mengetahui)</label><input id="inAC" value="" placeholder="Isi Nama AC" style="text-transform:uppercase">
+      <label>Nama Driver</label><input id="inDriver" value="" placeholder="Isi Nama Driver" style="text-transform:uppercase">
+      <label>Nama DC (Menyetujui)</label><input id="inDC" value="" placeholder="Isi Nama DC" style="text-transform:uppercase">
+    </div>
+    <div class="btn-row"><button class="btn-print" onclick="window.print()">🖨️ PRINT / PDF</button><button class="btn-reset" onclick="location.reload()">Reset</button></div>
+    <p class="note">No BAP otomatis: 1GCX/SMRP/ BA SAT-BJM/OPR/DD/MM/YYYY</p>
+  </div>
+  <div class="preview">
+    <div id="paper">
+      <p class="pt">PT. SUMBER ALFARIA TRIJAYA, Tbk.</p><p class="branch">BRANCH BANJARMASIN</p><br>
+      <p class="center bold">BERITA ACARA PELAKSANAAN</p><p class="center bold">( B A P )</p>
+      <p class="center" style="font-size:13px">NO.BAP: <span id="outBapNo">1GCX/SMRP/ BA SAT-BJM/OPR/22/12/2026</span></p>
+      <p class="center bold underline" style="margin-top:14px">BAB I – JUDUL</p>
+      <div class="judul-box" id="outJudulBox">BK BTA SJI</div>
+      <p class="center bold underline" style="margin-top:14px">BAB II – DESKRIPSI</p>
+      <div class="isi" style="margin-top:10px">
+        <p class="ml">Yang bertanda tangan dibawah ini :</p>
+        <table class="info"><tr><td>Nama</td><td>:</td><td id="outNama">ABDURRAHIM</td></tr><tr><td>Nik</td><td>:</td><td id="outNik">19012226</td></tr><tr><td>Jabatan</td><td>:</td><td id="outJabatan">ACOS</td></tr><tr><td>Toko</td><td>:</td><td id="outToko">SIMPANG MARTAPURA (1GCX)</td></tr></table>
+        <p style="margin-top:14px;text-align:justify">Dengan ini menyatakan pada tanggal <span id="outTglPanjang">22 DESEMBER 2026</span> telah datang barang dengan faktur <span id="outFaktur">-</span>. dan terjadi <span id="outJudulKalimat">BK</span>.</p>
+        <p style="margin-top:4px">Dengan item terlampir :</p>
+        <div id="outItems" style="margin-top:4px"></div>
+        <p style="margin-top:38px;text-align:justify">Demikian saya buat Berita Acara ini sebagaimana mestinya<br>Atas perhatian dan keejasamanya saya ucapkan Terimakasih</p>
+      </div>
+      <p class="center bold underline" style="margin-top:14px">BAB III – PENGESAHAN</p>
+      <div class="isi" style="margin-top:4px">
+        <table><tr><td style="width:85px">DI BUAT</td><td>: <span id="outKota">MARTAPURA</span></td></tr><tr><td>TANGGAL</td><td>: <span id="outTglPendek">22 12 2026</span></td></tr></table>
+        <table class="ttd"><tr><th>DI BUAT OLEH</th><th>MENGETAHUI</th><th>DRIVER</th><th>MENYETUJUI</th></tr>
+        <tr><td>( <span id="outSignNama">ABDURRAHIM</span> )<br><span style="font-size:12px" id="outSignJabatan">COS</span></td><td>( <span id="outSignAC">&nbsp;</span> )<br><span style="font-size:12px">AC</span></td><td>( <span id="outSignDriver">&nbsp;</span> )<br><span style="font-size:12px">DRIVER</span></td><td>( <span id="outSignDC">&nbsp;</span> )<br><span style="font-size:12px">DC</span></td></tr></table>
+      </div>
+      <p style="font-size:11px;margin-top:10px">NRA:SAT.FRM/SP/010</p>
+    </div>
+  </div>
+</div>
+<script>
+const bulanIndo=["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI","JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];
+let items=[{plu:"",nama:"",qty:"1pcs"}];
+function renderItems(){document.getElementById('itemList').innerHTML=items.map((it,i)=>`<div class="item-row"><input value="${it.plu}" oninput="items[${i}].plu=this.value;update()" placeholder="PLU"><input value="${it.nama}" oninput="items[${i}].nama=this.value;update()" placeholder="Nama Barang" style="text-transform:uppercase"><input value="${it.qty}" oninput="items[${i}].qty=this.value;update()" placeholder="1pcs"><button onclick="items.splice(${i},1);renderItems();update()" style="background:#fef2f2;color:#dc2626;border:0;border-radius:8px;padding:0 10px;cursor:pointer">✕</button></div>`).join('');}
+function addItem(){items.push({plu:"",nama:"",qty:"1pcs"});renderItems();update();}
+function update(){const judul=document.getElementById('inJudul').value;const nama=document.getElementById('inNama').value||"-";const nik=document.getElementById('inNik').value||"-";const jabatan=document.getElementById('inJabatan').value||"-";const toko=document.getElementById('inToko').value||"-";const tglVal=document.getElementById('inTanggal').value;const kota=document.getElementById('inKota').value||"MARTAPURA";const faktur=document.getElementById('inFaktur').value||"-";let d=tglVal?new Date(tglVal+"T00:00:00"):new Date();let dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0'),yyyy=d.getFullYear();document.getElementById('outJudulBox').innerHTML=["BK","BTA","SJI"].map(j=>j===judul?`<u><b>${j}</b></u>`:j).join(' ');document.getElementById('outBapNo').textContent=`1GCX/SMRP/ BA SAT-BJM/OPR/${dd}/${mm}/${yyyy}`;document.getElementById('outNama').textContent=nama;document.getElementById('outNik').textContent=nik;document.getElementById('outJabatan').textContent=jabatan;document.getElementById('outToko').textContent=toko;document.getElementById('outTglPanjang').textContent=`${dd} ${bulanIndo[d.getMonth()]} ${yyyy}`;document.getElementById('outFaktur').textContent=faktur;document.getElementById('outJudulKalimat').textContent=judul;document.getElementById('outKota').textContent=kota;document.getElementById('outTglPendek').textContent=`${dd} ${mm} ${yyyy}`;document.getElementById('outSignNama').textContent=nama;document.getElementById('outSignJabatan').textContent=jabatan.toUpperCase()==='ACOS'?'COS':jabatan.toUpperCase();document.getElementById('outSignAC').textContent=document.getElementById('inAC').value||" ";document.getElementById('outSignDriver').textContent=document.getElementById('inDriver').value||" ";document.getElementById('outSignDC').textContent=document.getElementById('inDC').value||" ";document.getElementById('outItems').innerHTML=items.map((it,i)=>`<div style="display:flex;gap:8px"><span style="width:28px">${i+1}.</span><span style="flex:1">${it.plu} ${it.nama}</span><span>: ${it.qty}</span></div>`).join('');}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));renderItems();update();
+</script>
+</body>
+</html>
