@@ -11,7 +11,6 @@
   input{outline:none} input:focus{background:#fff7cc}
   table{border-collapse:collapse}
   table th, table td{border:1.5px solid #334155 !important}
-  /* Biar input tanggal di HP gampang diklik */
   input[type="date"]{min-height:34px}
   @media print{
     .no-print{display:none!important}
@@ -58,6 +57,7 @@
   </div>
   <div class="no-print flex flex-wrap gap-2 mb-3">
     <button onclick="addRow()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
+    <button onclick="copyCurrent()" class="bg-sky-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-copy"></i> Salin Teks Laporan</button>
     <button id="btn-save" onclick="saveToSheet()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk"></i> Simpan ke Google Sheet</button>
     <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden bg-slate-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Batal Edit</button>
     <button onclick="clearAll()" class="bg-red-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">Hapus Semua</button>
@@ -99,19 +99,15 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbyc9tXfMJJP1OzJGBa3CP
 let GROUPS = [];
 let EDITING = null;
 function fmtDate(v){ if(!v) return ""; const s=String(v); if(s.includes("T")) return s.split("T")[0]; return s; }
-// BARU: ubah format DD.MM.YYYY / DD-MM-YYYY jadi YYYY-MM-DD biar bisa masuk ke input type="date"
 function toDateInput(v){
   if(!v) return "";
   let s = String(v).trim();
   if(s.includes("T")) return s.split("T")[0];
-  // Kalau sudah YYYY-MM-DD, langsung pakai
   if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  // Kalau DD.MM.YYYY atau DD/MM/YYYY atau DD-MM-YYYY
   const m = s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
   if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
   return s;
 }
-// BARU: buat tampilan di riwayat & print jadi DD.MM.YYYY biar enak dibaca
 function fmtDisplay(v){
   if(!v) return "";
   const iso = toDateInput(v);
@@ -122,6 +118,69 @@ function fmtDisplay(v){
   return v;
 }
 function syncTTD(){ document.getElementById('ttd-dibuat').value=document.getElementById('dibuat').value; document.getElementById('ttd-mengetahui').value=document.getElementById('mengetahui').value; }
+
+// ===== BARU: FUNGSI SALIN TEKS =====
+function buildText(tanggal, toko, dibuat, mengetahui, items){
+  // items: array [plu, fisik, mines, tglResip, faktur, pembanding, plus]
+  let t = `*LAPORAN SALAH KIRIM WAREHOUSE*\n`;
+  t += `Toko: ${toko||'SIMPANG MARTAPURA'}\n`;
+  t += `Tanggal: ${fmtDisplay(tanggal)||'-'}\n`;
+  t += `Dibuat Oleh: ${dibuat||'-'}\n`;
+  t += `Mengetahui AC: ${mengetahui||'-'}\n`;
+  t += `--------------------------------\n`;
+  items.forEach((r,i)=>{
+    t += `${i+1}. ${r[0]||'-'}\n`;
+    t += `   FISIK: ${r[1]||'-'} | MINES: ${r[2]||'-'} | PLUS: ${r[6]||'-'}\n`;
+    t += `   Tgl Resip: ${fmtDisplay(r[3])||'-'} | NO Faktur: ${r[4]||'-'}\n`;
+    t += `   PEMBANDING: ${r[5]||'-'}\n`;
+  });
+  t += `--------------------------------\n`;
+  t += `Total: ${items.length} item`;
+  return t;
+}
+async function copyToClipboard(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch(e){
+    // Fallback buat HP / browser lama
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); return true; }catch(err){ return false; }
+    finally{ ta.remove(); }
+  }
+}
+async function copyCurrent(){
+  const st=document.getElementById('status');
+  const rows=[...document.querySelectorAll('#tbody tr')].map(tr=>[...tr.querySelectorAll('td input')].map(i=>i.value)).filter(r=>r[0].trim()!=="");
+  if(rows.length===0){ st.textContent="❌ Isi dulu PLU-nya Bun, baru bisa disalin!"; st.style.color="red"; return; }
+  const text = buildText(
+    document.getElementById('tanggal').value,
+    document.getElementById('toko').value,
+    document.getElementById('dibuat').value,
+    document.getElementById('mengetahui').value,
+    rows
+  );
+  const ok = await copyToClipboard(text);
+  if(ok){ st.textContent="✅ Teks laporan tersalin! Tinggal paste ke WA."; st.style.color="green"; }
+  else { st.textContent="❌ Gagal menyalin, coba lagi."; st.style.color="red"; }
+}
+async function copyGroup(gi){
+  const g=GROUPS[gi]; if(!g) return;
+  const h=g.head;
+  const items = g.items.map(it=>{
+    const d=it.data;
+    return [d[4]||'', d[5]||'', d[6]||'', d[7]||'', d[8]||'', d[9]||'', d[10]||''];
+  });
+  const text = buildText(fmtDate(h[0]), h[1], h[2], h[3], items);
+  const ok = await copyToClipboard(text);
+  if(ok) alert('✅ Teks laporan tersalin! Tinggal paste ke WA.');
+  else alert('❌ Gagal menyalin, coba lagi.');
+}
+// ===== END SALIN TEKS =====
+
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
   tr.innerHTML=`<td class="text-center p-1 border text-slate-400">${tb.children.length+1}</td>
@@ -217,7 +276,8 @@ async function loadHistory(){
       return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm"><b>📅 ${fmtDate(h[0])}</b> &nbsp;|&nbsp; <b>${h[1]||''}</b> &nbsp;|&nbsp; Dibuat: <b>${h[2]||'-'}</b> &nbsp;|&nbsp; Mengetahui: <b>${h[3]||'-'}</b> &nbsp;|&nbsp; <span class="bg-orange-600 text-white px-2 py-0.5 rounded-full text-[11px]">${g.items.length} item</span></div>
-          <div class="flex gap-1">
+          <div class="flex gap-1 flex-wrap">
+            <button onclick="copyGroup(${gi})" class="bg-sky-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">📋 Salin Teks</button>
             <button onclick="editGroup(${gi})" class="bg-yellow-400 text-slate-950 px-3 py-1.5 rounded-lg text-[11px] font-bold">✏️ Edit</button>
             <button onclick="printGroup(${gi})" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🖨️ Print Laporan Ini</button>
             <button onclick="deleteGroup(${gi})" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">🗑️ Hapus Laporan Ini</button>
