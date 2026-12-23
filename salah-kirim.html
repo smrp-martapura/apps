@@ -11,6 +11,8 @@
   input{outline:none} input:focus{background:#fff7cc}
   table{border-collapse:collapse}
   table th, table td{border:1.5px solid #334155 !important}
+  /* Biar input tanggal di HP gampang diklik */
+  input[type="date"]{min-height:34px}
   @media print{
     .no-print{display:none!important}
     body{background:#fff!important}
@@ -66,7 +68,7 @@
     <thead><tr class="bg-slate-900 text-white text-center">
       <th class="p-2 border w-9">NO</th><th class="p-2 border">PLU - DESKRIPSI</th>
       <th class="p-2 border w-[70px]">FISIK</th>
-      <th class="p-2 border w-[70px]">MINES</th><th class="p-2 border w-[110px]">Tgl Resip</th>
+      <th class="p-2 border w-[70px]">MINES</th><th class="p-2 border w-[140px]">Tgl Resip</th>
       <th class="p-2 border w-[130px]">NO Faktur</th><th class="p-2 border">PEMBANDING</th>
       <th class="p-2 border w-[70px]">PLUS</th><th class="p-2 border w-[55px] no-print">HAPUS</th>
     </tr></thead><tbody id="tbody"></tbody>
@@ -97,6 +99,28 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbyc9tXfMJJP1OzJGBa3CP
 let GROUPS = [];
 let EDITING = null;
 function fmtDate(v){ if(!v) return ""; const s=String(v); if(s.includes("T")) return s.split("T")[0]; return s; }
+// BARU: ubah format DD.MM.YYYY / DD-MM-YYYY jadi YYYY-MM-DD biar bisa masuk ke input type="date"
+function toDateInput(v){
+  if(!v) return "";
+  let s = String(v).trim();
+  if(s.includes("T")) return s.split("T")[0];
+  // Kalau sudah YYYY-MM-DD, langsung pakai
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // Kalau DD.MM.YYYY atau DD/MM/YYYY atau DD-MM-YYYY
+  const m = s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+  if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return s;
+}
+// BARU: buat tampilan di riwayat & print jadi DD.MM.YYYY biar enak dibaca
+function fmtDisplay(v){
+  if(!v) return "";
+  const iso = toDateInput(v);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(iso)){
+    const [y,mo,d] = iso.split("-");
+    return `${d}.${mo}.${y}`;
+  }
+  return v;
+}
 function syncTTD(){ document.getElementById('ttd-dibuat').value=document.getElementById('dibuat').value; document.getElementById('ttd-mengetahui').value=document.getElementById('mengetahui').value; }
 function addRow(data=[]){
   const tb=document.getElementById('tbody'); const tr=document.createElement('tr');
@@ -104,7 +128,7 @@ function addRow(data=[]){
   <td class="border p-1"><input value="${data[0]||''}" class="w-full px-1 py-1.5 uppercase text-[13px]"></td>
   <td class="border p-1"><input value="${data[1]||''}" class="w-full px-1 py-1.5 text-center"></td>
   <td class="border p-1"><input value="${data[2]||''}" class="w-full px-1 py-1.5 text-center"></td>
-  <td class="border p-1"><input value="${data[3]||''}" placeholder="DD.MM.YYYY" class="w-full px-1 py-1.5 text-center"></td>
+  <td class="border p-1"><input type="date" value="${toDateInput(data[3]||'')}" class="w-full px-1 py-1.5 text-center"></td>
   <td class="border p-1"><input value="${data[4]||''}" class="w-full px-1 py-1.5 text-center"></td>
   <td class="border p-1"><input value="${data[5]||''}" class="w-full px-1 py-1.5 uppercase"></td>
   <td class="border p-1"><input value="${data[6]||''}" class="w-full px-1 py-1.5 text-center"></td>
@@ -188,7 +212,7 @@ async function loadHistory(){
       const h=g.head;
       const rowsHtml=g.items.map((it,i)=>{
         const d=it.data;
-        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
+        return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left font-bold">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDisplay(d[7])||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
       }).join('');
       return `<div class="border-2 border-slate-700 rounded-xl overflow-hidden">
         <div class="bg-orange-50 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -221,7 +245,7 @@ function printGroup(gi){
   document.getElementById('print-mengetahui').textContent=h[3]||'';
   const rowsHtml=g.items.map((it,i)=>{
     const d=it.data;
-    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${d[7]||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
+    return `<tr class="text-center"><td class="border p-2">${i+1}</td><td class="border p-2 text-left">${d[4]||''}</td><td class="border p-2">${d[5]||''}</td><td class="border p-2">${d[6]||''}</td><td class="border p-2">${fmtDisplay(d[7])||''}</td><td class="border p-2">${d[8]||''}</td><td class="border p-2 text-left">${d[9]||''}</td><td class="border p-2">${d[10]||''}</td></tr>`;
   }).join('');
   document.getElementById('print-content').innerHTML=`
     <p class="text-sm mb-2"><b>Tanggal:</b> ${fmtDate(h[0])} &nbsp;|&nbsp; <b>Toko:</b> ${h[1]||''} &nbsp;|&nbsp; <b>Dibuat Oleh:</b> ${h[2]||''} &nbsp;|&nbsp; <b>Mengetahui AC:</b> ${h[3]||''}</p>
