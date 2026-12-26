@@ -50,6 +50,11 @@
                 <input type="file" id="inputGaleri" accept="image/*" multiple class="hidden">
             </label>
 
+            <button onclick="tesKoneksi()" class="w-full bg-amber-100 hover:bg-amber-200 active:scale-[0.98] text-amber-800 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-plug"></i> Tes Koneksi ke Drive
+            </button>
+            <div id="tesHasil" class="hidden text-xs font-bold rounded-xl p-3 leading-relaxed break-words"></div>
+
             <!-- STATUS UPLOAD -->
             <div id="statusArea" class="hidden space-y-3">
                 <div id="statusText" class="text-sm font-bold text-slate-700 flex items-center gap-2"></div>
@@ -57,6 +62,7 @@
                     <div id="progressBar" class="bg-violet-600 h-3 rounded-full transition-all duration-300" style="width:0%"></div>
                 </div>
                 <div id="previewContainer" class="grid grid-cols-2 gap-2"></div>
+                <div id="errorBox" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 leading-relaxed break-words"></div>
             </div>
         </div>
 
@@ -101,6 +107,8 @@
         const statusText = document.getElementById('statusText');
         const progressBar = document.getElementById('progressBar');
         const previewContainer = document.getElementById('previewContainer');
+        const errorBox = document.getElementById('errorBox');
+        const tesHasil = document.getElementById('tesHasil');
         const driveFrame = document.getElementById('driveFrame');
         const btnList = document.getElementById('btnList');
         const btnGrid = document.getElementById('btnGrid');
@@ -121,6 +129,27 @@
 
         function refreshGaleri() {
             driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${viewMode}&t=${Date.now()}`;
+        }
+
+        // Tes apakah Apps Script bisa diakses publik
+        async function tesKoneksi() {
+            tesHasil.classList.remove('hidden');
+            tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-amber-50 border border-amber-200 text-amber-800';
+            tesHasil.textContent = '⏳ Ngetes koneksi ke Apps Script...';
+            try {
+                const res = await fetch(SCRIPT_URL + '?t=' + Date.now());
+                const teks = await res.text();
+                if (teks.includes('Settlement Upload Aktif')) {
+                    tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-emerald-50 border border-emerald-200 text-emerald-700';
+                    tesHasil.textContent = '✅ Koneksi OK! Apps Script aktif dan terbuka. Silakan coba upload foto.';
+                } else {
+                    tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-red-50 border border-red-200 text-red-700';
+                    tesHasil.textContent = '❌ Apps Script belum terbuka untuk "Siapa saja". Buka script.google.com > Deploy > Kelola Deployment > pensil > Versi: Versi baru, Jalankan sebagai: Saya, Akses: Siapa saja > Deploy. Respon server: ' + teks.slice(0,200);
+                }
+            } catch (err) {
+                tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-red-50 border border-red-200 text-red-700';
+                tesHasil.textContent = '❌ Gagal konek: ' + err.message + '. Biasanya karena akses deployment belum "Siapa saja".';
+            }
         }
 
         // Kecilkan foto dulu biar upload cepat (maks lebar 1600px, kualitas 80%)
@@ -164,6 +193,8 @@
             sedangUpload = true;
             const daftar = Array.from(files);
             statusArea.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+            errorBox.textContent = '';
             previewContainer.innerHTML = '';
             progressBar.style.width = '0%';
             progressBar.className = 'bg-violet-600 h-3 rounded-full transition-all duration-300';
@@ -192,7 +223,10 @@
                             nama: namaFileOtomatis(i)
                         })
                     });
-                    const hasil = JSON.parse(await res.text());
+                    const teksRespon = await res.text();
+                    let hasil;
+                    try { hasil = JSON.parse(teksRespon); }
+                    catch(e) { throw new Error('Apps Script belum terbuka untuk "Siapa saja". Respon: ' + teksRespon.slice(0,200)); }
                     if (hasil.status !== 'success') throw new Error(hasil.message || 'Gagal upload');
 
                     label.textContent = '✅ Terkirim ke Drive';
@@ -201,6 +235,9 @@
                 } catch (err) {
                     console.error(err);
                     gagal++;
+                    errorBox.classList.remove('hidden');
+                    errorBox.textContent = '❌ Error upload: ' + err.message;
+                    alert('Error upload: ' + err.message);
                     const label = previewContainer.lastElementChild?.querySelector('span');
                     if (label) {
                         label.textContent = '❌ Gagal, coba lagi';
@@ -215,7 +252,7 @@
                 progressBar.className = 'bg-emerald-500 h-3 rounded-full transition-all duration-300';
                 setTimeout(refreshGaleri, 1500);
             } else {
-                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500"></i> ${berhasil} terkirim, ${gagal} gagal. Cek koneksi lalu foto lagi ya Bun.`;
+                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500"></i> ${berhasil} terkirim, ${gagal} gagal. Lihat pesan error di bawah foto.`;
                 progressBar.className = 'bg-red-500 h-3 rounded-full transition-all duration-300';
             }
 
