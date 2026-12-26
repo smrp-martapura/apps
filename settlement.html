@@ -10,7 +10,6 @@
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col antialiased">
 
-    <!-- HEADER -->
     <header class="bg-violet-700 text-white py-5 px-4 shadow-md sticky top-0 z-10">
         <div class="max-w-xl mx-auto flex items-center gap-3">
             <a href="index.html" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center shrink-0 active:scale-95 transition">
@@ -25,7 +24,6 @@
 
     <main class="flex-1 max-w-xl w-full mx-auto p-4 sm:p-6 space-y-5 pb-10">
 
-        <!-- INFO DRIVE -->
         <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 flex gap-3">
             <i class="fa-brands fa-google-drive text-2xl text-violet-600 mt-0.5"></i>
             <div class="text-sm">
@@ -34,7 +32,6 @@
             </div>
         </div>
 
-        <!-- UPLOAD VIA KAMERA -->
         <div class="bg-white rounded-2xl shadow-sm p-5 space-y-4">
             <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-camera text-violet-600"></i> Upload Bukti Settlement</h2>
 
@@ -50,12 +47,6 @@
                 <input type="file" id="inputGaleri" accept="image/*" multiple class="hidden">
             </label>
 
-            <button onclick="tesKoneksi()" class="w-full bg-amber-100 hover:bg-amber-200 active:scale-[0.98] text-amber-800 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-plug"></i> Tes Koneksi ke Drive
-            </button>
-            <div id="tesHasil" class="hidden text-xs font-bold rounded-xl p-3 leading-relaxed break-words"></div>
-
-            <!-- STATUS UPLOAD -->
             <div id="statusArea" class="hidden space-y-3">
                 <div id="statusText" class="text-sm font-bold text-slate-700 flex items-center gap-2"></div>
                 <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
@@ -66,25 +57,27 @@
             </div>
         </div>
 
-        <!-- GALERI - TERBARU PALING ATAS -->
+        <!-- GALERI URUT TANGGAL UPLOAD TERBARU PALING ATAS -->
         <div class="bg-white rounded-2xl shadow-sm p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-arrow-down-wide-narrow text-violet-600"></i> Foto Terbaru</h2>
-                <div class="flex gap-1.5">
-                    <button onclick="setView('list')" id="btnList" class="text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-list"></i> Terbaru</button>
-                    <button onclick="setView('grid')" id="btnGrid" class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-grip"></i> Grid</button>
-                    <button onclick="refreshGaleri()" class="text-xs bg-violet-50 text-violet-700 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-rotate-right"></i></button>
+                <button onclick="muatGaleri()" class="text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+            </div>
+            <p class="text-xs text-slate-500">Diurutkan per <b>tanggal upload, paling baru paling atas</b>. Klik foto untuk lihat besar.</p>
+            <p id="galeriInfo" class="text-xs font-bold text-violet-700"></p>
+
+            <div id="galeri" class="grid grid-cols-2 gap-3">
+                <div class="col-span-2 text-center py-10 text-slate-400 text-sm font-bold">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-violet-500"></i>
+                    <p class="mt-2">Memuat foto dari Drive...</p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500">Diurutkan dari <b>yang paling baru di-upload</b> ke yang paling lama. Foto baru otomatis naik ke paling atas.</p>
-            
-            <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                <iframe id="driveFrame" src="https://drive.google.com/embeddedfolderview?id=1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f#list" 
-                    class="w-full border-0" 
-                    style="height: 1200px; min-height: 1200px;"
-                    frameborder="0">
-                </iframe>
-            </div>
+
+            <button id="btnLagi" onclick="tampilLagi()" class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl active:scale-[0.98] transition">
+                Tampilkan Foto Lebih Lama
+            </button>
 
             <a href="https://drive.google.com/drive/folders/1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f" target="_blank" class="block text-center text-sm font-bold text-violet-600 py-2 hover:underline">
                 Buka di Google Drive <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
@@ -97,6 +90,13 @@
         SMRP Martapura &copy; 2026 • Settlement
     </footer>
 
+    <!-- POPUP LIHAT FOTO BESAR -->
+    <div id="popup" class="hidden fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4" onclick="tutupPopup()">
+        <p id="popupTgl" class="text-white font-bold text-sm mb-3"></p>
+        <img id="popupImg" class="max-w-full max-h-[80vh] rounded-xl object-contain">
+        <p class="text-slate-300 text-xs mt-3">Klik di mana saja untuk tutup</p>
+    </div>
+
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQIdqatuYT6p9vYaREQplY313SC-ngT8kA7kZRN4E6HjLnFntl55OHVDB3zLJm3oH5/exec";
         const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
@@ -108,49 +108,69 @@
         const progressBar = document.getElementById('progressBar');
         const previewContainer = document.getElementById('previewContainer');
         const errorBox = document.getElementById('errorBox');
-        const tesHasil = document.getElementById('tesHasil');
-        const driveFrame = document.getElementById('driveFrame');
-        const btnList = document.getElementById('btnList');
-        const btnGrid = document.getElementById('btnGrid');
-        let viewMode = 'list';
+        const galeri = document.getElementById('galeri');
+        const galeriInfo = document.getElementById('galeriInfo');
+        const btnLagi = document.getElementById('btnLagi');
         let sedangUpload = false;
+        let semuaFoto = [];
+        let tampil = 20;
 
-        function setView(mode) {
-            viewMode = mode;
-            driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${mode}`;
-            if(mode === 'list') {
-                btnList.className = 'text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
-                btnGrid.className = 'text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
-            } else {
-                btnGrid.className = 'text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
-                btnList.className = 'text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
-            }
-        }
-
-        function refreshGaleri() {
-            driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${viewMode}&t=${Date.now()}`;
-        }
-
-        async function tesKoneksi() {
-            tesHasil.classList.remove('hidden');
-            tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-amber-50 border border-amber-200 text-amber-800';
-            tesHasil.textContent = '⏳ Ngetes koneksi ke Apps Script...';
+        // ===== GALERI URUT TANGGAL TERBARU =====
+        async function muatGaleri() {
+            galeriInfo.textContent = '⏳ Memuat...';
             try {
-                const res = await fetch(SCRIPT_URL + '?t=' + Date.now());
+                const res = await fetch(SCRIPT_URL + '?action=list&t=' + Date.now());
                 const teks = await res.text();
-                if (teks.includes('Settlement Upload Aktif')) {
-                    tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-emerald-50 border border-emerald-200 text-emerald-700';
-                    tesHasil.textContent = '✅ Koneksi OK! Apps Script aktif dan terbuka. Silakan coba upload foto.';
-                } else {
-                    tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-red-50 border border-red-200 text-red-700';
-                    tesHasil.textContent = '❌ Apps Script belum terbuka untuk "Siapa saja". Buka script.google.com > Deploy > Kelola Deployment > pensil > Versi: Versi baru, Jalankan sebagai: Saya, Akses: Siapa saja > Deploy. Respon server: ' + teks.slice(0,200);
-                }
+                let hasil;
+                try { hasil = JSON.parse(teks); }
+                catch(e) { throw new Error('Apps Script belum di-update / belum Versi baru. Respon: ' + teks.slice(0,150)); }
+                if (hasil.status !== 'success') throw new Error(hasil.message || 'Gagal memuat galeri');
+
+                // Urut ulang di sini juga biar pasti: tanggal terbesar (paling baru) di atas
+                semuaFoto = (hasil.files || []).sort((a,b) => b.tanggal - a.tanggal);
+                tampil = 20;
+                renderGaleri();
             } catch (err) {
-                tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-red-50 border border-red-200 text-red-700';
-                tesHasil.textContent = '❌ Gagal konek: ' + err.message + '. Biasanya karena akses deployment belum "Siapa saja".';
+                galeriInfo.textContent = '';
+                galeri.innerHTML = `<div class="col-span-2 text-center py-8 text-red-600 text-sm font-bold leading-relaxed">❌ ${err.message}</div>`;
             }
         }
 
+        function renderGaleri() {
+            if (semuaFoto.length === 0) {
+                galeri.innerHTML = '<div class="col-span-2 text-center py-10 text-slate-400 text-sm font-bold">Belum ada foto.</div>';
+                galeriInfo.textContent = '';
+                btnLagi.classList.add('hidden');
+                return;
+            }
+            galeriInfo.textContent = `Total ${semuaFoto.length} foto • Paling baru: ${semuaFoto[0].tanggalTeks}`;
+            galeri.innerHTML = semuaFoto.slice(0, tampil).map((f, i) => `
+                <div class="rounded-xl overflow-hidden border ${i===0 ? 'border-violet-500 border-2' : 'border-slate-200'} bg-slate-50 cursor-pointer active:scale-[0.98] transition"
+                     onclick="bukaPopup('${f.id}', '${f.tanggalTeks}')">
+                    <div class="relative aspect-[3/4] bg-slate-100">
+                        <img src="https://drive.google.com/thumbnail?id=${f.id}&sz=w600" loading="lazy"
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://drive.google.com/thumbnail?id=${f.id}&sz=w400'">
+                        ${i===0 ? '<span class="absolute top-1.5 left-1.5 bg-violet-600 text-white text-[10px] font-black px-2 py-1 rounded-full">TERBARU</span>' : ''}
+                    </div>
+                    <div class="p-2">
+                        <p class="text-[11px] font-black text-slate-800">🕐 ${f.tanggalTeks}</p>
+                        <p class="text-[10px] text-slate-400 truncate">${f.nama}</p>
+                    </div>
+                </div>`).join('');
+            btnLagi.classList.toggle('hidden', tampil >= semuaFoto.length);
+        }
+
+        function tampilLagi() { tampil += 20; renderGaleri(); }
+
+        function bukaPopup(id, tgl) {
+            document.getElementById('popupImg').src = `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+            document.getElementById('popupTgl').textContent = '🕐 Upload: ' + tgl;
+            document.getElementById('popup').classList.remove('hidden');
+        }
+        function tutupPopup() { document.getElementById('popup').classList.add('hidden'); }
+
+        // ===== UPLOAD LANGSUNG KIRIM =====
         function kompresFoto(file) {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -191,19 +211,16 @@
             const daftar = Array.from(files);
             statusArea.classList.remove('hidden');
             errorBox.classList.add('hidden');
-            errorBox.textContent = '';
             previewContainer.innerHTML = '';
             progressBar.style.width = '0%';
             progressBar.className = 'bg-violet-600 h-3 rounded-full transition-all duration-300';
             statusArea.scrollIntoView({behavior:'smooth', block:'center'});
 
             let berhasil = 0, gagal = 0;
-
             for (let i = 0; i < daftar.length; i++) {
                 statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-violet-600"></i> Mengirim foto ${i+1} dari ${daftar.length} ke Drive...`;
                 try {
                     const { base64, preview } = await kompresFoto(daftar[i]);
-
                     const div = document.createElement('div');
                     div.className = 'relative aspect-[3/4] rounded-xl overflow-hidden border border-slate-200 bg-slate-100';
                     div.innerHTML = `<img src="${preview}" class="w-full h-full object-cover">
@@ -214,11 +231,7 @@
                     const res = await fetch(SCRIPT_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            base64: base64,
-                            mimeType: 'image/jpeg',
-                            nama: namaFileOtomatis(i)
-                        })
+                        body: JSON.stringify({ base64: base64, mimeType: 'image/jpeg', nama: namaFileOtomatis(i) })
                     });
                     const teksRespon = await res.text();
                     let hasil;
@@ -230,11 +243,9 @@
                     label.className = 'absolute bottom-1 left-1 right-1 text-center text-[11px] font-bold text-white bg-emerald-600/90 rounded-lg py-1';
                     berhasil++;
                 } catch (err) {
-                    console.error(err);
-                    gagal++;
+                    console.error(err); gagal++;
                     errorBox.classList.remove('hidden');
                     errorBox.textContent = '❌ Error upload: ' + err.message;
-                    alert('Error upload: ' + err.message);
                     const label = previewContainer.lastElementChild?.querySelector('span');
                     if (label) {
                         label.textContent = '❌ Gagal, coba lagi';
@@ -247,12 +258,11 @@
             if (gagal === 0) {
                 statusText.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-500"></i> ${berhasil} foto berhasil terkirim ke Drive!`;
                 progressBar.className = 'bg-emerald-500 h-3 rounded-full transition-all duration-300';
-                setTimeout(refreshGaleri, 1500);
+                setTimeout(muatGaleri, 1000);
             } else {
-                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500"></i> ${berhasil} terkirim, ${gagal} gagal. Lihat pesan error di bawah foto.`;
+                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500"></i> ${berhasil} terkirim, ${gagal} gagal.`;
                 progressBar.className = 'bg-red-500 h-3 rounded-full transition-all duration-300';
             }
-
             sedangUpload = false;
             inputKamera.value = '';
             inputGaleri.value = '';
@@ -260,6 +270,8 @@
 
         inputKamera.addEventListener('change', function(){ handleFiles(this.files); });
         inputGaleri.addEventListener('change', function(){ handleFiles(this.files); });
+
+        muatGaleri();
     </script>
 </body>
 </html>
