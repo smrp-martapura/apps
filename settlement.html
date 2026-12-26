@@ -57,7 +57,6 @@
             </div>
         </div>
 
-        <!-- GALERI URUT TANGGAL UPLOAD TERBARU PALING ATAS -->
         <div class="bg-white rounded-2xl shadow-sm p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-arrow-down-wide-narrow text-violet-600"></i> Foto Terbaru</h2>
@@ -90,7 +89,6 @@
         SMRP Martapura &copy; 2026 • Settlement
     </footer>
 
-    <!-- POPUP LIHAT FOTO BESAR -->
     <div id="popup" class="hidden fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4" onclick="tutupPopup()">
         <p id="popupTgl" class="text-white font-bold text-sm mb-3"></p>
         <img id="popupImg" class="max-w-full max-h-[80vh] rounded-xl object-contain">
@@ -98,7 +96,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4dLM5-iFQn9J2t8GJICZiAyxiBLBVveX15fiwYaANtrhkFr4D-E4zbYtqD1Z3Q3nm/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYBQOfMDw1dyJwtss90U9DSLzDRyRHyhqipT-MVYEqawQu-UWorPAPxL58c7Ttu3I/exec";
         const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
 
         const inputKamera = document.getElementById('inputKamera');
@@ -115,7 +113,6 @@
         let semuaFoto = [];
         let tampil = 20;
 
-        // ===== GALERI URUT TANGGAL TERBARU =====
         async function muatGaleri() {
             galeriInfo.textContent = '⏳ Memuat...';
             try {
@@ -125,7 +122,6 @@
                 try { hasil = JSON.parse(teks); }
                 catch(e) { throw new Error('Apps Script belum di-update / belum Versi baru. Respon: ' + teks.slice(0,150)); }
                 if (hasil.status !== 'success') throw new Error(hasil.message || 'Gagal memuat galeri');
-
                 semuaFoto = (hasil.files || []).sort((a,b) => b.tanggal - a.tanggal);
                 tampil = 20;
                 renderGaleri();
@@ -169,7 +165,6 @@
         }
         function tutupPopup() { document.getElementById('popup').classList.add('hidden'); }
 
-        // ===== UPLOAD LANGSUNG KIRIM =====
         function kompresFoto(file) {
             return new Promise((resolve) => {
                 const img = new Image();
