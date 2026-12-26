@@ -98,7 +98,7 @@
     </footer>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFd5558Bz5ZAl8tggNvLR0AOLLapXVIOhofkWjCtNfGPuzOyHWruaaj67zhEfJZk9c/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQIdqatuYT6p9vYaREQplY313SC-ngT8kA7kZRN4E6HjLnFntl55OHVDB3zLJm3oH5/exec";
         const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
 
         const inputKamera = document.getElementById('inputKamera');
@@ -131,7 +131,6 @@
             driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${viewMode}&t=${Date.now()}`;
         }
 
-        // Tes apakah Apps Script bisa diakses publik
         async function tesKoneksi() {
             tesHasil.classList.remove('hidden');
             tesHasil.className = 'text-xs font-bold rounded-xl p-3 leading-relaxed break-words bg-amber-50 border border-amber-200 text-amber-800';
@@ -152,7 +151,6 @@
             }
         }
 
-        // Kecilkan foto dulu biar upload cepat (maks lebar 1600px, kualitas 80%)
         function kompresFoto(file) {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -187,7 +185,6 @@
             return `Settlement_${tgl}${index>0 ? '_'+(index+1) : ''}.jpg`;
         }
 
-        // HABIS FOTO / PILIH FILE -> LANGSUNG KIRIM
         async function handleFiles(files) {
             if (!files || files.length === 0 || sedangUpload) return;
             sedangUpload = true;
