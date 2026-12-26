@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monitoring Kasir — SMRP Martapura</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .inp-krem{background:#fef3c7}
+    .inp-kuning{background:#fef08a}
+    .inp-biru{background:#dbeafe}
+    .sim-table th,.sim-table td{border:1.5px solid #334155 !important}
+    .sim-table input{outline:none;width:100%;text-align:center;padding:6px 2px;font-weight:700}
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
@@ -169,10 +176,82 @@
       </div>
     </section>
 
+    <!-- 3B. SIMULASI PENAWARAN LANGSUNG (BARU) -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <h2 class="text-base sm:text-lg font-black">SIMULASI <span class="text-red-600">PENAWARAN LANGSUNG</span></h2>
+      <p class="text-xs font-bold mb-1">BRANCH BANJARMASIN • Actual otomatis dari akumulasi kasir di atas</p>
+      <p class="text-xs text-slate-500 mb-4">Kalau Actual mau diganti manual dari IKT Online juga bisa, tinggal ketik di kolom Actual. Centang "Otomatis" biar balik ngikutin data kasir.</p>
+
+      <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copySimulasi()" class="bg-sky-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">📋 Salin Teks</button>
+          <label class="flex items-center gap-2 text-sm font-bold bg-slate-100 px-3 py-2.5 rounded-xl">
+            <input id="simAuto" type="checkbox" checked onchange="hitungSimulasi()" class="w-4 h-4"> Actual Otomatis dari Kasir
+          </label>
+        </div>
+        <table class="sim-table text-sm w-full sm:w-[340px] border-collapse">
+          <tr><td class="p-2 font-bold">Hari Kerja Total</td>
+              <td class="p-1 w-[90px]"><input id="hkTotal" type="number" value="31" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
+          <tr><td class="p-2 font-bold">Hari Kerja Berjalan</td>
+              <td class="p-1"><input id="hkBerjalan" type="number" value="25" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
+          <tr><td class="p-2 font-bold text-red-600">Hari Kerja Sisa</td>
+              <td class="p-2 text-center font-black" id="hkSisa">6</td></tr>
+          <tr><td class="p-2 font-bold">Time Factor (TF)</td>
+              <td class="p-2 text-center font-black" id="tf">80.6%</td></tr>
+        </table>
+      </div>
+      <div id="simStatus" class="text-sm font-bold mb-2"></div>
+
+      <div class="overflow-x-auto border-2 border-slate-700 rounded-xl">
+      <table class="sim-table w-full text-[13px] min-w-[980px] border-collapse">
+        <thead>
+          <tr class="text-white text-center">
+            <th colspan="3" class="bg-white" style="border:0 !important"></th>
+            <th colspan="5" class="bg-sky-700 p-2">ACTUAL SEKARANG</th>
+            <th colspan="3" class="bg-green-700 p-2">BEST ESTIMATE (BE) SISA HARI KERJA</th>
+          </tr>
+          <tr class="text-white text-center">
+            <th class="bg-sky-700 p-2">INDIKATOR</th>
+            <th class="bg-sky-700 p-2 w-[65px]">BOBOT</th>
+            <th class="bg-sky-700 p-2 w-[95px]">TARGET</th>
+            <th class="bg-sky-700 p-2 w-[95px]">ACTUAL</th>
+            <th class="bg-sky-700 p-2 w-[80px]">ACTUAL /HARI</th>
+            <th class="bg-sky-700 p-2 w-[70px]">ACV%</th>
+            <th class="bg-sky-700 p-2 w-[75px]">ACV TF</th>
+            <th class="bg-sky-700 p-2 w-[65px]">POIN</th>
+            <th class="bg-green-700 p-2 w-[120px]">TARGET BARU /HARI</th>
+            <th class="bg-green-700 p-2 w-[70px]">ACV%</th>
+            <th class="bg-green-700 p-2 w-[65px]">POIN</th>
+          </tr>
+        </thead>
+        <tbody id="simTbody"></tbody>
+        <tfoot>
+          <tr class="bg-amber-800 text-white font-black text-center">
+            <td class="p-2">TOTAL</td>
+            <td class="p-2" id="simTotalBobot">50</td>
+            <td colspan="5" class="p-2"></td>
+            <td class="p-2 bg-amber-200 text-slate-900" id="simTotalPoin">0</td>
+            <td class="p-2"></td><td class="p-2"></td>
+            <td class="p-2 bg-green-200 text-slate-900" id="simTotalPoinBE">0</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+
+      <div id="simKesimpulan" class="mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-green-50">-</div>
+      <div class="grid sm:grid-cols-2 gap-3 mt-4" id="simTargetBox"></div>
+
+      <div class="mt-5 text-sm space-y-1">
+        <p class="font-black underline">Keterangan:</p>
+        <p><span class="inline-block w-16 h-4 inp-krem border border-slate-400 align-middle mr-2"></span>INPUT dari IKT Online</p>
+        <p><span class="inline-block w-16 h-4 inp-kuning border border-slate-400 align-middle mr-2"></span>INPUT BEST ESTIMATE / mau kejar berapa</p>
+        <p><span class="inline-block w-16 h-4 inp-biru border border-slate-400 align-middle mr-2"></span>Target baru yang harus dikejar di sisa hari kerja</p>
+      </div>
+    </section>
+
     <!-- 4. ANALISIS AKUMULASI, GAP, PSM MINGGUAN & KASIR (DI PALING BAWAH) -->
     <section class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-4 sm:p-6 space-y-6">
 
-      <!-- TOP BAR ANALISIS -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
@@ -187,7 +266,6 @@
         </div>
       </div>
 
-      <!-- 5 KARTU AKUMULASI & GAP -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-center">
         <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
           <div class="text-xs font-medium text-slate-400">Serba Gratis</div>
@@ -195,28 +273,24 @@
           <div id="gap_tgt_sg" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
           <div id="gap_val_sg" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
         </div>
-
         <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
           <div class="text-xs font-medium text-slate-400">PSM (Total Aktif)</div>
           <div id="gap_act_psm" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
           <div id="gap_tgt_psm" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
           <div id="gap_val_psm" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
         </div>
-
         <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
           <div class="text-xs font-medium text-slate-400">PWP</div>
           <div id="gap_act_pwp" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
           <div id="gap_tgt_pwp" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
           <div id="gap_val_pwp" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
         </div>
-
         <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
           <div class="text-xs font-medium text-slate-400">Seger</div>
           <div id="gap_act_seger" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
           <div id="gap_tgt_seger" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
           <div id="gap_val_seger" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
         </div>
-
         <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 sm:col-span-2 lg:col-span-1">
           <div class="text-xs font-medium text-slate-400">STD Member</div>
           <div id="gap_act_member" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
@@ -225,7 +299,6 @@
         </div>
       </div>
 
-      <!-- RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN -->
       <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
@@ -253,7 +326,6 @@
         </div>
       </div>
 
-      <!-- RINCIAN HASIL PENJUALAN LENGKAP PER KASIR -->
       <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
         <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
           🧾 RINCIAN HASIL PENJUALAN LENGKAP PER KASIR
@@ -273,23 +345,18 @@
               </tr>
             </thead>
             <tbody id="kasirSummaryTbody" class="divide-y divide-slate-700/60">
-              <tr>
-                <td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td>
-              </tr>
+              <tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- EVALUASI & SOLUSI STRATEGIS HARIAN -->
       <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
             <span>💡 Evaluasi &amp; Solusi Strategis Harian</span>
           </h3>
-          <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded">
-            Aktif
-          </span>
+          <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded">Aktif</span>
         </div>
         <p id="evaluasiHarianText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
           Belum ada data shift yang tercatat.
@@ -320,17 +387,10 @@
     };
 
     const MONTH_INDEX = {
-      jan: 0, january: 0,
-      feb: 1, february: 1,
-      mar: 2, march: 2,
-      apr: 3, april: 3,
-      may: 4, mei: 4,
-      jun: 5, june: 5,
-      jul: 6, july: 6,
-      aug: 7, august: 7, agu: 7, agustus: 7,
-      sep: 8, september: 8,
-      oct: 9, october: 9, okt: 9, oktober: 9,
-      nov: 10, november: 10, nop: 10, nopember: 10,
+      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
+      may: 4, mei: 4, jun: 5, june: 5, jul: 6, july: 6,
+      aug: 7, august: 7, agu: 7, agustus: 7, sep: 8, september: 8,
+      oct: 9, october: 9, okt: 9, oktober: 9, nov: 10, november: 10, nop: 10, nopember: 10,
       dec: 11, december: 11, des: 11, desember: 11
     };
 
@@ -338,6 +398,113 @@
       targets: { sg: 10, psm: 60, pwp: 40, seger: 10, member: 70 },
       laporan: []
     };
+    let lastTot = { sg:0, psm:0, pwp:0, seger:0, member:0 };
+
+    // ===== SIMULASI PENAWARAN LANGSUNG (BARU) =====
+    let SIM = [
+      {key:'psm', nama:'PSM',          bobot:20, target:3182, actual:1820, be:70},
+      {key:'sg',  nama:'SERBA GRATIS', bobot:30, target:480,  actual:410,  be:30},
+    ];
+    function fmtN(n){ return Math.round(n).toLocaleString('id-ID'); }
+    function pctN(n){ return (n*100).toFixed(1).replace('.0','') + '%'; }
+    function warnaACV(acv){
+      if(acv < 0.5) return 'background:#fecaca';
+      if(acv < 1)   return 'background:#fed7aa';
+      return 'background:#bbf7d0';
+    }
+    function renderSimulasi(){
+      document.getElementById('simTbody').innerHTML = SIM.map((d,i)=>`
+        <tr class="text-center font-bold">
+          <td class="p-2">${d.nama}</td>
+          <td class="p-1"><input type="number" value="${d.bobot}" class="inp-krem" oninput="SIM[${i}].bobot=+this.value;hitungSimulasi()"></td>
+          <td class="p-1"><input type="number" value="${d.target}" class="inp-krem" oninput="SIM[${i}].target=+this.value;hitungSimulasi()"></td>
+          <td class="p-1"><input type="number" id="simActual-${i}" value="${d.actual}" class="inp-krem" oninput="SIM[${i}].actual=+this.value;document.getElementById('simAuto').checked=false;hitungSimulasi()"></td>
+          <td class="p-2" id="simPerhari-${i}">-</td>
+          <td class="p-2" id="simAcv-${i}">-</td>
+          <td class="p-2" id="simAcvtf-${i}">-</td>
+          <td class="p-2" id="simPoin-${i}">-</td>
+          <td class="p-1"><input type="number" value="${d.be}" class="inp-kuning" oninput="SIM[${i}].be=+this.value;hitungSimulasi()"></td>
+          <td class="p-2" id="simAcvbe-${i}">-</td>
+          <td class="p-2" id="simPoinbe-${i}">-</td>
+        </tr>`).join('');
+      hitungSimulasi();
+    }
+    function hitungSimulasi(){
+      const total = +document.getElementById('hkTotal').value || 0;
+      const jalan = +document.getElementById('hkBerjalan').value || 0;
+      const sisa  = Math.max(total - jalan, 0);
+      const tf    = total ? jalan/total : 0;
+      document.getElementById('hkSisa').textContent = sisa;
+      document.getElementById('tf').textContent = pctN(tf);
+
+      // Actual otomatis dari akumulasi kasir
+      if(document.getElementById('simAuto')?.checked){
+        SIM.forEach((d,i)=>{
+          d.actual = lastTot[d.key] || 0;
+          const inp = document.getElementById('simActual-'+i);
+          if(inp) inp.value = d.actual;
+        });
+      }
+
+      let totalBobot=0, totalPoin=0, totalPoinBE=0, boxes='';
+      SIM.forEach((d,i)=>{
+        const perHari = jalan ? d.actual/jalan : 0;
+        const acv     = d.target ? d.actual/d.target : 0;
+        const acvTF   = tf ? acv/tf : 0;
+        const poin    = d.bobot * acv;
+        const est     = d.actual + (d.be * sisa);
+        const acvBE   = d.target ? est/d.target : 0;
+        const poinBE  = d.bobot * acvBE;
+        const kurang  = Math.max(d.target - d.actual, 0);
+        const harus   = sisa ? Math.ceil(kurang/sisa) : 0;
+        totalBobot+=d.bobot; totalPoin+=poin; totalPoinBE+=poinBE;
+        const set=(id,txt,style)=>{const el=document.getElementById(id); if(el){el.textContent=txt; if(style) el.style.cssText=style;}};
+        set('simPerhari-'+i, fmtN(perHari));
+        set('simAcv-'+i, pctN(acv), warnaACV(acv));
+        set('simAcvtf-'+i, pctN(acvTF), warnaACV(acvTF));
+        set('simPoin-'+i, fmtN(poin));
+        set('simAcvbe-'+i, pctN(acvBE), warnaACV(acvBE));
+        set('simPoinbe-'+i, fmtN(poinBE));
+        boxes += `<div class="inp-biru border-2 border-slate-700 rounded-xl p-3">
+          <p class="font-black text-sm">${d.nama}</p>
+          <p class="text-sm">Kurang <b>${fmtN(kurang)}</b> lagi untuk 100%</p>
+          <p class="text-sm">Harus kejar <b class="text-red-600 text-base">${fmtN(harus)} /hari</b> di sisa ${sisa} hari</p>
+          <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari → hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
+        </div>`;
+      });
+      document.getElementById('simTotalBobot').textContent = totalBobot;
+      document.getElementById('simTotalPoin').textContent = fmtN(totalPoin);
+      document.getElementById('simTotalPoinBE').textContent = fmtN(totalPoinBE);
+      document.getElementById('simTargetBox').innerHTML = boxes;
+      const k=document.getElementById('simKesimpulan');
+      if(totalPoinBE >= totalBobot && totalBobot>0){
+        k.textContent='✅ OKE, GASS MASUK ! Poin BE '+fmtN(totalPoinBE)+' dari bobot '+totalBobot;
+        k.className='mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-green-100 text-green-800';
+      }else{
+        k.textContent='⚠️ BELUM MASUK ! Poin BE baru '+fmtN(totalPoinBE)+' dari bobot '+totalBobot+', naikin Target Baru/Hari nya Bun';
+        k.className='mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-orange-100 text-orange-800';
+      }
+      try{ localStorage.setItem('simPenawaran', JSON.stringify({total,jalan,SIM})); }catch(e){}
+    }
+    async function copySimulasi(){
+      let t=`*SIMULASI PENAWARAN LANGSUNG*\nBranch Banjarmasin - Simpang Martapura\n`;
+      t+=`Hari Kerja: ${document.getElementById('hkBerjalan').value}/${document.getElementById('hkTotal').value} (Sisa ${document.getElementById('hkSisa').textContent} hari, TF ${document.getElementById('tf').textContent})\n--------------------------------\n`;
+      SIM.forEach((d,i)=>{
+        t+=`${d.nama} (Bobot ${d.bobot})\nTarget ${fmtN(d.target)} | Actual ${fmtN(d.actual)} (${document.getElementById('simAcv-'+i).textContent})\n`;
+        t+=`Actual/Hari ${document.getElementById('simPerhari-'+i).textContent} | ACV TF ${document.getElementById('simAcvtf-'+i).textContent} | Poin ${document.getElementById('simPoin-'+i).textContent}\n`;
+        t+=`BE ${fmtN(d.be)}/hari → ACV ${document.getElementById('simAcvbe-'+i).textContent} | Poin BE ${document.getElementById('simPoinbe-'+i).textContent}\n\n`;
+      });
+      t+=`--------------------------------\nTOTAL POIN: ${document.getElementById('simTotalPoin').textContent} → BE: ${document.getElementById('simTotalPoinBE').textContent}\n`;
+      t+=document.getElementById('simKesimpulan').textContent;
+      const st=document.getElementById('simStatus');
+      try{ await navigator.clipboard.writeText(t); }
+      catch(e){
+        const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      st.textContent='✅ Teks simulasi tersalin! Tinggal paste ke WA.'; st.style.color='green';
+    }
+    // ===== END SIMULASI =====
 
     function syncKasirFromNik() {
       const nik = document.getElementById("inp_nik").value;
@@ -349,12 +516,8 @@
       const nik = document.getElementById("inp_nik").value.trim();
       const btnClosing = document.getElementById("btnClosingBulanan");
       if (!btnClosing) return;
-      // CUMA MUNCUL UNTUK 19012226 - ABDURRAHIM
-      if (nik === "19012226") {
-        btnClosing.classList.remove("hidden");
-      } else {
-        btnClosing.classList.add("hidden");
-      }
+      if (nik === "19012226") btnClosing.classList.remove("hidden");
+      else btnClosing.classList.add("hidden");
     }
 
     function setSyncStatus(text, isError = false) {
@@ -372,11 +535,8 @@
         body: JSON.stringify(payload)
       });
       const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error("Respon server bukan JSON valid: " + text.slice(0, 180));
-      }
+      try { return JSON.parse(text); }
+      catch (e) { throw new Error("Respon server bukan JSON valid: " + text.slice(0, 180)); }
     }
 
     async function loadAllData() {
@@ -385,11 +545,7 @@
         const res = await fetch(SCRIPT_URL + "?t=" + Date.now(), { method: "GET" });
         const text = await res.text();
         const data = JSON.parse(text);
-
-        if (data.status === "error") {
-          throw new Error(data.message || "Gagal memuat data.");
-        }
-
+        if (data.status === "error") throw new Error(data.message || "Gagal memuat data.");
         if (data.targets) {
           state.targets = data.targets;
           document.getElementById("target_sg").value = state.targets.sg ?? 0;
@@ -398,7 +554,6 @@
           document.getElementById("target_seger").value = state.targets.seger ?? 0;
           document.getElementById("target_member").value = state.targets.member ?? 0;
         }
-
         state.laporan = Array.isArray(data.laporan) ? data.laporan : [];
         renderAll();
         setSyncStatus("Tersinkron");
@@ -418,18 +573,10 @@
         seger: Number(document.getElementById("target_seger").value) || 0,
         member: Number(document.getElementById("target_member").value) || 0
       };
-
       setSyncStatus("Menyimpan target...");
       try {
-        const result = await postToScript({
-          action: "updateTarget",
-          targets: newTargets
-        });
-
-        if (result.status === "error" || result.success === false) {
-          throw new Error(result.message || "Gagal menyimpan target.");
-        }
-
+        const result = await postToScript({ action: "updateTarget", targets: newTargets });
+        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menyimpan target.");
         state.targets = newTargets;
         renderAll();
         setSyncStatus("Target Tersimpan");
@@ -445,22 +592,15 @@
       e.preventDefault();
       const nik = document.getElementById("inp_nik").value.trim();
       const nama = document.getElementById("inp_nama").value.trim();
-      if (!nik || !nama) {
-        alert("Silakan pilih NIK kasir terlebih dahulu.");
-        return;
-      }
-
+      if (!nik || !nama) { alert("Silakan pilih NIK kasir terlebih dahulu."); return; }
       const btn = document.getElementById("btnSubmitLaporan");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      btn.disabled = true; btn.textContent = "Menyimpan...";
       setSyncStatus("Mengirim laporan...");
-
       const payload = {
         action: "tambahLaporan",
         tanggal: document.getElementById("inp_tanggal").value,
         shift: Number(document.getElementById("inp_shift").value),
-        nik: nik,
-        nama: nama,
+        nik: nik, nama: nama,
         actual: {
           sg: Number(document.getElementById("act_sg").value) || 0,
           psm: Number(document.getElementById("act_psm").value) || 0,
@@ -469,19 +609,14 @@
           member: Number(document.getElementById("act_member").value) || 0
         }
       };
-
       try {
         const result = await postToScript(payload);
-        if (result.status === "error" || result.success === false) {
-          throw new Error(result.message || "Gagal menyimpan laporan.");
-        }
-
+        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menyimpan laporan.");
         document.getElementById("act_sg").value = 0;
         document.getElementById("act_psm").value = 0;
         document.getElementById("act_pwp").value = 0;
         document.getElementById("act_seger").value = 0;
         document.getElementById("act_member").value = 0;
-
         alert(result.message || "Laporan shift berhasil disimpan!");
         await loadAllData();
       } catch (err) {
@@ -489,8 +624,7 @@
         setSyncStatus("Gagal Simpan", true);
         alert("Gagal menyimpan ke Spreadsheet: " + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan Laporan Shift";
+        btn.disabled = false; btn.textContent = "Simpan Laporan Shift";
       }
     }
 
@@ -498,13 +632,8 @@
       if (!confirm(`Hapus data laporan dengan timestamp "${timestamp}"?`)) return;
       setSyncStatus("Menghapus data...");
       try {
-        const result = await postToScript({
-          action: "hapusLaporan",
-          timestamp: timestamp
-        });
-        if (result.status === "error" || result.success === false) {
-          throw new Error(result.message || "Gagal menghapus data.");
-        }
+        const result = await postToScript({ action: "hapusLaporan", timestamp: timestamp });
+        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menghapus data.");
         alert(result.message || "Laporan berhasil dihapus.");
         await loadAllData();
       } catch (err) {
@@ -515,7 +644,6 @@
     }
 
     async function prosesClosingBulanan() {
-      // Pengaman tambahan: cuma 19012226 yang boleh closing
       const nikAktif = document.getElementById("inp_nik").value.trim();
       if (nikAktif !== "19012226") {
         alert("Maaf, closing bulanan hanya bisa dilakukan oleh ABDURRAHIM (19012226).");
@@ -525,9 +653,7 @@
       setSyncStatus("Memproses closing...");
       try {
         const result = await postToScript({ action: "prosesClosing" });
-        if (result.status === "error" || result.success === false) {
-          throw new Error(result.message || "Gagal memproses closing.");
-        }
+        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal memproses closing.");
         alert(result.message || "Closing bulanan berhasil diproses!");
         await loadAllData();
       } catch (err) {
@@ -544,35 +670,19 @@
       }
       const s = String(rawVal).trim();
       if (!s) return null;
-
-      // 1. YYYY-MM-DD atau YYYY/MM/DD
       const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (isoMatch) {
-        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-      }
-
-      // 2. DD/MM/YYYY atau DD-MM-YYYY
+      if (isoMatch) return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
       const dmyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (dmyMatch) {
-        return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
-      }
-
-      // 3. Format seperti "Tue Dec 02" atau "Wed Dec 02 2026"
+      if (dmyMatch) return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
       const dayMonMatch = s.match(/^(?:[a-zA-Z]+\s+)?([a-zA-Z]+)\s+(\d{1,2})(?:\s+(\d{4}))?/);
       if (dayMonMatch) {
         const mIdx = MONTH_INDEX[dayMonMatch[1].toLowerCase()];
         const day = Number(dayMonMatch[2]);
         const yr = dayMonMatch[3] ? Number(dayMonMatch[3]) : fallbackYear;
-        if (mIdx !== undefined && !Number.isNaN(day)) {
-          return new Date(yr, mIdx, day);
-        }
+        if (mIdx !== undefined && !Number.isNaN(day)) return new Date(yr, mIdx, day);
       }
-
-      // 4. Fallback native Date parse
       const parsed = new Date(s);
-      if (!Number.isNaN(parsed.getTime())) {
-        return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-      }
+      if (!Number.isNaN(parsed.getTime())) return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
       return null;
     }
 
@@ -581,16 +691,10 @@
       const dateB = parseDateValue(b.tanggal);
       const timeA = dateA ? dateA.getTime() : 0;
       const timeB = dateB ? dateB.getTime() : 0;
-
-      // Tanggal paling baru di atas
       if (timeB !== timeA) return timeB - timeA;
-
-      // Jika tanggal sama, shift lebih besar di atas
       const shiftA = Number(a.shift) || 0;
       const shiftB = Number(b.shift) || 0;
       if (shiftB !== shiftA) return shiftB - shiftA;
-
-      // Jika masih sama, timestamp terbaru di atas
       const tsA = Date.parse(String(a.timestamp || "")) || 0;
       const tsB = Date.parse(String(b.timestamp || "")) || 0;
       return tsB - tsA;
@@ -606,9 +710,7 @@
           }
         }
         const num = Number(str.replace(",", "."));
-        if (!Number.isNaN(num)) {
-          return (num > 0 && num <= 1 ? Math.round(num * 100) : Math.round(num)) + "%";
-        }
+        if (!Number.isNaN(num)) return (num > 0 && num <= 1 ? Math.round(num * 100) : Math.round(num)) + "%";
       }
       if (tgt > 0) return Math.round((act / tgt) * 100) + "%";
       return "0%";
@@ -665,28 +767,18 @@
         const pwp = Number(row.pwp?.actual) || 0;
         const seger = Number(row.seger?.actual) || 0;
         const member = Number(row.member?.actual) || 0;
+        tot.sg += sg; tot.psm += psm; tot.pwp += pwp; tot.seger += seger; tot.member += member;
 
-        tot.sg += sg;
-        tot.psm += psm;
-        tot.pwp += pwp;
-        tot.seger += seger;
-        tot.member += member;
-
-        const tglStr = String(row.tanggal || "").trim();
-        const day = extractDayOfMonth(tglStr);
+        const day = extractDayOfMonth(String(row.tanggal || "").trim());
         if (day !== null) {
           if (day <= 7) psmPeriod.p1 += psm;
           else if (day <= 15) psmPeriod.p2 += psm;
           else if (day <= 23) psmPeriod.p3 += psm;
           else psmPeriod.p4 += psm;
-        } else {
-          psmPeriod.p1 += psm;
-        }
+        } else psmPeriod.p1 += psm;
 
         const namaKasir = String(row.nama || "TANPA NAMA").trim() || "TANPA NAMA";
-        if (!kasirMap[namaKasir]) {
-          kasirMap[namaKasir] = { nama: namaKasir, shifts: 0, sg: 0, psm: 0, pwp: 0, seger: 0, member: 0, total: 0 };
-        }
+        if (!kasirMap[namaKasir]) kasirMap[namaKasir] = { nama: namaKasir, shifts: 0, sg: 0, psm: 0, pwp: 0, seger: 0, member: 0, total: 0 };
         kasirMap[namaKasir].shifts += 1;
         kasirMap[namaKasir].sg += sg;
         kasirMap[namaKasir].psm += psm;
@@ -695,6 +787,10 @@
         kasirMap[namaKasir].member += member;
         kasirMap[namaKasir].total += (sg + psm + pwp + seger + member);
       });
+
+      // BARU: kirim total akumulasi ke Simulasi Penawaran Langsung
+      lastTot = tot;
+      hitungSimulasi();
 
       const inpTgl = document.getElementById("inp_tanggal").value;
       const hariKe = inpTgl ? Number(inpTgl.split("-")[2]) || new Date().getDate() : new Date().getDate();
@@ -741,8 +837,7 @@
               <td class="py-2.5 px-3 text-right text-sky-300 font-semibold">${k.seger}</td>
               <td class="py-2.5 px-3 text-right text-emerald-300 font-semibold">${k.member}</td>
               <td class="py-2.5 px-3 text-right text-white font-extrabold">${k.total}</td>
-            </tr>
-          `;
+            </tr>`;
         }).join("");
       }
 
@@ -753,16 +848,11 @@
       } else {
         const topKasir = kasirList[0]?.nama || "-";
         const allReached =
-          tot.sg >= tgtSdIni.sg &&
-          tot.psm >= tgtSdIni.psm &&
-          tot.pwp >= tgtSdIni.pwp &&
-          tot.seger >= tgtSdIni.seger &&
-          tot.member >= tgtSdIni.member;
-
+          tot.sg >= tgtSdIni.sg && tot.psm >= tgtSdIni.psm && tot.pwp >= tgtSdIni.pwp &&
+          tot.seger >= tgtSdIni.seger && tot.member >= tgtSdIni.member;
         const statusKalimat = allReached
           ? `<span class="text-emerald-400 font-semibold">Seluruh kategori telah mencapai target akumulasi hingga hari ke-${hariKe}!</span>`
           : `<span class="text-amber-300 font-semibold">Masih terdapat kategori dengan GAP minus yang perlu dikejar hingga hari ke-${hariKe}.</span>`;
-
         evalEl.innerHTML = `Total shift yang telah tercatat adalah <span class="font-bold text-white">${totalShift} shift</span> dengan kontributor penjualan terbanyak dipegang oleh <span class="font-bold text-white">${escapeHtml(topKasir)}</span>. ${statusKalimat}`;
       }
 
@@ -788,25 +878,30 @@
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.seger)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.member)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">
-            <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp || ""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">
-              Hapus
-            </button>
+            <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp || ""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">Hapus</button>
           </td>
-        </tr>
-      `).join("");
+        </tr>`).join("");
     }
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById("inp_tanggal").value = today;
+      // Load setting simulasi terakhir
+      try{
+        const saved=JSON.parse(localStorage.getItem('simPenawaran'));
+        if(saved){
+          document.getElementById('hkTotal').value=saved.total;
+          document.getElementById('hkBerjalan').value=saved.jalan;
+          if(Array.isArray(saved.SIM)) SIM=saved.SIM;
+        }
+      }catch(e){}
+      renderSimulasi();
       updateClosingVisibility();
       loadAllData();
     });
