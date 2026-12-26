@@ -6,7 +6,7 @@
   <title>Monitoring Kasir — SMRP Martapura</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .inp-krem{background:#fef3c7}
+    .inp-krem{background:#fed7aa}
     .inp-kuning{background:#fef08a}
     .inp-biru{background:#dbeafe}
     .sim-table th,.sim-table td{border:1.5px solid #334155 !important}
@@ -24,9 +24,7 @@
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
         <span id="syncStatus" class="bg-red-800/80 px-3 py-1 rounded-full">Siap</span>
-        <button onclick="loadAllData()" class="bg-white text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition">
-          Refresh Data
-        </button>
+        <button onclick="loadAllData()" class="bg-white text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition">Refresh Data</button>
       </div>
     </div>
   </header>
@@ -40,31 +38,19 @@
           <h2 class="text-base font-bold text-slate-800">Target Tetap Program (Sheet: Target_Aktif)</h2>
           <p class="text-xs text-slate-500">Target per shift/periode acuan perhitungan % Acv, akumulasi target s.d. hari ini, dan GAP</p>
         </div>
-        <button onclick="saveTargets()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-          Simpan Target Tetap
-        </button>
+        <button onclick="saveTargets()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">Simpan Target Tetap</button>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Serba Gratis (SG)</label>
-          <input id="target_sg" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">PSM</label>
-          <input id="target_psm" type="number" min="0" value="60" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">PWP</label>
-          <input id="target_pwp" type="number" min="0" value="40" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Seger</label>
-          <input id="target_seger" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">STD Member</label>
-          <input id="target_member" type="number" min="0" value="70" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Serba Gratis (SG)</label>
+          <input id="target_sg" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">PSM</label>
+          <input id="target_psm" type="number" min="0" value="60" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">PWP</label>
+          <input id="target_pwp" type="number" min="0" value="40" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Seger</label>
+          <input id="target_seger" type="number" min="0" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+        <div><label class="block text-xs font-semibold text-slate-600 mb-1">STD Member</label>
+          <input id="target_member" type="number" min="0" value="70" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
       </div>
     </section>
 
@@ -72,22 +58,15 @@
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <h2 class="text-base font-bold text-slate-800 mb-1">Input Laporan Shift Kasir</h2>
       <p class="text-xs text-slate-500 mb-4">Pilih NIK kasir — nama otomatis terisi dan data dikirim ke tab <span class="font-semibold">Laporan</span></p>
-
       <form id="laporanForm" onsubmit="submitLaporan(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-            <input id="inp_tanggal" type="date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Shift</label>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+            <input id="inp_tanggal" type="date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Shift</label>
             <select id="inp_shift" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
-              <option value="1">Shift 1</option>
-              <option value="2">Shift 2</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih NIK Kasir</label>
+              <option value="1">Shift 1</option><option value="2">Shift 2</option>
+            </select></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pilih NIK Kasir</label>
             <select id="inp_nik" onchange="syncKasirFromNik()" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-500">
               <option value="">-- Pilih NIK --</option>
               <option value="19012226">19012226 — ABDURRAHIM</option>
@@ -96,98 +75,67 @@
               <option value="26012274">26012274 — DEWI SINTA</option>
               <option value="26014513">26014513 — MUDZALIFAH</option>
               <option value="26014456">26014456 — SHOLAHUDIN</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kasir (Otomatis)</label>
-            <input id="inp_nama" type="text" readonly required placeholder="Terisi otomatis dari NIK" class="w-full border border-slate-200 bg-slate-100 text-slate-700 font-semibold rounded-lg px-3 py-2 text-sm focus:outline-none" />
-          </div>
+            </select></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kasir (Otomatis)</label>
+            <input id="inp_nama" type="text" readonly required placeholder="Terisi otomatis dari NIK" class="w-full border border-slate-200 bg-slate-100 text-slate-700 font-semibold rounded-lg px-3 py-2 text-sm focus:outline-none" /></div>
         </div>
-
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual SG</label>
-            <input id="act_sg" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual PSM</label>
-            <input id="act_psm" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual PWP</label>
-            <input id="act_pwp" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual Seger</label>
-            <input id="act_seger" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Actual Member</label>
-            <input id="act_member" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Actual SG</label>
+            <input id="act_sg" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Actual PSM</label>
+            <input id="act_psm" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Actual PWP</label>
+            <input id="act_pwp" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Actual Seger</label>
+            <input id="act_seger" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Actual Member</label>
+            <input id="act_member" type="number" min="0" value="0" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" /></div>
         </div>
-
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <button type="submit" id="btnSubmitLaporan" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
-            Simpan Laporan Shift
-          </button>
-
-          <button type="button" id="btnClosingBulanan" onclick="prosesClosingBulanan()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-            Proses Closing Bulanan (Sheet)
-          </button>
+          <button type="submit" id="btnSubmitLaporan" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">Simpan Laporan Shift</button>
+          <button type="button" id="btnClosingBulanan" onclick="prosesClosingBulanan()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">Proses Closing Bulanan (Sheet)</button>
         </div>
       </form>
     </section>
 
-    <!-- 3. DATA LAPORAN SHIFT (DI TENGAH) -->
+    <!-- 3. DATA LAPORAN SHIFT -->
     <section class="bg-white text-slate-800 rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-slate-800">Detail Transaksi Laporan Shift (Tab: Laporan)</h2>
           <p id="subHeaderInfo" class="text-xs text-slate-500">Data tersinkronisasi dari Google Spreadsheet • Diperbarui: -</p>
         </div>
-        <div>
-          <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
-        </div>
+        <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-xs border-collapse border border-slate-200">
-          <thead class="bg-slate-800 text-white">
-            <tr>
-              <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
-              <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
-              <th class="border border-slate-700 px-2 py-2 text-center">Aksi</th>
-            </tr>
-          </thead>
+          <thead class="bg-slate-800 text-white"><tr>
+            <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">Shift</th>
+            <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
+            <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">SG (Act/Tgt/%)</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">PSM (Act/Tgt/%)</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">PWP (Act/Tgt/%)</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">Seger (Act/Tgt/%)</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">Member (Act/Tgt/%)</th>
+            <th class="border border-slate-700 px-2 py-2 text-center">Aksi</th>
+          </tr></thead>
           <tbody id="laporanTbody" class="divide-y divide-slate-200">
-            <tr>
-              <td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td>
-            </tr>
+            <tr><td colspan="10" class="text-center py-6 text-slate-400">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 3B. SIMULASI PENAWARAN LANGSUNG (BARU) -->
+    <!-- 3B. SIMULASI PENAWARAN LANGSUNG -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
-      <h2 class="text-base sm:text-lg font-black">SIMULASI <span class="text-red-600">PENAWARAN LANGSUNG</span></h2>
-      <p class="text-xs font-bold mb-1">BRANCH BANJARMASIN • Actual otomatis dari akumulasi kasir di atas</p>
-      <p class="text-xs text-slate-500 mb-4">Kalau Actual mau diganti manual dari IKT Online juga bisa, tinggal ketik di kolom Actual. Centang "Otomatis" biar balik ngikutin data kasir.</p>
-
-      <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
-        <div class="flex flex-wrap gap-2">
-          <button onclick="copySimulasi()" class="bg-sky-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">📋 Salin Teks</button>
-          <label class="flex items-center gap-2 text-sm font-bold bg-slate-100 px-3 py-2.5 rounded-xl">
-            <input id="simAuto" type="checkbox" checked onchange="hitungSimulasi()" class="w-4 h-4"> Actual Otomatis dari Kasir
-          </label>
+      <div class="flex flex-wrap justify-between items-start gap-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black">SIMULASI <span class="text-red-600">PENAWARAN LANGSUNG</span></h2>
+          <p class="text-sm font-black">BRANCH BANJARMASIN</p>
+          <button onclick="copySimulasi()" class="mt-3 bg-sky-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">📋 Salin Teks</button>
+          <div id="simStatus" class="text-sm font-bold mt-2"></div>
         </div>
         <table class="sim-table text-sm w-full sm:w-[340px] border-collapse">
           <tr><td class="p-2 font-bold">Hari Kerja Total</td>
@@ -200,9 +148,8 @@
               <td class="p-2 text-center font-black" id="tf">80.6%</td></tr>
         </table>
       </div>
-      <div id="simStatus" class="text-sm font-bold mb-2"></div>
 
-      <div class="overflow-x-auto border-2 border-slate-700 rounded-xl">
+      <div class="overflow-x-auto border-2 border-slate-700 rounded-xl mt-4">
       <table class="sim-table w-full text-[13px] min-w-[980px] border-collapse">
         <thead>
           <tr class="text-white text-center">
@@ -226,20 +173,20 @@
         </thead>
         <tbody id="simTbody"></tbody>
         <tfoot>
-          <tr class="bg-amber-800 text-white font-black text-center">
+          <tr class="text-white font-black text-center" style="background:#7c2d12">
             <td class="p-2">TOTAL</td>
-            <td class="p-2" id="simTotalBobot">50</td>
+            <td class="p-2" id="simTotalBobot">100</td>
             <td colspan="5" class="p-2"></td>
-            <td class="p-2 bg-amber-200 text-slate-900" id="simTotalPoin">0</td>
+            <td class="p-2 text-slate-900" style="background:#fecaca" id="simTotalPoin">82</td>
             <td class="p-2"></td><td class="p-2"></td>
-            <td class="p-2 bg-green-200 text-slate-900" id="simTotalPoinBE">0</td>
+            <td class="p-2 text-slate-900" style="background:#bbf7d0" id="simTotalPoinBE">101</td>
           </tr>
         </tfoot>
       </table>
       </div>
 
       <div id="simKesimpulan" class="mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-green-50">-</div>
-      <div class="grid sm:grid-cols-2 gap-3 mt-4" id="simTargetBox"></div>
+      <div class="grid sm:grid-cols-3 gap-3 mt-4" id="simTargetBox"></div>
 
       <div class="mt-5 text-sm space-y-1">
         <p class="font-black underline">Keterangan:</p>
@@ -249,101 +196,47 @@
       </div>
     </section>
 
-    <!-- 4. ANALISIS AKUMULASI, GAP, PSM MINGGUAN & KASIR (DI PALING BAWAH) -->
+    <!-- 4. ANALISIS -->
     <section class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-4 sm:p-6 space-y-6">
-
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
-            <span>📊 Analisis Akumulasi Aktual, GAP &amp; Rincian PSM per Periode</span>
-          </h2>
+          <h2 class="text-base sm:text-xl font-bold text-white">📊 Analisis Akumulasi Aktual, GAP &amp; Rincian PSM per Periode</h2>
           <p class="text-xs text-slate-400 mt-0.5">AKUMULASI TOTAL AKTUAL VS TARGET S.D. HARI INI (2 SHIFT/HARI)</p>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="badgeHariBulan" class="bg-indigo-600/90 text-white text-xs font-bold px-3 py-1 rounded-md">
-            Hari Ke-1 (Bulan Ini)
-          </span>
-        </div>
+        <span id="badgeHariBulan" class="bg-indigo-600/90 text-white text-xs font-bold px-3 py-1 rounded-md">Hari Ke-1 (Bulan Ini)</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-center">
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
-          <div class="text-xs font-medium text-slate-400">Serba Gratis</div>
-          <div id="gap_act_sg" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
-          <div id="gap_tgt_sg" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
-          <div id="gap_val_sg" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
-        </div>
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
-          <div class="text-xs font-medium text-slate-400">PSM (Total Aktif)</div>
-          <div id="gap_act_psm" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
-          <div id="gap_tgt_psm" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
-          <div id="gap_val_psm" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
-        </div>
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
-          <div class="text-xs font-medium text-slate-400">PWP</div>
-          <div id="gap_act_pwp" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
-          <div id="gap_tgt_pwp" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
-          <div id="gap_val_pwp" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
-        </div>
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4">
-          <div class="text-xs font-medium text-slate-400">Seger</div>
-          <div id="gap_act_seger" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
-          <div id="gap_tgt_seger" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
-          <div id="gap_val_seger" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
-        </div>
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 sm:col-span-2 lg:col-span-1">
-          <div class="text-xs font-medium text-slate-400">STD Member</div>
-          <div id="gap_act_member" class="text-2xl font-extrabold text-sky-400 mt-1">0</div>
-          <div id="gap_tgt_member" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div>
-          <div id="gap_val_member" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div>
-        </div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4"><div class="text-xs text-slate-400">Serba Gratis</div><div id="gap_act_sg" class="text-2xl font-extrabold text-sky-400 mt-1">0</div><div id="gap_tgt_sg" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div><div id="gap_val_sg" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div></div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4"><div class="text-xs text-slate-400">PSM (Total Aktif)</div><div id="gap_act_psm" class="text-2xl font-extrabold text-sky-400 mt-1">0</div><div id="gap_tgt_psm" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div><div id="gap_val_psm" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div></div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4"><div class="text-xs text-slate-400">PWP</div><div id="gap_act_pwp" class="text-2xl font-extrabold text-amber-400 mt-1">0</div><div id="gap_tgt_pwp" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div><div id="gap_val_pwp" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div></div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4"><div class="text-xs text-slate-400">Seger</div><div id="gap_act_seger" class="text-2xl font-extrabold text-sky-400 mt-1">0</div><div id="gap_tgt_seger" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div><div id="gap_val_seger" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div></div>
+        <div class="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 sm:col-span-2 lg:col-span-1"><div class="text-xs text-slate-400">STD Member</div><div id="gap_act_member" class="text-2xl font-extrabold text-sky-400 mt-1">0</div><div id="gap_tgt_member" class="text-[11px] text-slate-400 mt-1">Target s.d. Ini: 0</div><div id="gap_val_member" class="text-xs font-bold mt-1 text-emerald-400">GAP: +0 (Tercapai)</div></div>
       </div>
 
       <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
-            🗓️ RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN
-          </h3>
+          <h3 class="text-xs sm:text-sm font-bold text-slate-200 uppercase">🗓️ RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN</h3>
           <span class="text-[11px] text-slate-400">Update otomatis per minggu (Tgl 1–7, 8–15, 16–23, 24–Akhir)</span>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
-          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
-            <div class="text-[11px] text-slate-400">Periode 1 (Tgl 1 - 7)</div>
-            <div id="psm_p1" class="text-xl font-bold text-white mt-1">0</div>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
-            <div class="text-[11px] text-slate-400">Periode 2 (Tgl 8 - 15)</div>
-            <div id="psm_p2" class="text-xl font-bold text-white mt-1">0</div>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
-            <div class="text-[11px] text-slate-400">Periode 3 (Tgl 16 - 23)</div>
-            <div id="psm_p3" class="text-xl font-bold text-white mt-1">0</div>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3">
-            <div class="text-[11px] text-slate-400">Periode 4 (Tgl 24 - Akhir)</div>
-            <div id="psm_p4" class="text-xl font-bold text-white mt-1">0</div>
-          </div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3"><div class="text-[11px] text-slate-400">Periode 1 (Tgl 1 - 7)</div><div id="psm_p1" class="text-xl font-bold text-white mt-1">0</div></div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3"><div class="text-[11px] text-slate-400">Periode 2 (Tgl 8 - 15)</div><div id="psm_p2" class="text-xl font-bold text-white mt-1">0</div></div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3"><div class="text-[11px] text-slate-400">Periode 3 (Tgl 16 - 23)</div><div id="psm_p3" class="text-xl font-bold text-white mt-1">0</div></div>
+          <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3"><div class="text-[11px] text-slate-400">Periode 4 (Tgl 24 - Akhir)</div><div id="psm_p4" class="text-xl font-bold text-white mt-1">0</div></div>
         </div>
       </div>
 
       <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
-        <h3 class="text-xs sm:text-sm font-bold tracking-wide text-slate-200 uppercase">
-          🧾 RINCIAN HASIL PENJUALAN LENGKAP PER KASIR
-        </h3>
+        <h3 class="text-xs sm:text-sm font-bold text-slate-200 uppercase">🧾 RINCIAN HASIL PENJUALAN LENGKAP PER KASIR</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-700 text-slate-400">
-                <th class="py-2.5 px-3">Nama Kasir</th>
-                <th class="py-2.5 px-3 text-center">Shift Diproses</th>
-                <th class="py-2.5 px-3 text-right">Serba Gratis</th>
-                <th class="py-2.5 px-3 text-right">PSM</th>
-                <th class="py-2.5 px-3 text-right">PWP</th>
-                <th class="py-2.5 px-3 text-right">Seger</th>
-                <th class="py-2.5 px-3 text-right">Member</th>
-                <th class="py-2.5 px-3 text-right text-white font-bold">Total Item</th>
-              </tr>
-            </thead>
+            <thead><tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-2.5 px-3">Nama Kasir</th><th class="py-2.5 px-3 text-center">Shift Diproses</th>
+              <th class="py-2.5 px-3 text-right">Serba Gratis</th><th class="py-2.5 px-3 text-right">PSM</th>
+              <th class="py-2.5 px-3 text-right">PWP</th><th class="py-2.5 px-3 text-right">Seger</th>
+              <th class="py-2.5 px-3 text-right">Member</th><th class="py-2.5 px-3 text-right text-white font-bold">Total Item</th>
+            </tr></thead>
             <tbody id="kasirSummaryTbody" class="divide-y divide-slate-700/60">
               <tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td></tr>
             </tbody>
@@ -353,16 +246,12 @@
 
       <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
-            <span>💡 Evaluasi &amp; Solusi Strategis Harian</span>
-          </h3>
+          <h3 class="text-sm font-bold text-amber-300">💡 Evaluasi &amp; Solusi Strategis Harian</h3>
           <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded">Aktif</span>
         </div>
-        <p id="evaluasiHarianText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          Belum ada data shift yang tercatat.
-        </p>
+        <p id="evaluasiHarianText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">Belum ada data shift yang tercatat.</p>
         <div class="pt-2 border-t border-slate-700/70 space-y-1.5 text-xs">
-          <div class="font-bold text-sky-300 uppercase tracking-wide">🛠️ REKOMENDASI TINDAKAN OPERASIONAL:</div>
+          <div class="font-bold text-sky-300 uppercase">🛠️ REKOMENDASI TINDAKAN OPERASIONAL:</div>
           <ul class="space-y-1 text-slate-300 list-disc list-inside">
             <li><span class="font-semibold text-white">Kejar Kekurangan GAP:</span> Fokuskan penawaran kasir pada kategori yang masih memiliki GAP minus (kekurangan) agar kembali ke jalur target bulanan.</li>
             <li><span class="font-semibold text-white">Evaluasi PSM Mingguan:</span> Pantau pencapaian pada Periode 1 hingga 4 agar perolehan mingguan selalu terpantau.</li>
@@ -370,43 +259,28 @@
           </ul>
         </div>
       </div>
-
     </section>
   </main>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDYt17HbhntFbpuaugccFTG-fg5q1-mTYYL-xzyrm11C4aZe3f7n_0T8r5m6k0b3wW2w/exec";
-
     const KASIR_MAP = {
-      "19012226": "ABDURRAHIM",
-      "21063610": "DINI AMELIA",
-      "22069357": "ANSHOR H",
-      "26012274": "DEWI SINTA",
-      "26014513": "MUDZALIFAH",
-      "26014456": "SHOLAHUDIN"
+      "19012226":"ABDURRAHIM","21063610":"DINI AMELIA","22069357":"ANSHOR H",
+      "26012274":"DEWI SINTA","26014513":"MUDZALIFAH","26014456":"SHOLAHUDIN"
     };
+    const MONTH_INDEX = {jan:0,january:0,feb:1,february:1,mar:2,march:2,apr:3,april:3,may:4,mei:4,jun:5,june:5,jul:6,july:6,aug:7,august:7,agu:7,agustus:7,sep:8,september:8,oct:9,october:9,okt:9,oktober:9,nov:10,november:10,nop:10,nopember:10,dec:11,december:11,des:11,desember:11};
+    let state = { targets:{sg:10,psm:60,pwp:40,seger:10,member:70}, laporan:[] };
 
-    const MONTH_INDEX = {
-      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
-      may: 4, mei: 4, jun: 5, june: 5, jul: 6, july: 6,
-      aug: 7, august: 7, agu: 7, agustus: 7, sep: 8, september: 8,
-      oct: 9, october: 9, okt: 9, oktober: 9, nov: 10, november: 10, nop: 10, nopember: 10,
-      dec: 11, december: 11, des: 11, desember: 11
-    };
-
-    let state = {
-      targets: { sg: 10, psm: 60, pwp: 40, seger: 10, member: 70 },
-      laporan: []
-    };
-    let lastTot = { sg:0, psm:0, pwp:0, seger:0, member:0 };
-
-    // ===== SIMULASI PENAWARAN LANGSUNG (BARU) =====
+    // ===== SIMULASI PENAWARAN LANGSUNG =====
+    // Pengisian HANYA kolom orange (Target, Actual, Hari Kerja) dan kuning (Target Baru/Hari)
     let SIM = [
-      {key:'psm', nama:'PSM',          bobot:20, target:3182, actual:1820, be:70},
-      {key:'sg',  nama:'SERBA GRATIS', bobot:30, target:480,  actual:410,  be:30},
+      {nama:'APC VS TARGET', bobot:25, target:40388, actual:45778, be:null},
+      {nama:'PWP',           bobot:25, target:753,   actual:514,   be:25},
+      {nama:'PSM',           bobot:20, target:3182,  actual:1820,  be:70},
+      {nama:'SERBA GRATIS',  bobot:30, target:480,   actual:410,   be:30},
     ];
     function fmtN(n){ return Math.round(n).toLocaleString('id-ID'); }
-    function pctN(n){ return (n*100).toFixed(1).replace('.0','') + '%'; }
+    function pctN(n){ return Math.round(n*100) + '%'; }
     function warnaACV(acv){
       if(acv < 0.5) return 'background:#fecaca';
       if(acv < 1)   return 'background:#fed7aa';
@@ -416,14 +290,14 @@
       document.getElementById('simTbody').innerHTML = SIM.map((d,i)=>`
         <tr class="text-center font-bold">
           <td class="p-2">${d.nama}</td>
-          <td class="p-1"><input type="number" value="${d.bobot}" class="inp-krem" oninput="SIM[${i}].bobot=+this.value;hitungSimulasi()"></td>
+          <td class="p-2">${d.bobot}</td>
           <td class="p-1"><input type="number" value="${d.target}" class="inp-krem" oninput="SIM[${i}].target=+this.value;hitungSimulasi()"></td>
-          <td class="p-1"><input type="number" id="simActual-${i}" value="${d.actual}" class="inp-krem" oninput="SIM[${i}].actual=+this.value;document.getElementById('simAuto').checked=false;hitungSimulasi()"></td>
+          <td class="p-1"><input type="number" value="${d.actual}" class="inp-krem" oninput="SIM[${i}].actual=+this.value;hitungSimulasi()"></td>
           <td class="p-2" id="simPerhari-${i}">-</td>
           <td class="p-2" id="simAcv-${i}">-</td>
           <td class="p-2" id="simAcvtf-${i}">-</td>
           <td class="p-2" id="simPoin-${i}">-</td>
-          <td class="p-1"><input type="number" value="${d.be}" class="inp-kuning" oninput="SIM[${i}].be=+this.value;hitungSimulasi()"></td>
+          <td class="p-1">${d.be===null ? '' : `<input type="number" value="${d.be}" class="inp-kuning" oninput="SIM[${i}].be=+this.value;hitungSimulasi()">`}</td>
           <td class="p-2" id="simAcvbe-${i}">-</td>
           <td class="p-2" id="simPoinbe-${i}">-</td>
         </tr>`).join('');
@@ -435,64 +309,57 @@
       const sisa  = Math.max(total - jalan, 0);
       const tf    = total ? jalan/total : 0;
       document.getElementById('hkSisa').textContent = sisa;
-      document.getElementById('tf').textContent = pctN(tf);
-
-      // Actual otomatis dari akumulasi kasir
-      if(document.getElementById('simAuto')?.checked){
-        SIM.forEach((d,i)=>{
-          d.actual = lastTot[d.key] || 0;
-          const inp = document.getElementById('simActual-'+i);
-          if(inp) inp.value = d.actual;
-        });
-      }
-
+      document.getElementById('tf').textContent = (tf*100).toFixed(1) + '%';
       let totalBobot=0, totalPoin=0, totalPoinBE=0, boxes='';
       SIM.forEach((d,i)=>{
-        const perHari = jalan ? d.actual/jalan : 0;
+        const isAPC   = d.be === null;
+        const perHari = isAPC ? null : (jalan ? d.actual/jalan : 0);
         const acv     = d.target ? d.actual/d.target : 0;
-        const acvTF   = tf ? acv/tf : 0;
+        const acvTF   = isAPC ? null : (tf ? acv/tf : 0);
         const poin    = d.bobot * acv;
-        const est     = d.actual + (d.be * sisa);
+        const est     = isAPC ? d.actual : d.actual + (d.be * sisa);
         const acvBE   = d.target ? est/d.target : 0;
         const poinBE  = d.bobot * acvBE;
-        const kurang  = Math.max(d.target - d.actual, 0);
-        const harus   = sisa ? Math.ceil(kurang/sisa) : 0;
         totalBobot+=d.bobot; totalPoin+=poin; totalPoinBE+=poinBE;
-        const set=(id,txt,style)=>{const el=document.getElementById(id); if(el){el.textContent=txt; if(style) el.style.cssText=style;}};
-        set('simPerhari-'+i, fmtN(perHari));
+        const set=(id,txt,style)=>{const el=document.getElementById(id); if(el){el.textContent=txt; el.style.cssText=style||'';}};
+        set('simPerhari-'+i, isAPC ? '' : fmtN(perHari), isAPC ? 'background:#fecaca' : '');
         set('simAcv-'+i, pctN(acv), warnaACV(acv));
-        set('simAcvtf-'+i, pctN(acvTF), warnaACV(acvTF));
+        set('simAcvtf-'+i, isAPC ? '' : (acvTF*100).toFixed(1)+'%', isAPC ? '' : warnaACV(acvTF));
         set('simPoin-'+i, fmtN(poin));
         set('simAcvbe-'+i, pctN(acvBE), warnaACV(acvBE));
         set('simPoinbe-'+i, fmtN(poinBE));
-        boxes += `<div class="inp-biru border-2 border-slate-700 rounded-xl p-3">
-          <p class="font-black text-sm">${d.nama}</p>
-          <p class="text-sm">Kurang <b>${fmtN(kurang)}</b> lagi untuk 100%</p>
-          <p class="text-sm">Harus kejar <b class="text-red-600 text-base">${fmtN(harus)} /hari</b> di sisa ${sisa} hari</p>
-          <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari → hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
-        </div>`;
+        if(!isAPC){
+          const kurang = Math.max(d.target - d.actual, 0);
+          const harus  = sisa ? Math.ceil(kurang/sisa) : 0;
+          boxes += `<div class="inp-biru border-2 border-slate-700 rounded-xl p-3">
+            <p class="font-black text-sm">${d.nama}</p>
+            <p class="text-sm">Kurang <b>${fmtN(kurang)}</b> lagi untuk 100%</p>
+            <p class="text-sm">Harus kejar <b class="text-red-600 text-base">${fmtN(harus)} /hari</b> di sisa ${sisa} hari</p>
+            <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari → hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
+          </div>`;
+        }
       });
       document.getElementById('simTotalBobot').textContent = totalBobot;
       document.getElementById('simTotalPoin').textContent = fmtN(totalPoin);
       document.getElementById('simTotalPoinBE').textContent = fmtN(totalPoinBE);
       document.getElementById('simTargetBox').innerHTML = boxes;
       const k=document.getElementById('simKesimpulan');
-      if(totalPoinBE >= totalBobot && totalBobot>0){
-        k.textContent='✅ OKE, GASS MASUK ! Poin BE '+fmtN(totalPoinBE)+' dari bobot '+totalBobot;
+      if(totalPoinBE >= 100){
+        k.textContent='✅ OKE, GASS MASUK !';
         k.className='mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-green-100 text-green-800';
       }else{
-        k.textContent='⚠️ BELUM MASUK ! Poin BE baru '+fmtN(totalPoinBE)+' dari bobot '+totalBobot+', naikin Target Baru/Hari nya Bun';
+        k.textContent='⚠️ BELUM MASUK ! Poin BE baru '+fmtN(totalPoinBE)+', naikin Target Baru/Hari nya Bun';
         k.className='mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-orange-100 text-orange-800';
       }
-      try{ localStorage.setItem('simPenawaran', JSON.stringify({total,jalan,SIM})); }catch(e){}
+      try{ localStorage.setItem('simPenawaran2', JSON.stringify({total,jalan,SIM})); }catch(e){}
     }
     async function copySimulasi(){
       let t=`*SIMULASI PENAWARAN LANGSUNG*\nBranch Banjarmasin - Simpang Martapura\n`;
       t+=`Hari Kerja: ${document.getElementById('hkBerjalan').value}/${document.getElementById('hkTotal').value} (Sisa ${document.getElementById('hkSisa').textContent} hari, TF ${document.getElementById('tf').textContent})\n--------------------------------\n`;
       SIM.forEach((d,i)=>{
-        t+=`${d.nama} (Bobot ${d.bobot})\nTarget ${fmtN(d.target)} | Actual ${fmtN(d.actual)} (${document.getElementById('simAcv-'+i).textContent})\n`;
-        t+=`Actual/Hari ${document.getElementById('simPerhari-'+i).textContent} | ACV TF ${document.getElementById('simAcvtf-'+i).textContent} | Poin ${document.getElementById('simPoin-'+i).textContent}\n`;
-        t+=`BE ${fmtN(d.be)}/hari → ACV ${document.getElementById('simAcvbe-'+i).textContent} | Poin BE ${document.getElementById('simPoinbe-'+i).textContent}\n\n`;
+        t+=`${d.nama} (Bobot ${d.bobot})\nTarget ${fmtN(d.target)} | Actual ${fmtN(d.actual)} (${document.getElementById('simAcv-'+i).textContent}) | Poin ${document.getElementById('simPoin-'+i).textContent}\n`;
+        if(d.be!==null) t+=`BE ${fmtN(d.be)}/hari → ACV ${document.getElementById('simAcvbe-'+i).textContent} | Poin BE ${document.getElementById('simPoinbe-'+i).textContent}\n`;
+        t+=`\n`;
       });
       t+=`--------------------------------\nTOTAL POIN: ${document.getElementById('simTotalPoin').textContent} → BE: ${document.getElementById('simTotalPoinBE').textContent}\n`;
       t+=document.getElementById('simKesimpulan').textContent;
@@ -506,399 +373,275 @@
     }
     // ===== END SIMULASI =====
 
-    function syncKasirFromNik() {
-      const nik = document.getElementById("inp_nik").value;
-      document.getElementById("inp_nama").value = KASIR_MAP[nik] || "";
+    function syncKasirFromNik(){
+      const nik=document.getElementById("inp_nik").value;
+      document.getElementById("inp_nama").value=KASIR_MAP[nik]||"";
       updateClosingVisibility();
     }
-
-    function updateClosingVisibility() {
-      const nik = document.getElementById("inp_nik").value.trim();
-      const btnClosing = document.getElementById("btnClosingBulanan");
-      if (!btnClosing) return;
-      if (nik === "19012226") btnClosing.classList.remove("hidden");
-      else btnClosing.classList.add("hidden");
+    function updateClosingVisibility(){
+      const nik=document.getElementById("inp_nik").value.trim();
+      const btn=document.getElementById("btnClosingBulanan");
+      if(!btn) return;
+      if(nik==="19012226") btn.classList.remove("hidden"); else btn.classList.add("hidden");
     }
-
-    function setSyncStatus(text, isError = false) {
-      const el = document.getElementById("syncStatus");
-      el.textContent = text;
-      el.className = isError
-        ? "bg-amber-600 text-white px-3 py-1 rounded-full font-semibold"
-        : "bg-red-800/80 text-white px-3 py-1 rounded-full";
+    function setSyncStatus(text,isError=false){
+      const el=document.getElementById("syncStatus");
+      el.textContent=text;
+      el.className=isError?"bg-amber-600 text-white px-3 py-1 rounded-full font-semibold":"bg-red-800/80 text-white px-3 py-1 rounded-full";
     }
-
-    async function postToScript(payload) {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      try { return JSON.parse(text); }
-      catch (e) { throw new Error("Respon server bukan JSON valid: " + text.slice(0, 180)); }
+    async function postToScript(payload){
+      const res=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+      const text=await res.text();
+      try{return JSON.parse(text);}catch(e){throw new Error("Respon server bukan JSON valid: "+text.slice(0,180));}
     }
-
-    async function loadAllData() {
+    async function loadAllData(){
       setSyncStatus("Memuat data...");
-      try {
-        const res = await fetch(SCRIPT_URL + "?t=" + Date.now(), { method: "GET" });
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (data.status === "error") throw new Error(data.message || "Gagal memuat data.");
-        if (data.targets) {
-          state.targets = data.targets;
-          document.getElementById("target_sg").value = state.targets.sg ?? 0;
-          document.getElementById("target_psm").value = state.targets.psm ?? 0;
-          document.getElementById("target_pwp").value = state.targets.pwp ?? 0;
-          document.getElementById("target_seger").value = state.targets.seger ?? 0;
-          document.getElementById("target_member").value = state.targets.member ?? 0;
+      try{
+        const res=await fetch(SCRIPT_URL+"?t="+Date.now(),{method:"GET"});
+        const data=JSON.parse(await res.text());
+        if(data.status==="error") throw new Error(data.message||"Gagal memuat data.");
+        if(data.targets){
+          state.targets=data.targets;
+          document.getElementById("target_sg").value=state.targets.sg??0;
+          document.getElementById("target_psm").value=state.targets.psm??0;
+          document.getElementById("target_pwp").value=state.targets.pwp??0;
+          document.getElementById("target_seger").value=state.targets.seger??0;
+          document.getElementById("target_member").value=state.targets.member??0;
         }
-        state.laporan = Array.isArray(data.laporan) ? data.laporan : [];
-        renderAll();
-        setSyncStatus("Tersinkron");
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Error Sinkron", true);
-        document.getElementById("laporanTbody").innerHTML =
-          `<tr><td colspan="10" class="text-center py-6 text-red-600">Gagal memuat data dari Spreadsheet: ${escapeHtml(err.message)}</td></tr>`;
+        state.laporan=Array.isArray(data.laporan)?data.laporan:[];
+        renderAll(); setSyncStatus("Tersinkron");
+      }catch(err){
+        console.error(err); setSyncStatus("Error Sinkron",true);
+        document.getElementById("laporanTbody").innerHTML=`<tr><td colspan="10" class="text-center py-6 text-red-600">Gagal memuat data dari Spreadsheet: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
-
-    async function saveTargets() {
-      const newTargets = {
-        sg: Number(document.getElementById("target_sg").value) || 0,
-        psm: Number(document.getElementById("target_psm").value) || 0,
-        pwp: Number(document.getElementById("target_pwp").value) || 0,
-        seger: Number(document.getElementById("target_seger").value) || 0,
-        member: Number(document.getElementById("target_member").value) || 0
+    async function saveTargets(){
+      const newTargets={
+        sg:Number(document.getElementById("target_sg").value)||0,
+        psm:Number(document.getElementById("target_psm").value)||0,
+        pwp:Number(document.getElementById("target_pwp").value)||0,
+        seger:Number(document.getElementById("target_seger").value)||0,
+        member:Number(document.getElementById("target_member").value)||0
       };
       setSyncStatus("Menyimpan target...");
-      try {
-        const result = await postToScript({ action: "updateTarget", targets: newTargets });
-        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menyimpan target.");
-        state.targets = newTargets;
-        renderAll();
-        setSyncStatus("Target Tersimpan");
-        alert(result.message || "Target tetap berhasil diperbarui!");
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Gagal Simpan Target", true);
-        alert("Gagal menyimpan target: " + err.message);
-      }
+      try{
+        const result=await postToScript({action:"updateTarget",targets:newTargets});
+        if(result.status==="error"||result.success===false) throw new Error(result.message||"Gagal menyimpan target.");
+        state.targets=newTargets; renderAll(); setSyncStatus("Target Tersimpan");
+        alert(result.message||"Target tetap berhasil diperbarui!");
+      }catch(err){console.error(err);setSyncStatus("Gagal Simpan Target",true);alert("Gagal menyimpan target: "+err.message);}
     }
-
-    async function submitLaporan(e) {
+    async function submitLaporan(e){
       e.preventDefault();
-      const nik = document.getElementById("inp_nik").value.trim();
-      const nama = document.getElementById("inp_nama").value.trim();
-      if (!nik || !nama) { alert("Silakan pilih NIK kasir terlebih dahulu."); return; }
-      const btn = document.getElementById("btnSubmitLaporan");
-      btn.disabled = true; btn.textContent = "Menyimpan...";
-      setSyncStatus("Mengirim laporan...");
-      const payload = {
-        action: "tambahLaporan",
-        tanggal: document.getElementById("inp_tanggal").value,
-        shift: Number(document.getElementById("inp_shift").value),
-        nik: nik, nama: nama,
-        actual: {
-          sg: Number(document.getElementById("act_sg").value) || 0,
-          psm: Number(document.getElementById("act_psm").value) || 0,
-          pwp: Number(document.getElementById("act_pwp").value) || 0,
-          seger: Number(document.getElementById("act_seger").value) || 0,
-          member: Number(document.getElementById("act_member").value) || 0
-        }
-      };
-      try {
-        const result = await postToScript(payload);
-        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menyimpan laporan.");
-        document.getElementById("act_sg").value = 0;
-        document.getElementById("act_psm").value = 0;
-        document.getElementById("act_pwp").value = 0;
-        document.getElementById("act_seger").value = 0;
-        document.getElementById("act_member").value = 0;
-        alert(result.message || "Laporan shift berhasil disimpan!");
+      const nik=document.getElementById("inp_nik").value.trim();
+      const nama=document.getElementById("inp_nama").value.trim();
+      if(!nik||!nama){alert("Silakan pilih NIK kasir terlebih dahulu.");return;}
+      const btn=document.getElementById("btnSubmitLaporan");
+      btn.disabled=true;btn.textContent="Menyimpan...";setSyncStatus("Mengirim laporan...");
+      const payload={action:"tambahLaporan",tanggal:document.getElementById("inp_tanggal").value,
+        shift:Number(document.getElementById("inp_shift").value),nik:nik,nama:nama,
+        actual:{sg:Number(document.getElementById("act_sg").value)||0,psm:Number(document.getElementById("act_psm").value)||0,
+        pwp:Number(document.getElementById("act_pwp").value)||0,seger:Number(document.getElementById("act_seger").value)||0,
+        member:Number(document.getElementById("act_member").value)||0}};
+      try{
+        const result=await postToScript(payload);
+        if(result.status==="error"||result.success===false) throw new Error(result.message||"Gagal menyimpan laporan.");
+        ["act_sg","act_psm","act_pwp","act_seger","act_member"].forEach(id=>document.getElementById(id).value=0);
+        alert(result.message||"Laporan shift berhasil disimpan!");
         await loadAllData();
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Gagal Simpan", true);
-        alert("Gagal menyimpan ke Spreadsheet: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "Simpan Laporan Shift";
-      }
+      }catch(err){console.error(err);setSyncStatus("Gagal Simpan",true);alert("Gagal menyimpan ke Spreadsheet: "+err.message);}
+      finally{btn.disabled=false;btn.textContent="Simpan Laporan Shift";}
     }
-
-    async function hapusLaporan(timestamp) {
-      if (!confirm(`Hapus data laporan dengan timestamp "${timestamp}"?`)) return;
+    async function hapusLaporan(timestamp){
+      if(!confirm(`Hapus data laporan dengan timestamp "${timestamp}"?`)) return;
       setSyncStatus("Menghapus data...");
-      try {
-        const result = await postToScript({ action: "hapusLaporan", timestamp: timestamp });
-        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal menghapus data.");
-        alert(result.message || "Laporan berhasil dihapus.");
-        await loadAllData();
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Gagal Hapus", true);
-        alert("Gagal menghapus laporan: " + err.message);
-      }
+      try{
+        const result=await postToScript({action:"hapusLaporan",timestamp:timestamp});
+        if(result.status==="error"||result.success===false) throw new Error(result.message||"Gagal menghapus data.");
+        alert(result.message||"Laporan berhasil dihapus."); await loadAllData();
+      }catch(err){console.error(err);setSyncStatus("Gagal Hapus",true);alert("Gagal menghapus laporan: "+err.message);}
     }
-
-    async function prosesClosingBulanan() {
-      const nikAktif = document.getElementById("inp_nik").value.trim();
-      if (nikAktif !== "19012226") {
-        alert("Maaf, closing bulanan hanya bisa dilakukan oleh ABDURRAHIM (19012226).");
-        return;
+    async function prosesClosingBulanan(){
+      if(document.getElementById("inp_nik").value.trim()!=="19012226"){
+        alert("Maaf, closing bulanan hanya bisa dilakukan oleh ABDURRAHIM (19012226).");return;
       }
-      if (!confirm("Pindahkan seluruh data dari tab 'Laporan' ke tab 'Rekap_Bulanan' dan kosongkan tab 'Laporan'?")) return;
+      if(!confirm("Pindahkan seluruh data dari tab 'Laporan' ke tab 'Rekap_Bulanan' dan kosongkan tab 'Laporan'?")) return;
       setSyncStatus("Memproses closing...");
-      try {
-        const result = await postToScript({ action: "prosesClosing" });
-        if (result.status === "error" || result.success === false) throw new Error(result.message || "Gagal memproses closing.");
-        alert(result.message || "Closing bulanan berhasil diproses!");
-        await loadAllData();
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Gagal Closing", true);
-        alert("Gagal memproses closing: " + err.message);
-      }
+      try{
+        const result=await postToScript({action:"prosesClosing"});
+        if(result.status==="error"||result.success===false) throw new Error(result.message||"Gagal memproses closing.");
+        alert(result.message||"Closing bulanan berhasil diproses!"); await loadAllData();
+      }catch(err){console.error(err);setSyncStatus("Gagal Closing",true);alert("Gagal memproses closing: "+err.message);}
     }
-
-    function parseDateValue(rawVal, fallbackYear = new Date().getFullYear()) {
-      if (!rawVal) return null;
-      if (rawVal instanceof Date && !Number.isNaN(rawVal.getTime())) {
-        return new Date(rawVal.getFullYear(), rawVal.getMonth(), rawVal.getDate());
+    function parseDateValue(rawVal,fallbackYear=new Date().getFullYear()){
+      if(!rawVal) return null;
+      if(rawVal instanceof Date&&!Number.isNaN(rawVal.getTime())) return new Date(rawVal.getFullYear(),rawVal.getMonth(),rawVal.getDate());
+      const s=String(rawVal).trim(); if(!s) return null;
+      const iso=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if(iso) return new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]));
+      const dmy=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if(dmy) return new Date(Number(dmy[3]),Number(dmy[2])-1,Number(dmy[1]));
+      const dm=s.match(/^(?:[a-zA-Z]+\s+)?([a-zA-Z]+)\s+(\d{1,2})(?:\s+(\d{4}))?/);
+      if(dm){
+        const mIdx=MONTH_INDEX[dm[1].toLowerCase()]; const day=Number(dm[2]);
+        const yr=dm[3]?Number(dm[3]):fallbackYear;
+        if(mIdx!==undefined&&!Number.isNaN(day)) return new Date(yr,mIdx,day);
       }
-      const s = String(rawVal).trim();
-      if (!s) return null;
-      const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (isoMatch) return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-      const dmyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (dmyMatch) return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
-      const dayMonMatch = s.match(/^(?:[a-zA-Z]+\s+)?([a-zA-Z]+)\s+(\d{1,2})(?:\s+(\d{4}))?/);
-      if (dayMonMatch) {
-        const mIdx = MONTH_INDEX[dayMonMatch[1].toLowerCase()];
-        const day = Number(dayMonMatch[2]);
-        const yr = dayMonMatch[3] ? Number(dayMonMatch[3]) : fallbackYear;
-        if (mIdx !== undefined && !Number.isNaN(day)) return new Date(yr, mIdx, day);
-      }
-      const parsed = new Date(s);
-      if (!Number.isNaN(parsed.getTime())) return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+      const p=new Date(s);
+      if(!Number.isNaN(p.getTime())) return new Date(p.getFullYear(),p.getMonth(),p.getDate());
       return null;
     }
-
-    function compareLaporanDesc(a, b) {
-      const dateA = parseDateValue(a.tanggal);
-      const dateB = parseDateValue(b.tanggal);
-      const timeA = dateA ? dateA.getTime() : 0;
-      const timeB = dateB ? dateB.getTime() : 0;
-      if (timeB !== timeA) return timeB - timeA;
-      const shiftA = Number(a.shift) || 0;
-      const shiftB = Number(b.shift) || 0;
-      if (shiftB !== shiftA) return shiftB - shiftA;
-      const tsA = Date.parse(String(a.timestamp || "")) || 0;
-      const tsB = Date.parse(String(b.timestamp || "")) || 0;
-      return tsB - tsA;
+    function compareLaporanDesc(a,b){
+      const dA=parseDateValue(a.tanggal),dB=parseDateValue(b.tanggal);
+      const tA=dA?dA.getTime():0,tB=dB?dB.getTime():0;
+      if(tB!==tA) return tB-tA;
+      const sA=Number(a.shift)||0,sB=Number(b.shift)||0;
+      if(sB!==sA) return sB-sA;
+      return (Date.parse(String(b.timestamp||""))||0)-(Date.parse(String(a.timestamp||""))||0);
     }
-
-    function normalizePercentLabel(rawAcv, act, tgt) {
-      if (rawAcv !== undefined && rawAcv !== null && String(rawAcv).trim() !== "") {
-        const str = String(rawAcv).trim();
-        if (str.endsWith("%")) {
-          const parsedPct = parseFloat(str.replace("%", "").replace(",", "."));
-          if (!Number.isNaN(parsedPct)) {
-            return (parsedPct > 0 && parsedPct <= 1 ? Math.round(parsedPct * 100) : Math.round(parsedPct)) + "%";
-          }
+    function normalizePercentLabel(rawAcv,act,tgt){
+      if(rawAcv!==undefined&&rawAcv!==null&&String(rawAcv).trim()!==""){
+        const str=String(rawAcv).trim();
+        if(str.endsWith("%")){
+          const p=parseFloat(str.replace("%","").replace(",","."));
+          if(!Number.isNaN(p)) return (p>0&&p<=1?Math.round(p*100):Math.round(p))+"%";
         }
-        const num = Number(str.replace(",", "."));
-        if (!Number.isNaN(num)) return (num > 0 && num <= 1 ? Math.round(num * 100) : Math.round(num)) + "%";
+        const num=Number(str.replace(",","."));
+        if(!Number.isNaN(num)) return (num>0&&num<=1?Math.round(num*100):Math.round(num))+"%";
       }
-      if (tgt > 0) return Math.round((act / tgt) * 100) + "%";
+      if(tgt>0) return Math.round((act/tgt)*100)+"%";
       return "0%";
     }
-
-    function formatCellMetric(metric) {
-      const act = Number(metric?.actual) || 0;
-      const tgt = Number(metric?.target) || 0;
-      const pctText = normalizePercentLabel(metric?.acv, act, tgt);
-      return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-semibold">${escapeHtml(pctText)}</div>`;
+    function formatCellMetric(metric){
+      const act=Number(metric?.actual)||0,tgt=Number(metric?.target)||0;
+      const pct=normalizePercentLabel(metric?.acv,act,tgt);
+      return `<div class="font-semibold text-slate-800">${act} / ${tgt}</div><div class="text-[11px] text-emerald-700 font-semibold">${escapeHtml(pct)}</div>`;
     }
-
-    function extractDayOfMonth(tanggalStr) {
-      const parsed = parseDateValue(tanggalStr);
-      if (parsed) return parsed.getDate();
-      const m = String(tanggalStr || "").match(/(\d{1,2})/);
-      return m ? Number(m[1]) : null;
+    function extractDayOfMonth(tanggalStr){
+      const p=parseDateValue(tanggalStr);
+      if(p) return p.getDate();
+      const m=String(tanggalStr||"").match(/(\d{1,2})/);
+      return m?Number(m[1]):null;
     }
-
-    function renderGapCard(key, actual, targetSdHariIni) {
-      const gap = actual - targetSdHariIni;
-      const isReached = gap >= 0;
-      const sign = gap > 0 ? "+" : "";
-      document.getElementById(`gap_act_${key}`).textContent = actual;
-      document.getElementById(`gap_tgt_${key}`).textContent = `Target s.d. Ini: ${targetSdHariIni}`;
-      const gapEl = document.getElementById(`gap_val_${key}`);
-      gapEl.textContent = `GAP: ${sign}${gap} (${isReached ? "Tercapai" : "Kurang"})`;
-      gapEl.className = isReached
-        ? "text-xs font-bold mt-1 text-emerald-400"
-        : "text-xs font-bold mt-1 text-rose-400";
+    function renderGapCard(key,actual,targetSd){
+      const gap=actual-targetSd,isOk=gap>=0,sign=gap>0?"+":"";
+      document.getElementById(`gap_act_${key}`).textContent=actual;
+      document.getElementById(`gap_tgt_${key}`).textContent=`Target s.d. Ini: ${targetSd}`;
+      const el=document.getElementById(`gap_val_${key}`);
+      el.textContent=`GAP: ${sign}${gap} (${isOk?"Tercapai":"Kurang"})`;
+      el.className=isOk?"text-xs font-bold mt-1 text-emerald-400":"text-xs font-bold mt-1 text-rose-400";
     }
+    function renderAll(){
+      const keyword=(document.getElementById("searchInput").value||"").toLowerCase().trim();
+      const filtered=state.laporan.filter(item=>{
+        if(!keyword) return true;
+        return String(item.tanggal||"").toLowerCase().includes(keyword)||
+               String(item.nik||"").toLowerCase().includes(keyword)||
+               String(item.nama||"").toLowerCase().includes(keyword)||
+               String(item.shift||"").toLowerCase().includes(keyword);
+      }).sort(compareLaporanDesc);
 
-    function renderAll() {
-      const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = state.laporan
-        .filter((item) => {
-          if (!keyword) return true;
-          return (
-            String(item.tanggal || "").toLowerCase().includes(keyword) ||
-            String(item.nik || "").toLowerCase().includes(keyword) ||
-            String(item.nama || "").toLowerCase().includes(keyword) ||
-            String(item.shift || "").toLowerCase().includes(keyword)
-          );
-        })
-        .sort(compareLaporanDesc);
-
-      let tot = { sg: 0, psm: 0, pwp: 0, seger: 0, member: 0 };
-      let psmPeriod = { p1: 0, p2: 0, p3: 0, p4: 0 };
-      const kasirMap = {};
-
-      filtered.forEach((row) => {
-        const sg = Number(row.sg?.actual) || 0;
-        const psm = Number(row.psm?.actual) || 0;
-        const pwp = Number(row.pwp?.actual) || 0;
-        const seger = Number(row.seger?.actual) || 0;
-        const member = Number(row.member?.actual) || 0;
-        tot.sg += sg; tot.psm += psm; tot.pwp += pwp; tot.seger += seger; tot.member += member;
-
-        const day = extractDayOfMonth(String(row.tanggal || "").trim());
-        if (day !== null) {
-          if (day <= 7) psmPeriod.p1 += psm;
-          else if (day <= 15) psmPeriod.p2 += psm;
-          else if (day <= 23) psmPeriod.p3 += psm;
-          else psmPeriod.p4 += psm;
-        } else psmPeriod.p1 += psm;
-
-        const namaKasir = String(row.nama || "TANPA NAMA").trim() || "TANPA NAMA";
-        if (!kasirMap[namaKasir]) kasirMap[namaKasir] = { nama: namaKasir, shifts: 0, sg: 0, psm: 0, pwp: 0, seger: 0, member: 0, total: 0 };
-        kasirMap[namaKasir].shifts += 1;
-        kasirMap[namaKasir].sg += sg;
-        kasirMap[namaKasir].psm += psm;
-        kasirMap[namaKasir].pwp += pwp;
-        kasirMap[namaKasir].seger += seger;
-        kasirMap[namaKasir].member += member;
-        kasirMap[namaKasir].total += (sg + psm + pwp + seger + member);
+      let tot={sg:0,psm:0,pwp:0,seger:0,member:0};
+      let psmPeriod={p1:0,p2:0,p3:0,p4:0};
+      const kasirMap={};
+      filtered.forEach(row=>{
+        const sg=Number(row.sg?.actual)||0,psm=Number(row.psm?.actual)||0,pwp=Number(row.pwp?.actual)||0,
+              seger=Number(row.seger?.actual)||0,member=Number(row.member?.actual)||0;
+        tot.sg+=sg;tot.psm+=psm;tot.pwp+=pwp;tot.seger+=seger;tot.member+=member;
+        const day=extractDayOfMonth(String(row.tanggal||"").trim());
+        if(day!==null){
+          if(day<=7)psmPeriod.p1+=psm; else if(day<=15)psmPeriod.p2+=psm;
+          else if(day<=23)psmPeriod.p3+=psm; else psmPeriod.p4+=psm;
+        }else psmPeriod.p1+=psm;
+        const nama=String(row.nama||"TANPA NAMA").trim()||"TANPA NAMA";
+        if(!kasirMap[nama]) kasirMap[nama]={nama:nama,shifts:0,sg:0,psm:0,pwp:0,seger:0,member:0,total:0};
+        kasirMap[nama].shifts+=1;kasirMap[nama].sg+=sg;kasirMap[nama].psm+=psm;
+        kasirMap[nama].pwp+=pwp;kasirMap[nama].seger+=seger;kasirMap[nama].member+=member;
+        kasirMap[nama].total+=(sg+psm+pwp+seger+member);
       });
 
-      // BARU: kirim total akumulasi ke Simulasi Penawaran Langsung
-      lastTot = tot;
-      hitungSimulasi();
-
-      const inpTgl = document.getElementById("inp_tanggal").value;
-      const hariKe = inpTgl ? Number(inpTgl.split("-")[2]) || new Date().getDate() : new Date().getDate();
-      document.getElementById("badgeHariBulan").textContent = `Hari Ke-${hariKe} (Bulan Ini)`;
-
-      const shiftFactor = Math.max(1, hariKe * 2);
-      const tgtSdIni = {
-        sg: (Number(state.targets.sg) || 0) * shiftFactor,
-        psm: (Number(state.targets.psm) || 0) * shiftFactor,
-        pwp: (Number(state.targets.pwp) || 0) * shiftFactor,
-        seger: (Number(state.targets.seger) || 0) * shiftFactor,
-        member: (Number(state.targets.member) || 0) * shiftFactor
+      const inpTgl=document.getElementById("inp_tanggal").value;
+      const hariKe=inpTgl?Number(inpTgl.split("-")[2])||new Date().getDate():new Date().getDate();
+      document.getElementById("badgeHariBulan").textContent=`Hari Ke-${hariKe} (Bulan Ini)`;
+      const shiftFactor=Math.max(1,hariKe*2);
+      const tgtSdIni={
+        sg:(Number(state.targets.sg)||0)*shiftFactor,psm:(Number(state.targets.psm)||0)*shiftFactor,
+        pwp:(Number(state.targets.pwp)||0)*shiftFactor,seger:(Number(state.targets.seger)||0)*shiftFactor,
+        member:(Number(state.targets.member)||0)*shiftFactor
       };
+      renderGapCard("sg",tot.sg,tgtSdIni.sg);renderGapCard("psm",tot.psm,tgtSdIni.psm);
+      renderGapCard("pwp",tot.pwp,tgtSdIni.pwp);renderGapCard("seger",tot.seger,tgtSdIni.seger);
+      renderGapCard("member",tot.member,tgtSdIni.member);
+      document.getElementById("psm_p1").textContent=psmPeriod.p1;
+      document.getElementById("psm_p2").textContent=psmPeriod.p2;
+      document.getElementById("psm_p3").textContent=psmPeriod.p3;
+      document.getElementById("psm_p4").textContent=psmPeriod.p4;
 
-      renderGapCard("sg", tot.sg, tgtSdIni.sg);
-      renderGapCard("psm", tot.psm, tgtSdIni.psm);
-      renderGapCard("pwp", tot.pwp, tgtSdIni.pwp);
-      renderGapCard("seger", tot.seger, tgtSdIni.seger);
-      renderGapCard("member", tot.member, tgtSdIni.member);
-
-      document.getElementById("psm_p1").textContent = psmPeriod.p1;
-      document.getElementById("psm_p2").textContent = psmPeriod.p2;
-      document.getElementById("psm_p3").textContent = psmPeriod.p3;
-      document.getElementById("psm_p4").textContent = psmPeriod.p4;
-
-      const kasirList = Object.values(kasirMap).sort((a, b) => b.total - a.total);
-      const kasirTbody = document.getElementById("kasirSummaryTbody");
-      if (kasirList.length === 0) {
-        kasirTbody.innerHTML = `<tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td></tr>`;
-      } else {
-        const maxTotal = kasirList[0].total;
-        kasirTbody.innerHTML = kasirList.map((k) => {
-          const isTop = maxTotal > 0 && k.total === maxTotal;
-          return `
-            <tr class="hover:bg-slate-800/50">
-              <td class="py-2.5 px-3 font-semibold text-white">
-                ${escapeHtml(k.nama)}
-                ${isTop ? `<span class="ml-2 bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[10px] px-2 py-0.5 rounded font-bold">Tertinggi</span>` : ""}
-              </td>
-              <td class="py-2.5 px-3 text-center text-slate-300">${k.shifts} Shift</td>
-              <td class="py-2.5 px-3 text-right text-sky-400 font-semibold">${k.sg}</td>
-              <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${k.psm}</td>
-              <td class="py-2.5 px-3 text-right text-amber-400 font-semibold">${k.pwp}</td>
-              <td class="py-2.5 px-3 text-right text-sky-300 font-semibold">${k.seger}</td>
-              <td class="py-2.5 px-3 text-right text-emerald-300 font-semibold">${k.member}</td>
-              <td class="py-2.5 px-3 text-right text-white font-extrabold">${k.total}</td>
-            </tr>`;
+      const kasirList=Object.values(kasirMap).sort((a,b)=>b.total-a.total);
+      const kasirTbody=document.getElementById("kasirSummaryTbody");
+      if(kasirList.length===0){
+        kasirTbody.innerHTML=`<tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data kasir.</td></tr>`;
+      }else{
+        const maxTotal=kasirList[0].total;
+        kasirTbody.innerHTML=kasirList.map(k=>{
+          const isTop=maxTotal>0&&k.total===maxTotal;
+          return `<tr class="hover:bg-slate-800/50">
+            <td class="py-2.5 px-3 font-semibold text-white">${escapeHtml(k.nama)}${isTop?`<span class="ml-2 bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[10px] px-2 py-0.5 rounded font-bold">Tertinggi</span>`:""}</td>
+            <td class="py-2.5 px-3 text-center text-slate-300">${k.shifts} Shift</td>
+            <td class="py-2.5 px-3 text-right text-sky-400 font-semibold">${k.sg}</td>
+            <td class="py-2.5 px-3 text-right text-emerald-400 font-semibold">${k.psm}</td>
+            <td class="py-2.5 px-3 text-right text-amber-400 font-semibold">${k.pwp}</td>
+            <td class="py-2.5 px-3 text-right text-sky-300 font-semibold">${k.seger}</td>
+            <td class="py-2.5 px-3 text-right text-emerald-300 font-semibold">${k.member}</td>
+            <td class="py-2.5 px-3 text-right text-white font-extrabold">${k.total}</td></tr>`;
         }).join("");
       }
 
-      const totalShift = filtered.length;
-      const evalEl = document.getElementById("evaluasiHarianText");
-      if (totalShift === 0) {
-        evalEl.textContent = "Belum ada shift yang tercatat pada periode ini.";
-      } else {
-        const topKasir = kasirList[0]?.nama || "-";
-        const allReached =
-          tot.sg >= tgtSdIni.sg && tot.psm >= tgtSdIni.psm && tot.pwp >= tgtSdIni.pwp &&
-          tot.seger >= tgtSdIni.seger && tot.member >= tgtSdIni.member;
-        const statusKalimat = allReached
-          ? `<span class="text-emerald-400 font-semibold">Seluruh kategori telah mencapai target akumulasi hingga hari ke-${hariKe}!</span>`
-          : `<span class="text-amber-300 font-semibold">Masih terdapat kategori dengan GAP minus yang perlu dikejar hingga hari ke-${hariKe}.</span>`;
-        evalEl.innerHTML = `Total shift yang telah tercatat adalah <span class="font-bold text-white">${totalShift} shift</span> dengan kontributor penjualan terbanyak dipegang oleh <span class="font-bold text-white">${escapeHtml(topKasir)}</span>. ${statusKalimat}`;
+      const evalEl=document.getElementById("evaluasiHarianText");
+      if(filtered.length===0){
+        evalEl.textContent="Belum ada shift yang tercatat pada periode ini.";
+      }else{
+        const topKasir=kasirList[0]?.nama||"-";
+        const allOk=tot.sg>=tgtSdIni.sg&&tot.psm>=tgtSdIni.psm&&tot.pwp>=tgtSdIni.pwp&&tot.seger>=tgtSdIni.seger&&tot.member>=tgtSdIni.member;
+        const kalimat=allOk
+          ?`<span class="text-emerald-400 font-semibold">Seluruh kategori telah mencapai target akumulasi hingga hari ke-${hariKe}!</span>`
+          :`<span class="text-amber-300 font-semibold">Masih terdapat kategori dengan GAP minus yang perlu dikejar hingga hari ke-${hariKe}.</span>`;
+        evalEl.innerHTML=`Total shift yang telah tercatat adalah <span class="font-bold text-white">${filtered.length} shift</span> dengan kontributor penjualan terbanyak dipegang oleh <span class="font-bold text-white">${escapeHtml(topKasir)}</span>. ${kalimat}`;
       }
 
-      const nowStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
-      document.getElementById("subHeaderInfo").textContent =
-        `Menampilkan ${filtered.length} laporan shift (terbaru di atas) • Diperbarui: ${nowStr} WITA`;
-
-      const tbody = document.getElementById("laporanTbody");
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data laporan.</td></tr>`;
-        return;
+      const nowStr=new Date().toLocaleString("id-ID",{timeZone:"Asia/Makassar"});
+      document.getElementById("subHeaderInfo").textContent=`Menampilkan ${filtered.length} laporan shift (terbaru di atas) • Diperbarui: ${nowStr} WITA`;
+      const tbody=document.getElementById("laporanTbody");
+      if(filtered.length===0){
+        tbody.innerHTML=`<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data laporan.</td></tr>`;return;
       }
-
-      tbody.innerHTML = filtered.map((row) => `
+      tbody.innerHTML=filtered.map(row=>`
         <tr class="hover:bg-slate-50">
-          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.tanggal || ""))}</td>
-          <td class="border border-slate-200 px-2 py-2 text-center">${escapeHtml(String(row.shift || ""))}</td>
-          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.nik || ""))}</td>
-          <td class="border border-slate-200 px-2 py-2 font-medium">${escapeHtml(String(row.nama || ""))}</td>
+          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.tanggal||""))}</td>
+          <td class="border border-slate-200 px-2 py-2 text-center">${escapeHtml(String(row.shift||""))}</td>
+          <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(String(row.nik||""))}</td>
+          <td class="border border-slate-200 px-2 py-2 font-medium">${escapeHtml(String(row.nama||""))}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.sg)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.psm)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.pwp)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.seger)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">${formatCellMetric(row.member)}</td>
           <td class="border border-slate-200 px-2 py-2 text-center">
-            <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp || ""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">Hapus</button>
+            <button onclick='hapusLaporan(${JSON.stringify(String(row.timestamp||""))})' class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-2.5 py-1 rounded text-[11px]">Hapus</button>
           </td>
         </tr>`).join("");
     }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function escapeHtml(str){
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById("inp_tanggal").value = today;
-      // Load setting simulasi terakhir
+    document.addEventListener("DOMContentLoaded",()=>{
+      document.getElementById("inp_tanggal").value=new Date().toISOString().slice(0,10);
       try{
-        const saved=JSON.parse(localStorage.getItem('simPenawaran'));
+        const saved=JSON.parse(localStorage.getItem('simPenawaran2'));
         if(saved){
           document.getElementById('hkTotal').value=saved.total;
           document.getElementById('hkBerjalan').value=saved.jalan;
-          if(Array.isArray(saved.SIM)) SIM=saved.SIM;
+          if(Array.isArray(saved.SIM)&&saved.SIM.length===4) SIM=saved.SIM;
         }
       }catch(e){}
       renderSimulasi();
