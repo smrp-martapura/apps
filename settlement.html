@@ -30,7 +30,7 @@
             <i class="fa-brands fa-google-drive text-2xl text-violet-600 mt-0.5"></i>
             <div class="text-sm">
                 <p class="font-bold text-violet-800">Folder Google Drive Terhubung</p>
-                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Foto diurutkan: <b>Terbaru paling atas</b>. Foto baru akan langsung muncul di paling atas galeri.</p>
+                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Habis foto / pilih file <b>langsung terkirim otomatis</b> ke Drive. Foto terbaru muncul paling atas.</p>
             </div>
         </div>
 
@@ -41,7 +41,7 @@
             <label class="block w-full bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-black py-5 px-4 rounded-2xl shadow-md flex flex-col items-center justify-center gap-1 transition cursor-pointer">
                 <i class="fa-solid fa-camera text-3xl"></i>
                 <span class="text-base">BUKA KAMERA & FOTO</span>
-                <span class="text-[11px] font-medium text-violet-200">Langsung foto struk / setoran dari sini</span>
+                <span class="text-[11px] font-medium text-violet-200">Habis foto langsung terkirim ke Drive</span>
                 <input type="file" id="inputKamera" accept="image/*" capture="environment" multiple class="hidden">
             </label>
 
@@ -50,13 +50,13 @@
                 <input type="file" id="inputGaleri" accept="image/*" multiple class="hidden">
             </label>
 
-            <div id="previewArea" class="hidden space-y-3">
-                <p class="text-sm font-bold text-slate-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> Foto berhasil diambil:</p>
+            <!-- STATUS UPLOAD -->
+            <div id="statusArea" class="hidden space-y-3">
+                <div id="statusText" class="text-sm font-bold text-slate-700 flex items-center gap-2"></div>
+                <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                    <div id="progressBar" class="bg-violet-600 h-3 rounded-full transition-all duration-300" style="width:0%"></div>
+                </div>
                 <div id="previewContainer" class="grid grid-cols-2 gap-2"></div>
-                <a href="https://drive.google.com/drive/folders/1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-black py-4 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
-                    <i class="fa-brands fa-google-drive"></i> UPLOAD FOTO INI KE DRIVE
-                </a>
-                <p class="text-center text-[11px] text-slate-500 leading-relaxed">Di Drive tinggal klik <b>+ Baru > Upload File</b>, pilih foto yang barusan difoto. Setelah itu kembali ke sini & klik Refresh.</p>
             </div>
         </div>
 
@@ -67,12 +67,11 @@
                 <div class="flex gap-1.5">
                     <button onclick="setView('list')" id="btnList" class="text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-list"></i> Terbaru</button>
                     <button onclick="setView('grid')" id="btnGrid" class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-grip"></i> Grid</button>
-                    <button onclick="location.reload()" class="text-xs bg-violet-50 text-violet-700 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button onclick="refreshGaleri()" class="text-xs bg-violet-50 text-violet-700 font-bold px-3 py-1.5 rounded-full active:scale-95 transition"><i class="fa-solid fa-rotate-right"></i></button>
                 </div>
             </div>
             <p class="text-xs text-slate-500">Diurutkan dari <b>yang paling baru di-upload</b> ke yang paling lama. Foto baru otomatis naik ke paling atas.</p>
             
-            <!-- GALERI FULL - MODE LIST = URUT TANGGAL TERBARU -->
             <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
                 <iframe id="driveFrame" src="https://drive.google.com/embeddedfolderview?id=1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f#list" 
                     class="w-full border-0" 
@@ -93,17 +92,23 @@
     </footer>
 
     <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFd5558Bz5ZAl8tggNvLR0AOLLapXVIOhofkWjCtNfGPuzOyHWruaaj67zhEfJZk9c/exec";
+        const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
+
         const inputKamera = document.getElementById('inputKamera');
         const inputGaleri = document.getElementById('inputGaleri');
-        const previewArea = document.getElementById('previewArea');
+        const statusArea = document.getElementById('statusArea');
+        const statusText = document.getElementById('statusText');
+        const progressBar = document.getElementById('progressBar');
         const previewContainer = document.getElementById('previewContainer');
         const driveFrame = document.getElementById('driveFrame');
         const btnList = document.getElementById('btnList');
         const btnGrid = document.getElementById('btnGrid');
-        const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
+        let viewMode = 'list';
+        let sedangUpload = false;
 
-        // Ganti tampilan List (Terbaru di atas) / Grid
         function setView(mode) {
+            viewMode = mode;
             driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${mode}`;
             if(mode === 'list') {
                 btnList.className = 'text-xs bg-violet-600 text-white font-bold px-3 py-1.5 rounded-full active:scale-95 transition';
@@ -114,21 +119,109 @@
             }
         }
 
-        function handleFiles(files) {
-            if(!files || files.length === 0) return;
+        function refreshGaleri() {
+            driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID}#${viewMode}&t=${Date.now()}`;
+        }
+
+        // Kecilkan foto dulu biar upload cepat (maks lebar 1600px, kualitas 80%)
+        function kompresFoto(file) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    const maks = 1600;
+                    let w = img.width, h = img.height;
+                    if (w > maks || h > maks) {
+                        const skala = maks / Math.max(w, h);
+                        w = Math.round(w * skala); h = Math.round(h * skala);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    URL.revokeObjectURL(url);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    resolve({ base64: dataUrl.split(',')[1], preview: dataUrl });
+                };
+                img.onerror = () => {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve({ base64: e.target.result.split(',')[1], preview: e.target.result });
+                    reader.readAsDataURL(file);
+                };
+                img.src = url;
+            });
+        }
+
+        function namaFileOtomatis(index) {
+            const now = new Date();
+            const p = n => String(n).padStart(2,'0');
+            const tgl = `${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}-${p(now.getSeconds())}`;
+            return `Settlement_${tgl}${index>0 ? '_'+(index+1) : ''}.jpg`;
+        }
+
+        // HABIS FOTO / PILIH FILE -> LANGSUNG KIRIM
+        async function handleFiles(files) {
+            if (!files || files.length === 0 || sedangUpload) return;
+            sedangUpload = true;
+            const daftar = Array.from(files);
+            statusArea.classList.remove('hidden');
             previewContainer.innerHTML = '';
-            previewArea.classList.remove('hidden');
-            Array.from(files).forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
+            progressBar.style.width = '0%';
+            progressBar.className = 'bg-violet-600 h-3 rounded-full transition-all duration-300';
+            statusArea.scrollIntoView({behavior:'smooth', block:'center'});
+
+            let berhasil = 0, gagal = 0;
+
+            for (let i = 0; i < daftar.length; i++) {
+                statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-violet-600"></i> Mengirim foto ${i+1} dari ${daftar.length} ke Drive...`;
+                try {
+                    const { base64, preview } = await kompresFoto(daftar[i]);
+
                     const div = document.createElement('div');
                     div.className = 'relative aspect-[3/4] rounded-xl overflow-hidden border border-slate-200 bg-slate-100';
-                    div.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                    div.innerHTML = `<img src="${preview}" class="w-full h-full object-cover">
+                        <span class="absolute bottom-1 left-1 right-1 text-center text-[11px] font-bold text-white bg-black/60 rounded-lg py-1">⏳ Mengirim...</span>`;
                     previewContainer.appendChild(div);
-                };
-                reader.readAsDataURL(file);
-            });
-            previewArea.scrollIntoView({behavior: 'smooth', block: 'center'});
+                    const label = div.querySelector('span');
+
+                    const res = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            base64: base64,
+                            mimeType: 'image/jpeg',
+                            nama: namaFileOtomatis(i)
+                        })
+                    });
+                    const hasil = JSON.parse(await res.text());
+                    if (hasil.status !== 'success') throw new Error(hasil.message || 'Gagal upload');
+
+                    label.textContent = '✅ Terkirim ke Drive';
+                    label.className = 'absolute bottom-1 left-1 right-1 text-center text-[11px] font-bold text-white bg-emerald-600/90 rounded-lg py-1';
+                    berhasil++;
+                } catch (err) {
+                    console.error(err);
+                    gagal++;
+                    const label = previewContainer.lastElementChild?.querySelector('span');
+                    if (label) {
+                        label.textContent = '❌ Gagal, coba lagi';
+                        label.className = 'absolute bottom-1 left-1 right-1 text-center text-[11px] font-bold text-white bg-red-600/90 rounded-lg py-1';
+                    }
+                }
+                progressBar.style.width = Math.round(((i+1)/daftar.length)*100) + '%';
+            }
+
+            if (gagal === 0) {
+                statusText.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-500"></i> ${berhasil} foto berhasil terkirim ke Drive!`;
+                progressBar.className = 'bg-emerald-500 h-3 rounded-full transition-all duration-300';
+                setTimeout(refreshGaleri, 1500);
+            } else {
+                statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500"></i> ${berhasil} terkirim, ${gagal} gagal. Cek koneksi lalu foto lagi ya Bun.`;
+                progressBar.className = 'bg-red-500 h-3 rounded-full transition-all duration-300';
+            }
+
+            sedangUpload = false;
+            inputKamera.value = '';
+            inputGaleri.value = '';
         }
 
         inputKamera.addEventListener('change', function(){ handleFiles(this.files); });
