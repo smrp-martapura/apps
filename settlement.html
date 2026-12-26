@@ -98,7 +98,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQIdqatuYT6p9vYaREQplY313SC-ngT8kA7kZRN4E6HjLnFntl55OHVDB3zLJm3oH5/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4dLM5-iFQn9J2t8GJICZiAyxiBLBVveX15fiwYaANtrhkFr4D-E4zbYtqD1Z3Q3nm/exec";
         const FOLDER_ID = '1--hgn7bck63pGkxIE-Vqg4hF5KVAwn4f';
 
         const inputKamera = document.getElementById('inputKamera');
@@ -126,7 +126,6 @@
                 catch(e) { throw new Error('Apps Script belum di-update / belum Versi baru. Respon: ' + teks.slice(0,150)); }
                 if (hasil.status !== 'success') throw new Error(hasil.message || 'Gagal memuat galeri');
 
-                // Urut ulang di sini juga biar pasti: tanggal terbesar (paling baru) di atas
                 semuaFoto = (hasil.files || []).sort((a,b) => b.tanggal - a.tanggal);
                 tampil = 20;
                 renderGaleri();
