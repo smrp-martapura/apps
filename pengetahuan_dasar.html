@@ -1,217 +1,140 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Pengetahuan Ritel & Operasional Toko Alfamart</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] },
-      colors: { alfa: { red: '#D71921', blue: '#005596', yellow: '#FEE100', darkRed: '#B01017', bgLight: '#F8FAFC' } } } } }
-  </script>
-  <style>
-    @media print { body * { visibility: hidden; } #print-modal-area, #print-modal-area * { visibility: visible; }
-      #print-modal-area { position: absolute; left: 0; top: 0; width: 100%; } .no-print { display: none !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pengetahuan Ritel & Operasional Toko Alfamart</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{alfa:{red:'#D71921',blue:'#005596',yellow:'#FEE100',darkRed:'#B01017'}}}}}</script>
+<style>@media print{body *{visibility:hidden}#print-modal-area,#print-modal-area *{visibility:visible}#print-modal-area{position:absolute;left:0;top:0;width:100%}.no-print{display:none!important}}</style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
-  <header class="bg-alfa-red text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
-      <div class="flex items-center space-x-3">
-        <a href="index.html" class="bg-white text-alfa-red p-2 rounded-lg shadow font-bold text-xl flex items-center justify-center w-10 h-10 hover:bg-slate-100 transition" title="Kembali ke Menu Utama"><i class="fa-solid fa-arrow-left"></i></a>
-        <div><h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">PORTAL RITEL ALFAMART</h1>
-        <p class="text-xs text-yellow-300 font-medium">Edukasi Operasional & Simulator Toko</p></div>
-      </div>
-      <div class="flex-1 max-w-md"><div class="relative">
-        <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Cari materi: STD, APC, SPD, NSB, Margin, IKT..." class="w-full pl-10 pr-4 py-2 rounded-full text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-300 shadow-inner">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></div>
-      </div></div>
-    </div>
-  </header>
+<header class="bg-alfa-red text-white shadow-lg sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+<div class="flex items-center space-x-3">
+<a href="index.html" class="bg-white text-alfa-red p-2 rounded-lg shadow font-bold text-xl flex items-center justify-center w-10 h-10"><i class="fa-solid fa-arrow-left"></i></a>
+<div><h1 class="font-extrabold text-lg sm:text-xl leading-none">PORTAL RITEL ALFAMART</h1><p class="text-xs text-yellow-300 font-medium">Edukasi Operasional & Simulator Toko</p></div></div>
+<div class="flex-1 max-w-md"><div class="relative">
+<input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Cari materi: STD, APC, SPD, NSB, Margin, IKT..." class="w-full pl-10 pr-4 py-2 rounded-full text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-300">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></div>
+</div></div></div></header>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-6">
-    <aside class="lg:col-span-1 space-y-6">
-      <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
-        <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-list-ul text-alfa-blue"></i> Kategori Materi</h2>
-        <div class="flex flex-wrap lg:flex-col gap-1.5" id="categoryContainer">
-          <button onclick="filterCategory('all')" class="cat-btn active w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition bg-alfa-blue text-white">Semua Modul</button>
-          <button onclick="filterCategory('kpi')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">KPI Utama Toko</button>
-          <button onclick="filterCategory('keuangan')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Margin & Keuangan</button>
-          <button onclick="filterCategory('insentif')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Insentif & Aturan</button>
-          <button onclick="filterCategory('bookmark')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center justify-between"><span>Tersimpan</span><span id="bookmarkBadge" class="bg-yellow-400 text-slate-900 text-xs px-2 py-0.5 rounded-full font-bold">0</span></button>
-        </div>
-      </div>
-      <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
-        <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-calculator text-alfa-red"></i> Kalkulator SPD Quick</h2>
-        <div class="space-y-3 text-xs">
-          <div><label class="block text-slate-600 font-semibold mb-1">STD (Pelanggan/Hari):</label>
-          <input type="number" id="quickStd" oninput="calcQuickSpd()" placeholder="Contoh: 250" class="w-full px-3 py-1.5 border rounded-md focus:ring-1 focus:ring-alfa-blue"></div>
-          <div><label class="block text-slate-600 font-semibold mb-1">APC (Rata Belanja/Struk):</label>
-          <input type="number" id="quickApc" oninput="calcQuickSpd()" placeholder="Contoh: 45000" class="w-full px-3 py-1.5 border rounded-md focus:ring-1 focus:ring-alfa-blue"></div>
-          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><span class="block text-slate-500 text-[11px]">Hasil SPD (Sales Per Day):</span>
-          <span id="quickSpdResult" class="font-bold text-base text-alfa-blue">Rp 0</span></div>
-        </div>
-      </div>
-    </aside>
+<div class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-6">
+<aside class="lg:col-span-1 space-y-6">
+<div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+<h2 class="font-bold text-slate-700 text-sm uppercase mb-3"><i class="fa-solid fa-list-ul text-alfa-blue"></i> Kategori Materi</h2>
+<div class="flex flex-wrap lg:flex-col gap-1.5">
+<button onclick="filterCategory('all')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium bg-alfa-blue text-white">Semua Modul</button>
+<button onclick="filterCategory('kpi')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">KPI Utama Toko</button>
+<button onclick="filterCategory('keuangan')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Margin & Keuangan</button>
+<button onclick="filterCategory('insentif')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Insentif & Aturan</button>
+<button onclick="filterCategory('bookmark')" class="cat-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 flex justify-between"><span>Tersimpan</span><span id="bookmarkBadge" class="bg-yellow-400 text-slate-900 text-xs px-2 py-0.5 rounded-full font-bold">0</span></button>
+</div></div>
+<div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+<h2 class="font-bold text-slate-700 text-sm uppercase mb-3"><i class="fa-solid fa-calculator text-alfa-red"></i> Kalkulator SPD Quick</h2>
+<div class="space-y-3 text-xs">
+<div><label class="block font-semibold mb-1">STD (Pelanggan/Hari):</label><input type="number" id="quickStd" oninput="calcQuickSpd()" placeholder="Contoh: 250" class="w-full px-3 py-1.5 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">APC (Rata Belanja/Struk):</label><input type="number" id="quickApc" oninput="calcQuickSpd()" placeholder="Contoh: 45000" class="w-full px-3 py-1.5 border rounded-md"></div>
+<div class="p-2.5 bg-slate-50 rounded-lg border"><span class="block text-slate-500 text-[11px]">Hasil SPD:</span><span id="quickSpdResult" class="font-bold text-base text-alfa-blue">Rp 0</span></div>
+</div></div></aside>
 
-    <main class="lg:col-span-3 space-y-6">
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-        <h2 class="font-bold text-slate-800 text-base mb-4 flex items-center gap-2"><i class="fa-solid fa-sliders text-alfa-blue"></i> Simulator Operasional Toko</h2>
-        <div class="flex border-b border-slate-200 mb-4 overflow-x-auto">
-          <button onclick="switchCalcTab('spd')" id="tabBtn-spd" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-alfa-red border-b-2 border-alfa-red whitespace-nowrap">SPD & Net Sales</button>
-          <button onclick="switchCalcTab('gm')" id="tabBtn-gm" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap">Gross Margin & HPP</button>
-          <button onclick="switchCalcTab('nsb')" id="tabBtn-nsb" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-slate-500 hover:text-slate-700 whitespace-nowrap">NSB & BTSB</button>
-        </div>
+<main class="lg:col-span-3 space-y-6">
+<section class="bg-white rounded-xl shadow-sm border p-5">
+<h2 class="font-bold text-base mb-4"><i class="fa-solid fa-sliders text-alfa-blue"></i> Simulator Operasional Toko</h2>
+<div class="flex border-b mb-4 overflow-x-auto">
+<button onclick="switchCalcTab('spd')" id="tabBtn-spd" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-alfa-red border-b-2 border-alfa-red whitespace-nowrap">SPD & Net Sales</button>
+<button onclick="switchCalcTab('gm')" id="tabBtn-gm" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-slate-500 whitespace-nowrap">Gross Margin & HPP</button>
+<button onclick="switchCalcTab('nsb')" id="tabBtn-nsb" class="calc-tab-btn px-4 py-2 text-sm font-semibold text-slate-500 whitespace-nowrap">NSB & BTSB</button></div>
 
-        <div id="calcTab-spd" class="calc-tab-content space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div><label class="block font-semibold text-slate-600 mb-1">STD (Struk/Hari):</label><input type="number" id="calcStd" placeholder="200" class="w-full p-2 border rounded-md"></div>
-            <div><label class="block font-semibold text-slate-600 mb-1">APC (Belanja/Struk Rp):</label><input type="number" id="calcApc" placeholder="50000" class="w-full p-2 border rounded-md"></div>
-            <div><label class="block font-semibold text-slate-600 mb-1">JHK (Hari Kerja Bulanan):</label><input type="number" id="calcJhk" value="30" class="w-full p-2 border rounded-md"></div>
-          </div>
-          <button onclick="calculateSpdNetSales()" class="bg-alfa-blue text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-blue-800 transition">Hitung SPD & Net Sales</button>
-          <div id="spdResultBox" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hidden text-xs font-medium space-y-1"></div>
-        </div>
+<div id="calcTab-spd" class="calc-tab-content space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+<div><label class="block font-semibold mb-1">STD (Struk/Hari):</label><input type="number" id="calcStd" placeholder="200" class="w-full p-2 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">APC (Rp):</label><input type="number" id="calcApc" placeholder="50000" class="w-full p-2 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">JHK:</label><input type="number" id="calcJhk" value="30" class="w-full p-2 border rounded-md"></div></div>
+<button onclick="calculateSpdNetSales()" class="bg-alfa-blue text-white text-xs font-bold px-4 py-2 rounded-lg">Hitung SPD & Net Sales</button>
+<div id="spdResultBox" class="p-3 rounded-lg bg-slate-50 border hidden text-xs space-y-1"></div></div>
 
-        <div id="calcTab-gm" class="calc-tab-content hidden space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div><label class="block font-semibold text-slate-600 mb-1">Harga Jual (Rp):</label><input type="number" id="gmHargaJual" placeholder="10000" class="w-full p-2 border rounded-md"></div>
-            <div><label class="block font-semibold text-slate-600 mb-1">HPP / Modal Buy (Rp):</label><input type="number" id="gmHpp" placeholder="8000" class="w-full p-2 border rounded-md"></div>
-          </div>
-          <button onclick="calculateGM()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-emerald-700 transition">Hitung Gross Margin</button>
-          <div id="gmResultBox" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hidden text-xs font-medium space-y-1"></div>
-        </div>
+<div id="calcTab-gm" class="calc-tab-content hidden space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+<div><label class="block font-semibold mb-1">Harga Jual (Rp):</label><input type="number" id="gmHargaJual" placeholder="10000" class="w-full p-2 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">HPP (Rp):</label><input type="number" id="gmHpp" placeholder="8000" class="w-full p-2 border rounded-md"></div></div>
+<button onclick="calculateGM()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg">Hitung Gross Margin</button>
+<div id="gmResultBox" class="p-3 rounded-lg bg-slate-50 border hidden text-xs space-y-1"></div></div>
 
-        <div id="calcTab-nsb" class="calc-tab-content hidden space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div><label class="block font-semibold text-slate-600 mb-1">Total Net Sales Sebulan (Rp):</label><input type="number" id="nsbNetSales" placeholder="300000000" class="w-full p-2 border rounded-md"></div>
-            <div><label class="block font-semibold text-slate-600 mb-1">Total Selisih / Barang Hilang (Rp):</label><input type="number" id="nsbSelisih" placeholder="700000" class="w-full p-2 border rounded-md"></div>
-            <div><label class="block font-semibold text-slate-600 mb-1">BTSB (%):</label><input type="number" id="nsbBtsb" value="0.15" step="0.01" class="w-full p-2 border rounded-md"></div>
-          </div>
-          <button onclick="calculateNSB()" class="bg-alfa-red text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-alfa-darkRed transition">Hitung NSB</button>
-          <div id="nsbResultBox" class="p-3 rounded-lg bg-slate-50 border border-slate-200 hidden text-xs font-medium space-y-1"></div>
-        </div>
-      </section>
+<div id="calcTab-nsb" class="calc-tab-content hidden space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+<div><label class="block font-semibold mb-1">Total Net Sales Sebulan (Rp):</label><input type="number" id="nsbNetSales" placeholder="300000000" class="w-full p-2 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">Total Selisih / Barang Hilang (Rp):</label><input type="number" id="nsbSelisih" placeholder="700000" class="w-full p-2 border rounded-md"></div>
+<div><label class="block font-semibold mb-1">BTSB (%):</label><input type="number" id="nsbBtsb" value="0.15" step="0.01" class="w-full p-2 border rounded-md"></div></div>
+<button onclick="calculateNSB()" class="bg-alfa-red text-white text-xs font-bold px-4 py-2 rounded-lg">Hitung NSB</button>
+<div id="nsbResultBox" class="p-3 rounded-lg bg-slate-50 border hidden text-xs space-y-1"></div></div>
+</section>
 
-      <section>
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="font-bold text-slate-800 text-base flex items-center gap-2"><i class="fa-solid fa-book-open text-alfa-red"></i> Modul Pembelajaran Ritel</h2>
-          <span id="moduleCount" class="text-xs font-medium bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full">7 Modul</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="modulesGrid"></div>
-      </section>
-    </main>
-  </div>
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-base"><i class="fa-solid fa-book-open text-alfa-red"></i> Modul Pembelajaran Ritel</h2>
+<span id="moduleCount" class="text-xs bg-slate-200 px-2.5 py-1 rounded-full">7 Modul</span></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="modulesGrid"></div>
+</section></main></div>
 
-  <div id="detailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden" id="print-modal-area">
-      <div class="px-6 py-4 bg-alfa-blue text-white flex justify-between items-center no-print">
-        <h3 id="modalTitle" class="font-bold text-lg">Detail Modul</h3>
-        <button onclick="closeModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
-      </div>
-      <div class="p-6 overflow-y-auto space-y-4 text-slate-700 text-sm leading-relaxed" id="modalContent"></div>
-      <div class="px-6 py-3 bg-slate-50 border-t flex justify-end gap-2 no-print">
-        <button onclick="window.print()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg text-xs flex items-center gap-1.5 transition"><i class="fa-solid fa-print"></i> Cetak Modul</button>
-        <button onclick="closeModal()" class="px-4 py-2 bg-alfa-blue hover:bg-blue-800 text-white font-semibold rounded-lg text-xs transition">Tutup</button>
-      </div>
-    </div>
-  </div>
+<div id="detailModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden" id="print-modal-area">
+<div class="px-6 py-4 bg-alfa-blue text-white flex justify-between no-print"><h3 id="modalTitle" class="font-bold text-lg">Detail Modul</h3><button onclick="closeModal()" class="text-xl font-bold">&times;</button></div>
+<div class="p-6 overflow-y-auto text-sm" id="modalContent"></div>
+<div class="px-6 py-3 bg-slate-50 border-t flex justify-end gap-2 no-print">
+<button onclick="window.print()" class="px-4 py-2 bg-slate-200 font-semibold rounded-lg text-xs"><i class="fa-solid fa-print"></i> Cetak Modul</button>
+<button onclick="closeModal()" class="px-4 py-2 bg-alfa-blue text-white font-semibold rounded-lg text-xs">Tutup</button></div>
+</div></div>
 
-  <footer class="bg-slate-800 text-slate-400 text-xs py-6 border-t border-slate-700 mt-12 no-print">
-    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-      <p class="font-medium text-slate-300">Portal Edukasi & Knowledge Base Operasional Toko Alfamart</p>
-      <p>&copy; 2026 Integrated Retail Management Knowledge Platform.</p>
-    </div>
-  </footer>
+<footer class="bg-slate-800 text-slate-400 text-xs py-6 mt-12 no-print"><div class="text-center space-y-2">
+<p class="font-medium text-slate-300">Portal Edukasi & Knowledge Base Operasional Toko Alfamart</p><p>&copy; 2026 Integrated Retail Management Knowledge Platform.</p></div></footer>
 
-  <script>
-    const modulesData = [
-      { id:'std', category:'kpi', title:'1. STD (Struk Transaction per Day)', desc:'Mengukur keramaian toko berdasarkan jumlah transaksi struk per hari.', tags:['STD','Traffic','Struk','Pelanggan'],
-        fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">1. STD (Struk Transaction per Day)</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><strong>Rumus:</strong> Jumlah struk / jumlah pelanggan per hari.</div><p class="mb-2"><strong>Fungsi:</strong> Mengukur <strong>KERAMAIAN TOKO</strong>. STD tinggi = toko ramai.</p>` },
-      { id:'apc', category:'kpi', title:'2. APC (Average Purchase Customer) / ATS', desc:'Mengukur kualitas belanja dan rata-rata uang yang dihabiskan pelanggan per struk.', tags:['APC','ATS','Suggestive Selling','Offering'],
-        fullText:`<h4 class="font-bold text-base text-alfa-blue mb-2">2. APC (Average Purchase Customer) / ATS</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-blue"><strong>Rumus:</strong> <code>APC = Total Sales / STD</code></div><p class="mb-2"><strong>Fungsi:</strong> Mengukur <strong>KUALITAS BELANJA</strong>. Rata-rata uang yang dihabiskan 1 pelanggan per struk.</p><p class="text-xs text-slate-600"><strong>Cara naikkan:</strong> Offering di kasir, display impulsif.</p>` },
-      { id:'spd', category:'kpi', title:'3. SPD (Sales Per Day)', desc:'Indikator pendapatan harian hasil akhir dari perkalian keramaian dan besar belanja.', tags:['SPD','Sales','Pendapatan','KPI'],
-        fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">3. SPD (Sales Per Day)</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><strong>Rumus:</strong> <code>SPD = STD x APC</code></div><p class="mb-2"><strong>Fungsi:</strong> Mengukur <strong>PENDAPATAN HARIAN</strong>. Ini hasil akhir dari keramaian (STD) x besar belanja (APC).</p>` },
-      { id:'netsales', category:'kpi', title:'4. Konsep Net Sales & E-Voucher', desc:'Proyeksi total penjualan bersih bulanan dan strategi khusus peningkatan E-Voucher.', tags:['Net Sales','JHK','E-Voucher','Omset Bulanan'],
-        fullText:`<h4 class="font-bold text-base text-alfa-blue mb-2">4. KONSEP NET SALES</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-blue"><code>Net Sales = SPD x JHK</code><br><code>SPD = STD x APC</code><br><strong>Jadi:</strong> <code>Net Sales = STD x APC x JHK</code></div><p class="mb-2"><strong>JHK =</strong> Jumlah Hari Kerja (hari buka toko). Mau Net Sales bulanan naik, harus: toko ramai, belanja banyak, dan toko jangan tutup.</p><div class="p-3 bg-blue-50 text-blue-900 rounded-lg text-xs border border-blue-200 mt-2"><strong>Khusus E-Voucher:</strong> Fokus naikkan STD E-Voucher dan APC E-Voucher dengan menawarkan pulsa/paket data ke setiap pelanggan.</div>` },
-      { id:'margin', category:'keuangan', title:'5. Gross Margin & HPP', desc:'Analisis persentase keuntungan, nilai rupiah margin, dan harga pokok pembelian dari supplier.', tags:['GM','Gross Margin','HPP','Profit','Harga Jual'],
-        fullText:`<h4 class="font-bold text-base text-emerald-700 mb-2">5. GROSS MARGIN & HPP</h4><ul class="space-y-2 mb-3 text-xs"><li class="p-2 bg-slate-50 rounded border"><strong>HPP:</strong> Harga modal beli dari supplier.</li><li class="p-2 bg-slate-50 rounded border"><strong>GM (Rp):</strong> <code>Harga Jual - HPP</code> (untung dalam rupiah)</li><li class="p-2 bg-slate-50 rounded border"><strong>GM (%):</strong> <code>(Harga Jual - HPP) / Harga Jual x 100%</code> (untung dalam persen)</li></ul><div class="p-3 bg-amber-50 text-amber-900 rounded-lg text-xs border border-amber-200"><strong>Hubungan:</strong> <code>Harga Jual = HPP + GM (Rp)</code></div>` },
-      { id:'ikt', category:'insentif', title:'6. IKT 2025 (Insentif Kerja Toko)', desc:'Syarat kelayakan bonus IKT dan catatan khusus persentase Gross Margin.', tags:['IKT','Insentif','Net Profit','Sales'],
-        fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">6. IKT 2025 (Insentif Kerja Toko)</h4><p class="mb-2">Target harus 100% semua baru dapat bonus:</p><ol class="list-decimal pl-5 space-y-1 mb-3 text-xs"><li>Total Sales (Retail + E-Voucher) = 100%</li><li>% Gross Margin & Value = 100%</li><li>Net Profit = 100%</li></ol><div class="p-3 bg-emerald-50 text-emerald-900 rounded-lg text-xs border border-emerald-200"><strong>Catatan:</strong> Apabila GM dibawah 100% tapi profit dan sales 100% lebih maka akan tetap menang IKT.</div>` },
-      { id:'nsb', category:'keuangan', title:'7. NSB (Nota Selisih Barang) & BTSB', desc:'Menghitung selisih barang hasil Stock Opname, batas toleransi, dan persen selisih terhadap Net Sales.', tags:['NSB','BTSB','Selisih Barang','Barang Hilang','Stock Opname'],
-        fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">7. NSB (Nota Selisih Barang) & BTSB</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><code>NSB = (Total Net Sales x BTSB) - Total Selisih Barang</code><br><code>% Selisih = (Total Selisih Barang / Total Net Sales) x 100%</code></div><p class="mb-2"><strong>BTSB</strong> = Batas Toleransi Selisih Barang, umumnya <strong>0,15%</strong> dari Net Sales sebulan.</p><ul class="space-y-2 mb-3 text-xs"><li class="p-2 bg-emerald-50 rounded border border-emerald-200"><strong>% Selisih di bawah 0,15%</strong> = aman, masih dalam toleransi, tidak ada tanggungan.</li><li class="p-2 bg-red-50 rounded border border-red-200"><strong>% Selisih di atas 0,15%</strong> = NSB minus, kelebihannya jadi tanggungan personil toko sesuai proxy jabatan dan hari kerja.</li></ul><div class="p-3 bg-amber-50 text-amber-900 rounded-lg text-xs border border-amber-200"><strong>Contoh:</strong> Net Sales Rp300.000.000, BTSB = Rp450.000. Barang hilang Rp700.000 (0,23%). NSB = 450.000 - 700.000 = <strong>-Rp250.000</strong>.</div>` }
-    ];
-
-    let currentCategory = 'all';
-    let bookmarks = JSON.parse(localStorage.getItem('alfamart_bookmarks') || '[]');
-    document.addEventListener('DOMContentLoaded', () => { renderModules(); updateBookmarkBadge(); });
-
-    function renderModules() {
-      const grid = document.getElementById('modulesGrid');
-      const searchVal = document.getElementById('searchInput').value.toLowerCase();
-      let filtered = modulesData.filter(m => {
-        const matchesCat = (currentCategory === 'all') ? true : (currentCategory === 'bookmark') ? bookmarks.includes(m.id) : (m.category === currentCategory);
-        const matchesSearch = m.title.toLowerCase().includes(searchVal) || m.desc.toLowerCase().includes(searchVal) || m.tags.some(t => t.toLowerCase().includes(searchVal));
-        return matchesCat && matchesSearch;
-      });
-      document.getElementById('moduleCount').innerText = `${filtered.length} Modul`;
-      if (filtered.length === 0) { grid.innerHTML = `<div class="col-span-2 text-center py-10 bg-white rounded-xl border border-dashed border-slate-300"><i class="fa-solid fa-folder-open text-slate-300 text-4xl mb-2"></i><p class="text-sm font-medium text-slate-500">Tidak ada modul yang ditemukan.</p></div>`; return; }
-      grid.innerHTML = filtered.map(m => {
-        const isBookmarked = bookmarks.includes(m.id);
-        return `<div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between p-4"><div>
-          <div class="flex justify-between items-start mb-2"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">${m.category}</span>
-          <button onclick="toggleBookmark('${m.id}')" class="text-slate-400 hover:text-yellow-500 transition"><i class="${isBookmarked ? 'fa-solid text-yellow-500' : 'fa-regular'} fa-bookmark"></i></button></div>
-          <h3 class="font-bold text-slate-800 text-sm mb-1">${m.title}</h3><p class="text-xs text-slate-600 line-clamp-2 mb-3">${m.desc}</p></div>
-          <div><div class="flex flex-wrap gap-1 mb-3">${m.tags.map(t => `<span class="text-[10px] bg-blue-50 text-alfa-blue px-1.5 py-0.5 rounded">#${t}</span>`).join('')}</div>
-          <button onclick="openModal('${m.id}')" class="w-full text-center text-xs font-bold text-alfa-blue bg-blue-50 hover:bg-alfa-blue hover:text-white py-2 rounded-lg transition">Baca Selengkapnya</button></div></div>`;
-      }).join('');
-    }
-    function filterCategory(cat) { currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => { btn.classList.remove('bg-alfa-blue','text-white'); btn.classList.add('text-slate-600'); });
-      event.currentTarget.classList.add('bg-alfa-blue','text-white'); event.currentTarget.classList.remove('text-slate-600'); renderModules(); }
-    function handleSearch() { renderModules(); }
-    function toggleBookmark(id) { bookmarks = bookmarks.includes(id) ? bookmarks.filter(b => b !== id) : [...bookmarks, id];
-      localStorage.setItem('alfamart_bookmarks', JSON.stringify(bookmarks)); updateBookmarkBadge(); renderModules(); }
-    function updateBookmarkBadge() { document.getElementById('bookmarkBadge').innerText = bookmarks.length; }
-    function openModal(id) { const item = modulesData.find(m => m.id === id); if (!item) return;
-      document.getElementById('modalTitle').innerText = item.title;
-      document.getElementById('modalContent').innerHTML = item.fullText;
-      document.getElementById('detailModal').classList.remove('hidden'); }
-    function closeModal() { document.getElementById('detailModal').classList.add('hidden'); }
-    function switchCalcTab(tabKey) {
-      document.querySelectorAll('.calc-tab-btn').forEach(btn => { btn.classList.remove('text-alfa-red','border-b-2','border-alfa-red'); btn.classList.add('text-slate-500'); });
-      document.querySelectorAll('.calc-tab-content').forEach(c => c.classList.add('hidden'));
-      document.getElementById(`tabBtn-${tabKey}`).classList.add('text-alfa-red','border-b-2','border-alfa-red');
-      document.getElementById(`tabBtn-${tabKey}`).classList.remove('text-slate-500');
-      document.getElementById(`calcTab-${tabKey}`).classList.remove('hidden'); }
-    function calcQuickSpd() { const std = parseFloat(document.getElementById('quickStd').value) || 0;
-      const apc = parseFloat(document.getElementById('quickApc').value) || 0;
-      document.getElementById('quickSpdResult').innerText = `Rp ${(std * apc).toLocaleString('id-ID')}`; }
-    function calculateSpdNetSales() { const std = parseFloat(document.getElementById('calcStd').value) || 0;
-      const apc = parseFloat(document.getElementById('calcApc').value) || 0;
-      const jhk = parseFloat(document.getElementById('calcJhk').value) || 0;
-      const spd = std * apc, box = document.getElementById('spdResultBox'); box.classList.remove('hidden');
-      box.innerHTML = `<div><strong>Hasil SPD:</strong> Rp ${spd.toLocaleString('id-ID')}</div><div><strong>Proyeksi Net Sales:</strong> Rp ${(spd * jhk).toLocaleString('id-ID')}</div>`; }
-    function calculateGM() { const hargaJual = parseFloat(document.getElementById('gmHargaJual').value) || 0;
-      const hpp = parseFloat(document.getElementById('gmHpp').value) || 0;
-      const gmRp = hargaJual - hpp, gmPct = hargaJual > 0 ? (gmRp / hargaJual) * 100 : 0;
-      const box = document.getElementById('gmResultBox'); box.classList.remove('hidden');
-      box.innerHTML = `<div><strong>Gross Margin (Rp):</strong> Rp ${gmRp.toLocaleString('id-ID')}</div><div><strong>Gross Margin (%):</strong> ${gmPct.toFixed(2).replace('.', ',')}%</div>`; }
-    function calculateNSB() { const netSales = parseFloat(document.getElementById('nsbNetSales').value) || 0;
-      const selisih = parseFloat(document.getElementById('nsbSelisih').value) || 0;
-      const btsbPersen = parseFloat(document.getElementById('nsbBtsb').value) || 0.15;
-      const box = document.getElementById('nsbResultBox'); box.classList.remove('hidden');
-      if (netSales <= 0) { box.innerHTML = '<span class="text-alfa-red font-bold">Isi Total Net Sales dulu ya.</span>'; return; }
-      const btsbRp = netSales * (btsbPersen / 100), nsb = btsbRp - selisih;
-      const persenSelisih = (selisih / netSales) * 100, aman = nsb >= 0;
-      const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-      box.innerHTML = `<div>Batas Toleransi (BTSB ${String(btsbPersen).replace('.', ',')}%): <strong>${rp(btsbRp)}</strong></div>
-        <div>Total Selisih Barang: <strong>${rp(selisih)}</strong></div>
-        <div>% Selisih Barang: <strong>${persenSelisih.toFixed(2).replace('.', ',')}%</strong> dari Net Sales</div>
-        <div class="pt-1 border-t border-slate-200">Hasil NSB: <strong class="${aman ? 'text-emerald-600' : 'text-alfa-red'}">${nsb < 0 ? '-' : ''}${rp(Math.abs(nsb))}</strong></div>
-        <div class="${aman ? 'text-emerald-600' : 'text-alfa-red'} font-bold">${aman ? 'AMAN, masih dalam batas toleransi. Tidak ada tanggungan.' : 'LEWAT TOLERANSI, ' + rp(Math.abs(nsb)) + ' jadi tanggungan personil toko.'}</div>`; }
-  </script>
+<script>
+const modulesData=[
+{id:'std',category:'kpi',title:'1. STD (Struk Transaction per Day)',desc:'Mengukur keramaian toko berdasarkan jumlah transaksi struk per hari.',tags:['STD','Traffic','Struk'],fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">1. STD</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><strong>Rumus:</strong> Jumlah struk per hari.</div><p><strong>Fungsi:</strong> Mengukur <strong>KERAMAIAN TOKO</strong>.</p>`},
+{id:'apc',category:'kpi',title:'2. APC (Average Purchase Customer) / ATS',desc:'Rata-rata uang yang dihabiskan pelanggan per struk.',tags:['APC','ATS','Offering'],fullText:`<h4 class="font-bold text-base text-alfa-blue mb-2">2. APC / ATS</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-blue"><code>APC = Total Sales / STD</code></div><p><strong>Fungsi:</strong> Mengukur <strong>KUALITAS BELANJA</strong>.</p><p class="text-xs mt-2"><strong>Cara naikkan:</strong> Offering di kasir, display impulsif.</p>`},
+{id:'spd',category:'kpi',title:'3. SPD (Sales Per Day)',desc:'Pendapatan harian dari keramaian x besar belanja.',tags:['SPD','Sales','KPI'],fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">3. SPD</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><code>SPD = STD x APC</code></div><p><strong>Fungsi:</strong> Mengukur <strong>PENDAPATAN HARIAN</strong>.</p>`},
+{id:'netsales',category:'kpi',title:'4. Konsep Net Sales & E-Voucher',desc:'Total penjualan bersih bulanan dan strategi E-Voucher.',tags:['Net Sales','JHK','E-Voucher'],fullText:`<h4 class="font-bold text-base text-alfa-blue mb-2">4. NET SALES</h4><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-blue"><code>Net Sales = SPD x JHK = STD x APC x JHK</code></div><p class="mb-2"><strong>JHK</strong> = Jumlah Hari Kerja. Toko ramai, belanja banyak, jangan tutup.</p><div class="p-3 bg-blue-50 rounded-lg text-xs border border-blue-200"><strong>E-Voucher:</strong> tawarkan pulsa/paket data ke setiap pelanggan.</div>`},
+{id:'nsb',category:'keuangan',title:'5. NSB (Nota Selisih Barang) & BTSB',desc:'Arti NSB, rumus rupiah dan persennya, batas toleransi barang hilang.',tags:['NSB','BTSB','Selisih Barang','Barang Hilang','Stock Opname'],fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">5. NSB & BTSB</h4><p class="mb-2"><strong>Arti NSB:</strong> Nota Selisih Barang adalah nilai rupiah barang dagangan yang dinyatakan selisih/hilang sesuai hasil Stock Opname (SO) di toko, setelah dikurangi BTSB. Kalau lewat batas toleransi, kelebihannya jadi tanggungan karyawan sesuai proporsi yang ditentukan.</p><p class="mb-2"><strong>Arti BTSB:</strong> Batas Toleransi Selisih Barang, batas maksimal barang hilang yang ditoleransi, umumnya <strong>0,15%</strong> dari Net Sales sebulan.</p><div class="p-3 bg-slate-100 rounded-lg font-mono text-xs mb-3 border-l-4 border-alfa-red"><strong>Rumus NSB (Rp):</strong><br><code>NSB = (Total Net Sales x BTSB) - Total Selisih Barang</code><br><br><strong>Rumus BTSB (Rp):</strong><br><code>BTSB = Total Net Sales x 0,15%</code><br><br><strong>Rumus % Selisih:</strong><br><code>% Selisih = (Total Selisih Barang / Total Net Sales) x 100%</code></div><ul class="space-y-2 mb-3 text-xs"><li class="p-2 bg-slate-50 rounded border"><strong>Total Net Sales:</strong> total penjualan 1 bulan.</li><li class="p-2 bg-slate-50 rounded border"><strong>Total Selisih Barang:</strong> nilai barang hilang yang sudah di-adjustment saat SO.</li><li class="p-2 bg-emerald-50 rounded border border-emerald-200"><strong>NSB plus / % di bawah 0,15%</strong> = aman, tidak ada tanggungan.</li><li class="p-2 bg-red-50 rounded border border-red-200"><strong>NSB minus / % di atas 0,15%</strong> = lewat toleransi, minusnya jadi tanggungan personil.</li></ul><div class="p-3 bg-amber-50 rounded-lg text-xs border border-amber-200 mb-3"><strong>Contoh minus:</strong> Net Sales Rp300.000.000, BTSB Rp450.000. Hilang Rp700.000 = <strong>0,23%</strong>. NSB = 450.000 - 700.000 = <strong>-Rp250.000</strong>.<br><br><strong>Contoh aman:</strong> Hilang Rp300.000 = <strong>0,10%</strong>. NSB = <strong>+Rp150.000</strong>, aman.</div><p class="mb-2 text-xs"><strong>Penyebab barang hilang:</strong> internal (personil toko) dan eksternal (pencurian/pengutilan pihak luar).</p><div class="p-3 bg-blue-50 rounded-lg text-xs border border-blue-200"><strong>Proxy NSB:</strong> Crew 3-4 = 1, Acos 4 = 1, Acos 5 = 1,25, Acos 6 = 1,50, Cos 6 = 1,50, Cos 7 = 1,75, Cos 8 = 2.</div>`},
+{id:'margin',category:'keuangan',title:'6. Gross Margin & HPP',desc:'Persentase keuntungan dan harga pokok pembelian.',tags:['GM','Gross Margin','HPP'],fullText:`<h4 class="font-bold text-base text-emerald-700 mb-2">6. GROSS MARGIN & HPP</h4><ul class="space-y-2 mb-3 text-xs"><li class="p-2 bg-slate-50 rounded border"><strong>HPP:</strong> harga modal dari supplier.</li><li class="p-2 bg-slate-50 rounded border"><strong>GM (Rp):</strong> <code>Harga Jual - HPP</code></li><li class="p-2 bg-slate-50 rounded border"><strong>GM (%):</strong> <code>(Harga Jual - HPP) / Harga Jual x 100%</code></li></ul><div class="p-3 bg-amber-50 rounded-lg text-xs border border-amber-200"><code>Harga Jual = HPP + GM (Rp)</code></div>`},
+{id:'ikt',category:'insentif',title:'7. IKT 2025 (Insentif Kerja Toko)',desc:'Syarat kelayakan bonus IKT.',tags:['IKT','Insentif','Net Profit'],fullText:`<h4 class="font-bold text-base text-alfa-red mb-2">7. IKT 2025</h4><p class="mb-2">Target 100% semua baru dapat bonus:</p><ol class="list-decimal pl-5 space-y-1 mb-3 text-xs"><li>Total Sales = 100%</li><li>% Gross Margin & Value = 100%</li><li>Net Profit = 100%</li></ol><div class="p-3 bg-emerald-50 rounded-lg text-xs border border-emerald-200"><strong>Catatan:</strong> GM di bawah 100% tapi profit dan sales 100% lebih, tetap menang IKT.</div>`}
+];
+let currentCategory='all',bookmarks=JSON.parse(localStorage.getItem('alfamart_bookmarks')||'[]');
+document.addEventListener('DOMContentLoaded',()=>{renderModules();updateBookmarkBadge()});
+function renderModules(){const grid=document.getElementById('modulesGrid'),q=document.getElementById('searchInput').value.toLowerCase();
+let f=modulesData.filter(m=>{const c=currentCategory==='all'?true:currentCategory==='bookmark'?bookmarks.includes(m.id):m.category===currentCategory;
+return c&&(m.title.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q)||m.tags.some(t=>t.toLowerCase().includes(q)))});
+document.getElementById('moduleCount').innerText=f.length+' Modul';
+if(!f.length){grid.innerHTML='<div class="col-span-2 text-center py-10 bg-white rounded-xl border border-dashed"><p class="text-sm text-slate-500">Tidak ada modul yang ditemukan.</p></div>';return}
+grid.innerHTML=f.map(m=>`<div class="bg-white rounded-xl border shadow-sm p-4 flex flex-col justify-between"><div>
+<div class="flex justify-between mb-2"><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100">${m.category}</span>
+<button onclick="toggleBookmark('${m.id}')"><i class="${bookmarks.includes(m.id)?'fa-solid text-yellow-500':'fa-regular'} fa-bookmark"></i></button></div>
+<h3 class="font-bold text-sm mb-1">${m.title}</h3><p class="text-xs text-slate-600 mb-3">${m.desc}</p></div>
+<div><div class="flex flex-wrap gap-1 mb-3">${m.tags.map(t=>`<span class="text-[10px] bg-blue-50 text-alfa-blue px-1.5 py-0.5 rounded">#${t}</span>`).join('')}</div>
+<button onclick="openModal('${m.id}')" class="w-full text-xs font-bold text-alfa-blue bg-blue-50 hover:bg-alfa-blue hover:text-white py-2 rounded-lg">Baca Selengkapnya</button></div></div>`).join('')}
+function filterCategory(cat){currentCategory=cat;document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('bg-alfa-blue','text-white');b.classList.add('text-slate-600')});event.currentTarget.classList.add('bg-alfa-blue','text-white');event.currentTarget.classList.remove('text-slate-600');renderModules()}
+function handleSearch(){renderModules()}
+function toggleBookmark(id){bookmarks=bookmarks.includes(id)?bookmarks.filter(b=>b!==id):[...bookmarks,id];localStorage.setItem('alfamart_bookmarks',JSON.stringify(bookmarks));updateBookmarkBadge();renderModules()}
+function updateBookmarkBadge(){document.getElementById('bookmarkBadge').innerText=bookmarks.length}
+function openModal(id){const m=modulesData.find(x=>x.id===id);if(!m)return;document.getElementById('modalTitle').innerText=m.title;document.getElementById('modalContent').innerHTML=m.fullText;document.getElementById('detailModal').classList.remove('hidden')}
+function closeModal(){document.getElementById('detailModal').classList.add('hidden')}
+function switchCalcTab(k){document.querySelectorAll('.calc-tab-btn').forEach(b=>{b.classList.remove('text-alfa-red','border-b-2','border-alfa-red');b.classList.add('text-slate-500')});
+document.querySelectorAll('.calc-tab-content').forEach(c=>c.classList.add('hidden'));
+document.getElementById('tabBtn-'+k).classList.add('text-alfa-red','border-b-2','border-alfa-red');
+document.getElementById('tabBtn-'+k).classList.remove('text-slate-500');
+document.getElementById('calcTab-'+k).classList.remove('hidden')}
+function calcQuickSpd(){const s=parseFloat(document.getElementById('quickStd').value)||0,a=parseFloat(document.getElementById('quickApc').value)||0;
+document.getElementById('quickSpdResult').innerText='Rp '+(s*a).toLocaleString('id-ID')}
+function calculateSpdNetSales(){const s=parseFloat(document.getElementById('calcStd').value)||0,a=parseFloat(document.getElementById('calcApc').value)||0,j=parseFloat(document.getElementById('calcJhk').value)||0,spd=s*a,box=document.getElementById('spdResultBox');
+box.classList.remove('hidden');box.innerHTML=`<div><strong>Hasil SPD:</strong> Rp ${spd.toLocaleString('id-ID')}</div><div><strong>Proyeksi Net Sales:</strong> Rp ${(spd*j).toLocaleString('id-ID')}</div>`}
+function calculateGM(){const j=parseFloat(document.getElementById('gmHargaJual').value)||0,h=parseFloat(document.getElementById('gmHpp').value)||0,gm=j-h,p=j>0?gm/j*100:0,box=document.getElementById('gmResultBox');
+box.classList.remove('hidden');box.innerHTML=`<div><strong>Gross Margin (Rp):</strong> Rp ${gm.toLocaleString('id-ID')}</div><div><strong>Gross Margin (%):</strong> ${p.toFixed(2).replace('.',',')}%</div>`}
+function calculateNSB(){const ns=parseFloat(document.getElementById('nsbNetSales').value)||0,sel=parseFloat(document.getElementById('nsbSelisih').value)||0,bp=parseFloat(document.getElementById('nsbBtsb').value)||0.15,box=document.getElementById('nsbResultBox');
+box.classList.remove('hidden');if(ns<=0){box.innerHTML='<span class="text-alfa-red font-bold">Isi Total Net Sales dulu ya.</span>';return}
+const btsb=ns*bp/100,nsb=btsb-sel,persen=sel/ns*100,aman=nsb>=0,rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+box.innerHTML=`<div>Batas Toleransi (BTSB ${String(bp).replace('.',',')}%): <strong>${rp(btsb)}</strong></div><div>Total Selisih Barang: <strong>${rp(sel)}</strong></div><div>% Selisih Barang: <strong>${persen.toFixed(2).replace('.',',')}%</strong> dari Net Sales</div><div class="pt-1 border-t">Hasil NSB: <strong class="${aman?'text-emerald-600':'text-alfa-red'}">${nsb<0?'-':''}${rp(Math.abs(nsb))}</strong></div><div class="${aman?'text-emerald-600':'text-alfa-red'} font-bold">${aman?'AMAN, masih dalam batas toleransi. Tidak ada tanggungan.':'LEWAT TOLERANSI, '+rp(Math.abs(nsb))+' jadi tanggungan personil toko.'}</div>`}
+</script>
 </body>
 </html>
