@@ -31,6 +31,19 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
+    <!-- MENU -->
+    <nav id="menuUtama" class="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
+      <div class="flex flex-wrap gap-2 justify-center">
+        <button onclick="keBagian(0)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">🎯 Target</button>
+        <button onclick="keBagian(1)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">✏️ Input Shift</button>
+        <button onclick="keBagian(2)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">📋 Laporan</button>
+        <button onclick="keBagian(3)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">🧮 Simulasi</button>
+        <button onclick="keBagian(4)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">💾 Simpan Bulanan</button>
+        <button onclick="keBagian(5)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">🗂️ Arsip</button>
+        <button onclick="keBagian(6)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">📊 Analisis</button>
+      </div>
+    </nav>
+
     <!-- 1. TARGET TETAP -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -289,6 +302,12 @@
     </section>
   </main>
 
+  <!-- TOMBOL KEMBALI KE MENU -->
+  <button id="btnKembaliMenu" onclick="kembaliKeMenu()"
+    class="hidden fixed bottom-5 right-5 z-50 bg-red-700 hover:bg-red-800 text-white text-sm font-bold px-4 py-3 rounded-full shadow-lg">
+    ⬆ Kembali ke Menu
+  </button>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUOfuT5RFk7lhhd6dHmEgRRdM99OMTkF43hm-zfyE7ex1XhAnijIZz71BAOq_ytideoA/exec";
     const KASIR_MAP = {
@@ -297,6 +316,22 @@
     };
     const MONTH_INDEX = {jan:0,january:0,feb:1,february:1,mar:2,march:2,apr:3,april:3,may:4,mei:4,jun:5,june:5,jul:6,july:6,aug:7,august:7,agu:7,agustus:7,sep:8,september:8,oct:9,october:9,okt:9,oktober:9,nov:10,november:10,nop:10,nopember:10,dec:11,december:11,des:11,desember:11};
     let state = { targets:{sg:10,psm:60,pwp:40,seger:10,member:70}, laporan:[] };
+
+    // ===== MENU & TOMBOL KEMBALI =====
+    function keBagian(i){
+      const bagian=document.querySelectorAll("main > section");
+      if(bagian[i]) bagian[i].scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    function kembaliKeMenu(){
+      document.getElementById("menuUtama").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    window.addEventListener("scroll",()=>{
+      const btn=document.getElementById("btnKembaliMenu");
+      if(!btn) return;
+      if(window.scrollY>300) btn.classList.remove("hidden");
+      else btn.classList.add("hidden");
+    });
+    // ===== END MENU =====
 
     // ===== SIMULASI PENAWARAN LANGSUNG =====
     let SIM = [
@@ -409,13 +444,13 @@
         tot.seger+=Number(row.seger?.actual)||0;
         tot.member+=Number(row.member?.actual)||0;
       });
-      const nilai=document.getElementById("inp_periode_bulanan").value; // contoh: 2027-01
+      const nilai=document.getElementById("inp_periode_bulanan").value;
       const namaBulan=["Januari","Februari","Maret","April","Mei","Juni","Juli",
                        "Agustus","September","Oktober","November","Desember"];
       let periode="";
       if(nilai){
         const [tahun,bulan]=nilai.split("-");
-        periode=namaBulan[Number(bulan)-1]+" "+tahun; // jadi: Januari 2027
+        periode=namaBulan[Number(bulan)-1]+" "+tahun;
       }
       return {periode:periode,totalShift:state.laporan.length,...tot,
               disimpan:new Date().toLocaleString("id-ID",{timeZone:"Asia/Makassar"})};
