@@ -201,11 +201,24 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-800">Simpan Laporan Bulanan</h2>
-          <p class="text-xs text-slate-500">Simpan rekap bulan ini ke sheet Rekap_Bulanan_Simpan, lalu kosongkan Laporan buat mulai bulan baru dari awal</p>
+          <p class="text-xs text-slate-500">Simpan rekap bulan ini ke sheet sesuai nama bulannya, lalu kosongkan Laporan buat mulai bulan baru dari awal</p>
         </div>
         <button onclick="simpanLaporanBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">💾 Simpan Bulanan &amp; Mulai Bulan Baru</button>
       </div>
       <div id="rekapBulananList" class="mt-4 space-y-2 text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- 3D. ARSIP BULANAN -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <h2 class="text-base font-bold text-slate-800">Arsip Bulanan</h2>
+      <p class="text-xs text-slate-500 mb-3">Buka lagi rincian bulan yang sudah disimpan, tanggal 1 sampai 31</p>
+      <div class="flex flex-wrap gap-2">
+        <select id="pilihArsip" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+          <option value="">-- Pilih Bulan --</option>
+        </select>
+        <button onclick="bukaArsip()" class="bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">Buka Arsip</button>
+      </div>
+      <div id="arsipHasil" class="mt-4"></div>
     </section>
 
     <!-- 4. ANALISIS -->
@@ -275,7 +288,7 @@
   </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJ4Y7LER3q7RJdx28l5kzHFGAW-r_fVnyhFaMB7Mbe0Oqk6PY9pI0kduopjQdw2sw5ww/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYqEVG3lbhe9HEm4L7un7W7pYd-hAHsNnddFXe_A81ecpFPoJBYHWFjXKmLxuOAv2iYw/exec";
     const KASIR_MAP = {
       "19012226":"ABDURRAHIM","21063610":"DINI AMELIA","22069357":"ANSHOR H",
       "26012274":"DEWI SINTA","26014513":"MUDZALIFAH","26014456":"SHOLAHUDIN"
@@ -437,7 +450,7 @@
     async function simpanLaporanBulanan(){
       if(state.laporan.length===0){alert("Belum ada data laporan yang bisa disimpan Bun.");return;}
       const ringkasan=hitungRingkasanBulanan();
-      if(!confirm(`Simpan laporan ${ringkasan.periode} (${ringkasan.totalShift} shift), lalu kosongkan Laporan buat mulai bulan baru?`)) return;
+      if(!confirm(`Simpan laporan ${ringkasan.periode} (${ringkasan.totalShift} shift) ke sheet ${ringkasan.periode}, lalu kosongkan Laporan buat mulai bulan baru?`)) return;
       setSyncStatus("Menyimpan laporan bulanan...");
       try{
         const result=await postToScript({action:"simpanLaporanBulanan",ringkasan:ringkasan});
@@ -447,14 +460,80 @@
         renderArsipBulanan();
         const closing=await postToScript({action:"prosesClosing"});
         if(closing.status==="error"||closing.success===false) throw new Error("Rekap tersimpan, tapi Laporan gagal dikosongkan: "+(closing.message||""));
-        alert(`Laporan ${ringkasan.periode} tersimpan. Laporan sudah dikosongkan, siap mulai bulan baru dari awal.`);
+        alert(`Laporan ${ringkasan.periode} tersimpan di sheet ${ringkasan.periode}. Laporan sudah dikosongkan, siap mulai bulan baru dari awal.`);
         await loadAllData();
+        await muatDaftarArsip();
       }catch(err){
         console.error(err);setSyncStatus("Gagal Simpan Bulanan",true);
         alert("Gagal: "+err.message);
       }
     }
     // ===== END SIMPAN LAPORAN BULANAN =====
+
+    // ===== ARSIP BULANAN =====
+    async function muatDaftarArsip(){
+      try{
+        const res=await fetch(SCRIPT_URL+"?arsip=list&t="+Date.now());
+        const data=JSON.parse(await res.text());
+        const sel=document.getElementById("pilihArsip");
+        if(!sel) return;
+        sel.innerHTML='<option value="">-- Pilih Bulan --</option>'+
+          (data.arsip||[]).map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      }catch(e){console.error(e);}
+    }
+    async function bukaArsip(){
+      const nama=document.getElementById("pilihArsip").value;
+      const box=document.getElementById("arsipHasil");
+      if(!nama){alert("Pilih bulannya dulu Bun.");return;}
+      box.innerHTML='<p class="text-sm text-slate-400">Memuat arsip '+escapeHtml(nama)+'...</p>';
+      try{
+        const res=await fetch(SCRIPT_URL+"?arsip="+encodeURIComponent(nama)+"&t="+Date.now());
+        const data=JSON.parse(await res.text());
+        if(data.status==="error") throw new Error(data.message);
+        const rows=(data.data||[]).slice().sort((a,b)=>
+          String(a.tanggal).localeCompare(String(b.tanggal)) || (Number(a.shift)-Number(b.shift)));
+        if(rows.length===0){box.innerHTML='<p class="text-sm text-slate-400">Arsip ini kosong.</p>';return;}
+        const tot=rows.reduce((t,r)=>({sg:t.sg+r.sg,psm:t.psm+r.psm,pwp:t.pwp+r.pwp,
+          seger:t.seger+r.seger,member:t.member+r.member}),{sg:0,psm:0,pwp:0,seger:0,member:0});
+        box.innerHTML=`
+          <p class="text-sm font-bold mb-2">${escapeHtml(nama)}, ${rows.length} shift</p>
+          <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-800 text-white"><tr>
+              <th class="border border-slate-700 px-2 py-2 text-left">Tanggal</th>
+              <th class="border border-slate-700 px-2 py-2">Shift</th>
+              <th class="border border-slate-700 px-2 py-2 text-left">NIK</th>
+              <th class="border border-slate-700 px-2 py-2 text-left">Nama</th>
+              <th class="border border-slate-700 px-2 py-2">SG</th>
+              <th class="border border-slate-700 px-2 py-2">PSM</th>
+              <th class="border border-slate-700 px-2 py-2">PWP</th>
+              <th class="border border-slate-700 px-2 py-2">Seger</th>
+              <th class="border border-slate-700 px-2 py-2">Member</th>
+            </tr></thead>
+            <tbody>${rows.map(r=>`<tr class="hover:bg-slate-50">
+              <td class="border border-slate-200 px-2 py-2 whitespace-nowrap">${escapeHtml(r.tanggal)}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${escapeHtml(String(r.shift))}</td>
+              <td class="border border-slate-200 px-2 py-2">${escapeHtml(r.nik)}</td>
+              <td class="border border-slate-200 px-2 py-2 font-medium">${escapeHtml(r.nama)}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${r.sg}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${r.psm}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${r.pwp}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${r.seger}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${r.member}</td>
+            </tr>`).join("")}
+            <tr class="bg-amber-50 font-bold">
+              <td class="border border-slate-200 px-2 py-2" colspan="4">TOTAL ${escapeHtml(nama).toUpperCase()}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${tot.sg}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${tot.psm}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${tot.pwp}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${tot.seger}</td>
+              <td class="border border-slate-200 px-2 py-2 text-center">${tot.member}</td>
+            </tr></tbody>
+          </table></div>`;
+      }catch(err){
+        box.innerHTML='<p class="text-sm text-red-600">Gagal membuka arsip: '+escapeHtml(err.message)+'</p>';
+      }
+    }
+    // ===== END ARSIP BULANAN =====
 
     function syncKasirFromNik(){
       const nik=document.getElementById("inp_nik").value;
@@ -731,6 +810,7 @@
       renderArsipBulanan();
       updateClosingVisibility();
       loadAllData();
+      muatDaftarArsip();
     });
   </script>
 </body>
