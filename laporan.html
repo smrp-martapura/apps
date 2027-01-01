@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitoring Kasir — SMRP Martapura</title>
+  <title>Monitoring Kasir - SMRP Martapura</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .inp-krem{background:#fed7aa}
@@ -19,7 +19,7 @@
   <header class="bg-red-700 text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR — SMRP MARTAPURA</h1>
+        <h1 class="text-lg sm:text-xl font-bold tracking-wide">MONITORING KASIR - SMRP MARTAPURA</h1>
         <p class="text-xs text-red-100">Target Tetap, Pencapaian Shift, Rekap Transaksi &amp; Analisis GAP / PSM Mingguan</p>
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
@@ -57,7 +57,7 @@
     <!-- 2. FORM INPUT LAPORAN SHIFT -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
       <h2 class="text-base font-bold text-slate-800 mb-1">Input Laporan Shift Kasir</h2>
-      <p class="text-xs text-slate-500 mb-4">Pilih NIK kasir — nama otomatis terisi dan data dikirim ke tab <span class="font-semibold">Laporan</span></p>
+      <p class="text-xs text-slate-500 mb-4">Pilih NIK kasir, nama otomatis terisi dan data dikirim ke tab <span class="font-semibold">Laporan</span></p>
       <form id="laporanForm" onsubmit="submitLaporan(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
@@ -69,12 +69,12 @@
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pilih NIK Kasir</label>
             <select id="inp_nik" onchange="syncKasirFromNik()" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-500">
               <option value="">-- Pilih NIK --</option>
-              <option value="19012226">19012226 — ABDURRAHIM</option>
-              <option value="21063610">21063610 — DINI AMELIA</option>
-              <option value="22069357">22069357 — ANSHOR H</option>
-              <option value="26012274">26012274 — DEWI SINTA</option>
-              <option value="26014513">26014513 — MUDZALIFAH</option>
-              <option value="26014456">26014456 — SHOLAHUDIN</option>
+              <option value="19012226">19012226 - ABDURRAHIM</option>
+              <option value="21063610">21063610 - DINI AMELIA</option>
+              <option value="22069357">22069357 - ANSHOR H</option>
+              <option value="26012274">26012274 - DEWI SINTA</option>
+              <option value="26014513">26014513 - MUDZALIFAH</option>
+              <option value="26014456">26014456 - SHOLAHUDIN</option>
             </select></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kasir (Otomatis)</label>
             <input id="inp_nama" type="text" readonly required placeholder="Terisi otomatis dari NIK" class="w-full border border-slate-200 bg-slate-100 text-slate-700 font-semibold rounded-lg px-3 py-2 text-sm focus:outline-none" /></div>
@@ -103,7 +103,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-slate-800">Detail Transaksi Laporan Shift (Tab: Laporan)</h2>
-          <p id="subHeaderInfo" class="text-xs text-slate-500">Data tersinkronisasi dari Google Spreadsheet • Diperbarui: -</p>
+          <p id="subHeaderInfo" class="text-xs text-slate-500">Data tersinkronisasi dari Google Spreadsheet, Diperbarui: -</p>
         </div>
         <input id="searchInput" type="text" oninput="renderAll()" placeholder="Cari nama / NIK / tanggal..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
       </div>
@@ -196,6 +196,18 @@
       </div>
     </section>
 
+    <!-- 3C. SIMPAN LAPORAN BULANAN -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Simpan Laporan Bulanan</h2>
+          <p class="text-xs text-slate-500">Simpan rekap bulan ini ke sheet Rekap_Bulanan_Simpan, lalu kosongkan Laporan buat mulai bulan baru dari awal</p>
+        </div>
+        <button onclick="simpanLaporanBulanan()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition">💾 Simpan Bulanan &amp; Mulai Bulan Baru</button>
+      </div>
+      <div id="rekapBulananList" class="mt-4 space-y-2 text-xs sm:text-sm"></div>
+    </section>
+
     <!-- 4. ANALISIS -->
     <section class="bg-slate-900 text-slate-100 rounded-2xl shadow-lg border border-slate-800 p-4 sm:p-6 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -217,7 +229,7 @@
       <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs sm:text-sm font-bold text-slate-200 uppercase">🗓️ RINCIAN AKUMULASI ACTUAL PSM PER PERIODE MINGGUAN</h3>
-          <span class="text-[11px] text-slate-400">Update otomatis per minggu (Tgl 1–7, 8–15, 16–23, 24–Akhir)</span>
+          <span class="text-[11px] text-slate-400">Update otomatis per minggu (Tgl 1-7, 8-15, 16-23, 24-Akhir)</span>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
           <div class="bg-slate-900/80 border border-slate-700/60 rounded-lg p-3"><div class="text-[11px] text-slate-400">Periode 1 (Tgl 1 - 7)</div><div id="psm_p1" class="text-xl font-bold text-white mt-1">0</div></div>
@@ -272,7 +284,6 @@
     let state = { targets:{sg:10,psm:60,pwp:40,seger:10,member:70}, laporan:[] };
 
     // ===== SIMULASI PENAWARAN LANGSUNG =====
-    // Pengisian HANYA kolom orange (Target, Actual, Hari Kerja) dan kuning (Target Baru/Hari)
     let SIM = [
       {nama:'APC VS TARGET', bobot:25, target:40388, actual:45778, be:null},
       {nama:'PWP',           bobot:25, target:753,   actual:514,   be:25},
@@ -335,7 +346,7 @@
             <p class="font-black text-sm">${d.nama}</p>
             <p class="text-sm">Kurang <b>${fmtN(kurang)}</b> lagi untuk 100%</p>
             <p class="text-sm">Harus kejar <b class="text-red-600 text-base">${fmtN(harus)} /hari</b> di sisa ${sisa} hari</p>
-            <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari → hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
+            <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari, hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
           </div>`;
         }
       });
@@ -358,10 +369,10 @@
       t+=`Hari Kerja: ${document.getElementById('hkBerjalan').value}/${document.getElementById('hkTotal').value} (Sisa ${document.getElementById('hkSisa').textContent} hari, TF ${document.getElementById('tf').textContent})\n--------------------------------\n`;
       SIM.forEach((d,i)=>{
         t+=`${d.nama} (Bobot ${d.bobot})\nTarget ${fmtN(d.target)} | Actual ${fmtN(d.actual)} (${document.getElementById('simAcv-'+i).textContent}) | Poin ${document.getElementById('simPoin-'+i).textContent}\n`;
-        if(d.be!==null) t+=`BE ${fmtN(d.be)}/hari → ACV ${document.getElementById('simAcvbe-'+i).textContent} | Poin BE ${document.getElementById('simPoinbe-'+i).textContent}\n`;
+        if(d.be!==null) t+=`BE ${fmtN(d.be)}/hari, ACV ${document.getElementById('simAcvbe-'+i).textContent} | Poin BE ${document.getElementById('simPoinbe-'+i).textContent}\n`;
         t+=`\n`;
       });
-      t+=`--------------------------------\nTOTAL POIN: ${document.getElementById('simTotalPoin').textContent} → BE: ${document.getElementById('simTotalPoinBE').textContent}\n`;
+      t+=`--------------------------------\nTOTAL POIN: ${document.getElementById('simTotalPoin').textContent} ke BE: ${document.getElementById('simTotalPoinBE').textContent}\n`;
       t+=document.getElementById('simKesimpulan').textContent;
       const st=document.getElementById('simStatus');
       try{ await navigator.clipboard.writeText(t); }
@@ -372,6 +383,78 @@
       st.textContent='✅ Teks simulasi tersalin! Tinggal paste ke WA.'; st.style.color='green';
     }
     // ===== END SIMULASI =====
+
+    // ===== SIMPAN LAPORAN BULANAN =====
+    function hitungRingkasanBulanan(){
+      const tot={sg:0,psm:0,pwp:0,seger:0,member:0};
+      state.laporan.forEach(row=>{
+        tot.sg+=Number(row.sg?.actual)||0;
+        tot.psm+=Number(row.psm?.actual)||0;
+        tot.pwp+=Number(row.pwp?.actual)||0;
+        tot.seger+=Number(row.seger?.actual)||0;
+        tot.member+=Number(row.member?.actual)||0;
+      });
+      const tgl=document.getElementById("inp_tanggal").value||new Date().toISOString().slice(0,10);
+      const d=new Date(tgl+"T00:00:00");
+      const periode=d.toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+      return {periode:periode,totalShift:state.laporan.length,...tot,
+              disimpan:new Date().toLocaleString("id-ID",{timeZone:"Asia/Makassar"})};
+    }
+    function ambilArsipBulanan(){
+      try{return JSON.parse(localStorage.getItem('rekapBulananSMRP'))||[];}catch(e){return[];}
+    }
+    function renderArsipBulanan(){
+      const list=ambilArsipBulanan();
+      const el=document.getElementById("rekapBulananList");
+      if(!el) return;
+      if(list.length===0){el.innerHTML='<p class="text-slate-400">Belum ada laporan bulanan yang disimpan di HP ini.</p>';return;}
+      el.innerHTML=list.map((r,i)=>`
+        <div class="flex flex-wrap items-center justify-between gap-2 border border-slate-200 rounded-lg px-3 py-2">
+          <div><span class="font-bold">${escapeHtml(r.periode)}</span>
+            <span class="text-slate-500">, ${r.totalShift} shift, SG ${r.sg}, PSM ${r.psm}, PWP ${r.pwp}, Seger ${r.seger}, Member ${r.member}</span>
+            <div class="text-[11px] text-slate-400">Disimpan: ${escapeHtml(r.disimpan)} WITA</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="unduhArsipBulanan(${i})" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-semibold px-3 py-1.5 rounded text-[11px]">Unduh CSV</button>
+            <button onclick="hapusArsipBulanan(${i})" class="bg-red-100 hover:bg-red-200 text-red-700 font-semibold px-3 py-1.5 rounded text-[11px]">Hapus</button>
+          </div>
+        </div>`).join("");
+    }
+    function unduhArsipBulanan(i){
+      const r=ambilArsipBulanan()[i]; if(!r) return;
+      const csv="Periode,Total Shift,SG,PSM,PWP,Seger,Member,Disimpan\n"+
+        [r.periode,r.totalShift,r.sg,r.psm,r.pwp,r.seger,r.member,r.disimpan].join(",");
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+      a.download="Rekap_"+r.periode.replace(/\s+/g,"_")+".csv"; a.click();
+    }
+    function hapusArsipBulanan(i){
+      if(!confirm("Hapus arsip bulanan ini dari HP? Data di Spreadsheet tetap aman.")) return;
+      const list=ambilArsipBulanan(); list.splice(i,1);
+      localStorage.setItem('rekapBulananSMRP',JSON.stringify(list));
+      renderArsipBulanan();
+    }
+    async function simpanLaporanBulanan(){
+      if(state.laporan.length===0){alert("Belum ada data laporan yang bisa disimpan Bun.");return;}
+      const ringkasan=hitungRingkasanBulanan();
+      if(!confirm(`Simpan laporan ${ringkasan.periode} (${ringkasan.totalShift} shift), lalu kosongkan Laporan buat mulai bulan baru?`)) return;
+      setSyncStatus("Menyimpan laporan bulanan...");
+      try{
+        const result=await postToScript({action:"simpanLaporanBulanan",ringkasan:ringkasan});
+        if(result.status==="error"||result.success===false) throw new Error(result.message||"Gagal menyimpan ke Spreadsheet.");
+        const list=ambilArsipBulanan(); list.unshift(ringkasan);
+        localStorage.setItem('rekapBulananSMRP',JSON.stringify(list));
+        renderArsipBulanan();
+        const closing=await postToScript({action:"prosesClosing"});
+        if(closing.status==="error"||closing.success===false) throw new Error("Rekap tersimpan, tapi Laporan gagal dikosongkan: "+(closing.message||""));
+        alert(`Laporan ${ringkasan.periode} tersimpan. Laporan sudah dikosongkan, siap mulai bulan baru dari awal.`);
+        await loadAllData();
+      }catch(err){
+        console.error(err);setSyncStatus("Gagal Simpan Bulanan",true);
+        alert("Gagal: "+err.message);
+      }
+    }
+    // ===== END SIMPAN LAPORAN BULANAN =====
 
     function syncKasirFromNik(){
       const nik=document.getElementById("inp_nik").value;
@@ -610,7 +693,7 @@
       }
 
       const nowStr=new Date().toLocaleString("id-ID",{timeZone:"Asia/Makassar"});
-      document.getElementById("subHeaderInfo").textContent=`Menampilkan ${filtered.length} laporan shift (terbaru di atas) • Diperbarui: ${nowStr} WITA`;
+      document.getElementById("subHeaderInfo").textContent=`Menampilkan ${filtered.length} laporan shift (terbaru di atas), Diperbarui: ${nowStr} WITA`;
       const tbody=document.getElementById("laporanTbody");
       if(filtered.length===0){
         tbody.innerHTML=`<tr><td colspan="10" class="text-center py-6 text-slate-400">Belum ada data laporan.</td></tr>`;return;
@@ -645,6 +728,7 @@
         }
       }catch(e){}
       renderSimulasi();
+      renderArsipBulanan();
       updateClosingVisibility();
       loadAllData();
     });
