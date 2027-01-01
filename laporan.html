@@ -34,6 +34,7 @@
     <!-- MENU -->
     <nav id="menuUtama" class="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
       <div class="flex flex-wrap gap-2 justify-center">
+        <a href="index.html" class="bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg">🏠 Menu Awal</a>
         <button onclick="keBagian(0)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">🎯 Target</button>
         <button onclick="keBagian(1)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">✏️ Input Shift</button>
         <button onclick="keBagian(2)" class="bg-slate-100 hover:bg-red-100 hover:text-red-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">📋 Laporan</button>
@@ -302,11 +303,17 @@
     </section>
   </main>
 
-  <!-- TOMBOL KEMBALI KE MENU -->
-  <button id="btnKembaliMenu" onclick="kembaliKeMenu()"
-    class="hidden fixed bottom-5 right-5 z-50 bg-red-700 hover:bg-red-800 text-white text-sm font-bold px-4 py-3 rounded-full shadow-lg">
-    ⬆ Kembali ke Menu
-  </button>
+  <!-- TOMBOL KEMBALI -->
+  <div id="btnKembaliMenu" class="hidden fixed bottom-5 right-5 z-50 flex flex-col gap-2 items-end">
+    <a href="index.html"
+      class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-4 py-3 rounded-full shadow-lg">
+      🏠 Menu Awal
+    </a>
+    <button onclick="kembaliKeMenu()"
+      class="bg-red-700 hover:bg-red-800 text-white text-sm font-bold px-4 py-3 rounded-full shadow-lg">
+      ⬆ Kembali ke Menu
+    </button>
+  </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUOfuT5RFk7lhhd6dHmEgRRdM99OMTkF43hm-zfyE7ex1XhAnijIZz71BAOq_ytideoA/exec";
