@@ -153,13 +153,13 @@
         </div>
         <table class="sim-table text-sm w-full sm:w-[340px] border-collapse">
           <tr><td class="p-2 font-bold">Hari Kerja Total</td>
-              <td class="p-1 w-[90px]"><input id="hkTotal" type="number" value="31" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
+              <td class="p-1 w-[90px]"><input id="hkTotal" type="number" value="" placeholder="0" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
           <tr><td class="p-2 font-bold">Hari Kerja Berjalan</td>
-              <td class="p-1"><input id="hkBerjalan" type="number" value="25" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
+              <td class="p-1"><input id="hkBerjalan" type="number" value="" placeholder="0" class="inp-krem" oninput="hitungSimulasi()"></td></tr>
           <tr><td class="p-2 font-bold text-red-600">Hari Kerja Sisa</td>
-              <td class="p-2 text-center font-black" id="hkSisa">6</td></tr>
+              <td class="p-2 text-center font-black" id="hkSisa">0</td></tr>
           <tr><td class="p-2 font-bold">Time Factor (TF)</td>
-              <td class="p-2 text-center font-black" id="tf">80.6%</td></tr>
+              <td class="p-2 text-center font-black" id="tf">0.0%</td></tr>
         </table>
       </div>
 
@@ -191,9 +191,9 @@
             <td class="p-2">TOTAL</td>
             <td class="p-2" id="simTotalBobot">100</td>
             <td colspan="5" class="p-2"></td>
-            <td class="p-2 text-slate-900" style="background:#fecaca" id="simTotalPoin">82</td>
+            <td class="p-2 text-slate-900" style="background:#fecaca" id="simTotalPoin">0</td>
             <td class="p-2"></td><td class="p-2"></td>
-            <td class="p-2 text-slate-900" style="background:#bbf7d0" id="simTotalPoinBE">101</td>
+            <td class="p-2 text-slate-900" style="background:#bbf7d0" id="simTotalPoinBE">0</td>
           </tr>
         </tfoot>
       </table>
@@ -342,12 +342,12 @@
 
     // ===== SIMULASI PENAWARAN LANGSUNG =====
     let SIM = [
-      {nama:'APC VS TARGET', bobot:25, target:40388, actual:45778, be:null},
-      {nama:'PWP',           bobot:25, target:753,   actual:514,   be:25},
-      {nama:'PSM',           bobot:20, target:3182,  actual:1820,  be:70},
-      {nama:'SERBA GRATIS',  bobot:30, target:480,   actual:410,   be:30},
+      {nama:'APC VS TARGET', bobot:25, target:'', actual:'', be:null},
+      {nama:'PWP',           bobot:25, target:'', actual:'', be:''},
+      {nama:'PSM',           bobot:20, target:'', actual:'', be:''},
+      {nama:'SERBA GRATIS',  bobot:30, target:'', actual:'', be:''},
     ];
-    function fmtN(n){ return Math.round(n).toLocaleString('id-ID'); }
+    function fmtN(n){ return Math.round(Number(n)||0).toLocaleString('id-ID'); }
     function pctN(n){ return Math.round(n*100) + '%'; }
     function warnaACV(acv){
       if(acv < 0.5) return 'background:#fecaca';
@@ -359,13 +359,13 @@
         <tr class="text-center font-bold">
           <td class="p-2">${d.nama}</td>
           <td class="p-2">${d.bobot}</td>
-          <td class="p-1"><input type="number" value="${d.target}" class="inp-krem" oninput="SIM[${i}].target=+this.value;hitungSimulasi()"></td>
-          <td class="p-1"><input type="number" value="${d.actual}" class="inp-krem" oninput="SIM[${i}].actual=+this.value;hitungSimulasi()"></td>
+          <td class="p-1"><input type="number" value="${d.target}" placeholder="0" class="inp-krem" oninput="SIM[${i}].target=this.value;hitungSimulasi()"></td>
+          <td class="p-1"><input type="number" value="${d.actual}" placeholder="0" class="inp-krem" oninput="SIM[${i}].actual=this.value;hitungSimulasi()"></td>
           <td class="p-2" id="simPerhari-${i}">-</td>
           <td class="p-2" id="simAcv-${i}">-</td>
           <td class="p-2" id="simAcvtf-${i}">-</td>
           <td class="p-2" id="simPoin-${i}">-</td>
-          <td class="p-1">${d.be===null ? '' : `<input type="number" value="${d.be}" class="inp-kuning" oninput="SIM[${i}].be=+this.value;hitungSimulasi()">`}</td>
+          <td class="p-1">${d.be===null ? '' : `<input type="number" value="${d.be}" placeholder="0" class="inp-kuning" oninput="SIM[${i}].be=this.value;hitungSimulasi()">`}</td>
           <td class="p-2" id="simAcvbe-${i}">-</td>
           <td class="p-2" id="simPoinbe-${i}">-</td>
         </tr>`).join('');
@@ -380,13 +380,14 @@
       document.getElementById('tf').textContent = (tf*100).toFixed(1) + '%';
       let totalBobot=0, totalPoin=0, totalPoinBE=0, boxes='';
       SIM.forEach((d,i)=>{
+        const target=Number(d.target)||0, actual=Number(d.actual)||0, be=Number(d.be)||0;
         const isAPC   = d.be === null;
-        const perHari = isAPC ? null : (jalan ? d.actual/jalan : 0);
-        const acv     = d.target ? d.actual/d.target : 0;
+        const perHari = isAPC ? null : (jalan ? actual/jalan : 0);
+        const acv     = target ? actual/target : 0;
         const acvTF   = isAPC ? null : (tf ? acv/tf : 0);
         const poin    = d.bobot * acv;
-        const est     = isAPC ? d.actual : d.actual + (d.be * sisa);
-        const acvBE   = d.target ? est/d.target : 0;
+        const est     = isAPC ? actual : actual + (be * sisa);
+        const acvBE   = target ? est/target : 0;
         const poinBE  = d.bobot * acvBE;
         totalBobot+=d.bobot; totalPoin+=poin; totalPoinBE+=poinBE;
         const set=(id,txt,style)=>{const el=document.getElementById(id); if(el){el.textContent=txt; el.style.cssText=style||'';}};
@@ -397,13 +398,13 @@
         set('simAcvbe-'+i, pctN(acvBE), warnaACV(acvBE));
         set('simPoinbe-'+i, fmtN(poinBE));
         if(!isAPC){
-          const kurang = Math.max(d.target - d.actual, 0);
+          const kurang = Math.max(target - actual, 0);
           const harus  = sisa ? Math.ceil(kurang/sisa) : 0;
           boxes += `<div class="inp-biru border-2 border-slate-700 rounded-xl p-3">
             <p class="font-black text-sm">${d.nama}</p>
             <p class="text-sm">Kurang <b>${fmtN(kurang)}</b> lagi untuk 100%</p>
             <p class="text-sm">Harus kejar <b class="text-red-600 text-base">${fmtN(harus)} /hari</b> di sisa ${sisa} hari</p>
-            <p class="text-xs text-slate-600">Kalau jalan ${fmtN(d.be)}/hari, hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
+            <p class="text-xs text-slate-600">Kalau jalan ${fmtN(be)}/hari, hasil akhir ${fmtN(est)} (${pctN(acvBE)})</p>
           </div>`;
         }
       });
@@ -419,7 +420,6 @@
         k.textContent='⚠️ BELUM MASUK ! Poin BE baru '+fmtN(totalPoinBE)+', naikin Target Baru/Hari nya Bun';
         k.className='mt-3 text-center font-black border-2 border-slate-700 rounded-xl py-3 bg-orange-100 text-orange-800';
       }
-      try{ localStorage.setItem('simPenawaran2', JSON.stringify({total,jalan,SIM})); }catch(e){}
     }
     async function copySimulasi(){
       let t=`*SIMULASI PENAWARAN LANGSUNG*\nBranch Banjarmasin - Simpang Martapura\n`;
@@ -849,14 +849,7 @@
     document.addEventListener("DOMContentLoaded",()=>{
       document.getElementById("inp_tanggal").value=new Date().toISOString().slice(0,10);
       document.getElementById("inp_periode_bulanan").value=new Date().toISOString().slice(0,7);
-      try{
-        const saved=JSON.parse(localStorage.getItem('simPenawaran2'));
-        if(saved){
-          document.getElementById('hkTotal').value=saved.total;
-          document.getElementById('hkBerjalan').value=saved.jalan;
-          if(Array.isArray(saved.SIM)&&saved.SIM.length===4) SIM=saved.SIM;
-        }
-      }catch(e){}
+      try{ localStorage.removeItem('simPenawaran2'); }catch(e){}
       renderSimulasi();
       renderArsipBulanan();
       updateClosingVisibility();
